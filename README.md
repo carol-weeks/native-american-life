@@ -3,12 +3,12 @@
 A talking, fully accessible app about the many Native nations of North America, for blind and sighted people of all ages.
 
 - **12 games, 200 levels each** (2,400 levels): Matching Game, Culture Quiz, True or Not True, Who or What Am I?, Homelands, Spelling Trail, Harvest Counting, Wild Rice Canoe, Drum Echo, Moccasin Game, Snow Snake and Lacrosse Shot.
-- **45 full stories** in the words of Native authors: Zitkala-Sa (Yankton Dakota), Charles Eastman (Santee Dakota) with Elaine Goodale Eastman, and E. Pauline Johnson (Mohawk), as told to her by Chief Joe Capilano (Squamish).
+- **Story library**: 156 full stories on three shelves (history and true lives, myths and legends, animal tales and other stories). Find them by nation, by book, or from A to Z, keep favorites, and keep reading where you stopped. By Zitkala-Sa (Yankton Dakota), Charles Eastman (Santee Dakota), partly with Elaine Goodale Eastman, and E. Pauline Johnson (Mohawk), as told by Chief Joe Capilano (Squamish), and by Cherokee storytellers such as Swimmer and John Ax, written down by James Mooney. The old books are unchanged, so some words in them are hurtful today; the app says so.
 - **Culture library**: 79 nations by homeland, 58 people to know, 29 place names, and 11 topics of facts. A new fact of the day on the home page.
 - **10 tests** with grades, and new questions each time.
 - **16 cooking lessons**, read one step at a time, with safety notes.
 - **Music room**: 9 lessons, 8 tunes, and a flute and drums to play.
-- **Daily quests**, streaks, beads and 68 achievements.
+- **Daily quests**, streaks, beads and 70 achievements.
 - **Sign in and save progress**, with several players and optional passwords. Everything stays on your own device.
 
 ## Respect
@@ -32,7 +32,7 @@ Tab and arrows move, Enter chooses, Escape goes back. In games: 1 to 9 answer, R
 
 ## Sources
 
-Stories: *Old Indian Legends* (1901), *Wigwam Evenings* (1909) and *Legends of Vancouver* (1911), public domain, from Project Gutenberg. `tools/build_stories.py` makes `www/stories.js` from them without changing the words. Sounds are 24-bit, 48,000 Hz stereo, made by `www/sounds.js`.
+Stories: *Myths of the Cherokee* (1900), *Old Indian Legends* (1901), *Indian Boyhood* (1902), *Wigwam Evenings* (1909), *Legends of Vancouver* (1911), *Indian Heroes and Great Chieftains* (1918) and *American Indian Stories* (1921), public domain, from Project Gutenberg. `tools/build_stories.py` makes `www/stories.js` from them without changing the words. Sounds are 24-bit, 48,000 Hz stereo, made by `www/sounds.js`.
 
 ## License
 

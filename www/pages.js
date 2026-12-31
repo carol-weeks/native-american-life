@@ -13,6 +13,19 @@ function article(name) { return /^[AEIOU]/i.test(name) ? "an" : "a"; }
 function back(to, label) { return { label: label || "Back", go: to }; }
 var WELCOME = "Hello, and welcome. North America is the home of many nations, each with its own language, stories and ways of living.";
 
+var SHELVES = {
+  history: { name: "History and true lives", about: "True stories of leaders, childhood, school days and long ago, told by people who knew them." },
+  myths: { name: "Myths and legends", about: "How the world came to be, spirits, monsters, stars and storms." },
+  other: { name: "Animal tales and other stories", about: "Tricksters, talking animals, and stories of family and village life." }
+};
+function onShelf(k) { return STORIES.filter(function (s) { return s.shelf === k; }); }
+function sortTitle(s) { return s.title.replace(/^(The|An?) /, ""); }
+function storiesIn(save, kind, v) {
+  if (kind === "favorites" || kind === "read") return (kind === "read" ? save.storiesRead : save.favorites).map(function (id) { return STORY[id]; }).filter(Boolean);
+  if (kind === "letter") return STORIES.filter(function (s) { return sortTitle(s)[0] === v; }).sort(function (a, b) { return sortTitle(a) < sortTitle(b) ? -1 : 1; });
+  return STORIES.filter(function (s) { return s[kind] === v; });
+}
+
 var PAGES = {
   home: function (save, who, greet) {
     var q = dailyQuests(save).quests, done = q.filter(function (g) { return g.done; }).length;
@@ -20,10 +33,10 @@ var PAGES = {
     var fact = "Fact of the day: " + factOfDay();
     return { title: who ? "Many Nations: " + who : "Many Nations", music: "river", lines: [{ head: sum }, fact], back: null, buttons: [
       { label: "Games", go: ["games"], desc: "Twelve games with 200 levels each" }, { label: "Daily quests", go: ["quests"], desc: done + " of 3 done today" },
-      { label: "Stories", go: ["stories"], desc: STORIES.length + " stories from Native authors" }, { label: "Culture library", go: ["library"], desc: "Facts, nations, people and place names" },
+      { label: "Story library", go: ["stories"], desc: STORIES.length + " stories: history, myths, and other stories" }, { label: "Culture library", go: ["library"], desc: "Facts, nations, people and place names" },
       { label: "Tests", go: ["tests"], desc: "Ten tests with grades" }, { label: "Cooking lessons", go: ["cooking"], desc: RECIPES.length + " lessons, step by step" }, { label: "Music room", go: ["music"], desc: "Lessons, tunes, and a flute to play" },
       { label: "Achievements", go: ["achievements"] }, { label: "My progress", go: ["progress"] }, { label: "Sign in and save progress", act: "account" }, { label: "Settings", act: "settings" }, { label: "Help", go: ["help"] }, { label: who ? "Sign out" : "Sign in", act: "signin" }],
-      say: (greet ? greet + " " : "") + sum + " " + fact + " Choose games, stories, the library, tests, cooking or music." };
+      say: (greet ? greet + " " : "") + sum + " " + fact + " Choose games, the story library, the culture library, tests, cooking or music." };
   },
   // ---- games
   games: function (save) {
@@ -60,36 +73,68 @@ var PAGES = {
     return { title: test ? R.title + ": grade " + R.grade : R.passed ? "Level " + R.level + " complete!" : "Level " + R.level + ": try again", music: "celebrate", sound: R.result.newAchievements.length ? "trophy" : R.result.questsDone.length ? "gem" : null,
       back: test ? ["tests"] : ["levels", R.game], lines: [{ head: text }], buttons: b, say: text + (saved ? " Saved." : "") };
   },
-  // ---- stories
+  // ---- the story library
+  // Lists of stories: storylist(kind, value), where kind is group, people, book, letter, favorites or read.
   stories: function (save) {
-    var books = []; STORIES.forEach(function (s) { if (books.indexOf(s.book) < 0) books.push(s.book); });
-    return { title: "Stories", music: "stars", back: ["home"], lines: ["These " + STORIES.length + " stories are in the words of Native authors, from books printed between 1901 and 1911. The language is of that time. You have read " + save.storiesRead.length + ".", "Many families tell old stories only in winter, when the ground is asleep. Listen as a guest."],
-      buttons: books.map(function (b) { var l = STORIES.filter(function (s) { return s.book === b; }); return { label: b + ", " + l[0].year, desc: l.length + " stories. By " + l[0].by + ". " + l[0].nation, go: ["book", b] }; }).concat([back(["home"])]),
-      say: "Stories. Choose a book. There are " + STORIES.length + " stories, in the words of Native authors. You have read " + save.storiesRead.length + "." };
+    var n = STORIES.length, last = STORY[save.lastStory], b = [];
+    if (last && save.marks[last.id]) b.push({ label: "Keep reading: " + last.title, desc: "Page " + (save.marks[last.id] + 1) + " of " + last.pages.length, go: ["story", last.id, Math.min(save.marks[last.id], last.pages.length - 1)] });
+    Object.keys(SHELVES).forEach(function (k) { b.push({ label: SHELVES[k].name, desc: SHELVES[k].about + " " + plural(onShelf(k).length, "story", "stories"), go: ["shelf", k] }); });
+    b.push({ label: "My favorite stories", desc: plural(save.favorites.length, "story", "stories"), go: ["storylist", "favorites", ""] }, { label: "Surprise me with a story", go: ["storysurprise"] }, { label: "Stories by nation", go: ["storyindex", "people"] }, { label: "Stories by book and author", go: ["storyindex", "book"] }, { label: "Stories from A to Z", go: ["storyindex", "letter"] }, { label: "Stories I have read", desc: plural(save.storiesRead.length, "story", "stories"), go: ["storylist", "read", ""] });
+    return { title: "Story library", music: "stars", back: ["home"], lines: [{ head: n + " stories on three shelves. You have read " + save.storiesRead.length + "." },
+      "They come from seven books printed between 1900 and 1921. Six of the books have a Native author. The Cherokee stories were told by Cherokee storytellers to James Mooney, who wrote them down.",
+      "The words are not changed, so you will meet old words, such as savage, squaw and half-breed, that hurt people and are not used today.", "Many families tell some of these stories only in winter. Listen as a guest."],
+      buttons: b.concat([back(["home"])]), say: "Story library. " + n + " stories on three shelves: history, myths, and other stories. You have read " + save.storiesRead.length + ". These are old books, and their words are not changed. Some old words in them are hurtful, and are not used today." };
   },
-  book: function (save, name) {
-    var l = STORIES.filter(function (s) { return s.book === name; });
-    return { title: name, back: ["stories"], lines: ["By " + l[0].by + ", " + l[0].year + ". " + l[0].nation + "."], say: name + ". " + l.length + " stories. Choose one.",
+  shelf: function (save, k) {
+    var l = onShelf(k), groups = []; l.forEach(function (s) { if (groups.indexOf(s.group) < 0) groups.push(s.group); });
+    return { title: SHELVES[k].name, back: ["stories"], lines: [SHELVES[k].about], say: SHELVES[k].name + ". " + SHELVES[k].about + " " + plural(l.length, "story", "stories") + ". Choose a group.",
+      buttons: groups.map(function (g) { return { label: g, desc: plural(storiesIn(save, "group", g).length, "story", "stories"), go: ["storylist", "group", g] }; }).concat([back(["stories"])]) };
+  },
+  storyindex: function (save, kind) {
+    var names = []; STORIES.forEach(function (s) { var v = kind === "letter" ? sortTitle(s)[0] : s[kind]; if (names.indexOf(v) < 0) names.push(v); }); if (kind !== "book") names.sort();
+    var title = { people: "Stories by nation", book: "Stories by book and author", letter: "Stories from A to Z" }[kind];
+    return { title: title, back: ["stories"], lines: [], say: title + ". Choose one.", buttons: names.map(function (v) {
+      var l = storiesIn(save, kind, v); return { label: v, desc: (kind === "book" ? "By " + l[0].by + ", " + l[0].year + ". " : "") + plural(l.length, "story", "stories"), go: ["storylist", kind, v] };
+    }).concat([back(["stories"])]) };
+  },
+  storylist: function (save, kind, value) {
+    var l = storiesIn(save, kind, value), here = ["storylist", kind, value], up = kind === "group" ? ["shelf", l[0].shelf] : kind === "favorites" || kind === "read" ? ["stories"] : ["storyindex", kind];
+    var title = kind === "favorites" ? "My favorite stories" : kind === "read" ? "Stories I have read" : kind === "letter" ? "Stories that start with " + value : value;
+    var none = kind === "favorites" ? "No favorites yet. While you read a story, press Add to my favorites." : "You have not finished a story yet.";
+    return { title: title, back: up, lines: l.length ? (kind === "book" ? ["By " + l[0].by + ", " + l[0].year + "."] : []) : [none], say: title + ". " + (l.length ? plural(l.length, "story", "stories") + ". Choose one." : none),
       buttons: l.map(function (s) {
-        var m = save.marks[s.id];
-        return { label: s.title + (save.storiesRead.indexOf(s.id) >= 0 ? ", read" : m ? ", on page " + (m + 1) : ""), desc: plural(s.pages.length, "page") + (s.older ? ". For older readers: it has fighting, death or sadness" : ""), go: ["story", s.id, m && m < s.pages.length ? m : 0] };
-      }).concat([back(["stories"])]) };
+        var m = Math.min(save.marks[s.id] || 0, s.pages.length - 1);
+        return { label: s.title + (m ? ", on page " + (m + 1) : save.storiesRead.indexOf(s.id) >= 0 ? ", read" : ""), desc: (kind === "people" ? "" : s.people + ". ") + plural(s.pages.length, "page") + (s.older ? ". For older readers: it has fighting, death or sadness" : ""), go: ["story", s.id, m, here] };
+      }).concat([back(up)]) };
   },
-  story: function (save, id, n) {
-    var s = STORIES.filter(function (x) { return x.id === id; })[0], last = n === s.pages.length - 1, b = [], where = "Page " + (n + 1) + " of " + s.pages.length;
+  storysurprise: function (save) {
+    var l = STORIES.filter(function (s) { return save.storiesRead.indexOf(s.id) < 0 && !s.older; }); if (!l.length) l = STORIES;
+    var s = pick(l, Math.random), text = "How about " + s.title + "? It is " + article(s.people) + " " + s.people + " story, from " + s.book + ". " + plural(s.pages.length, "page") + ".";
+    return { title: "Surprise story", sound: "sparkle", back: ["stories"], lines: [{ head: text }], say: text, buttons: [{ label: "Read " + s.title, go: ["story", s.id, 0, ["stories"]] }, { label: "Choose another one", go: ["storysurprise"] }, back(["stories"])] };
+  },
+  story: function (save, id, n, from) {
+    var s = STORY[id], last = n === s.pages.length - 1, b = [], where = "Page " + (n + 1) + " of " + s.pages.length, fav = save.favorites.indexOf(id) >= 0;
+    from = from || ["storylist", "group", s.group]; save.lastStory = id;
     if (n > 0) save.marks[id] = n; else delete save.marks[id];
-    b.push(last ? { label: "The end: finish the story", go: ["storyend", id] } : { label: "Next page", go: ["story", id, n + 1] });
+    b.push(last ? { label: "The end: finish the story", go: ["storyend", id, from] } : { label: "Next page", go: ["story", id, n + 1, from] });
     b.push({ label: "Read this page again", say: s.pages[n].join(" "), short: where });
-    if (n > 0) b.push({ label: "Page before", go: ["story", id, n - 1] });
-    return { title: s.title, music: null, sound: "page", back: ["book", s.book], reading: true, lines: [where + "."].concat(s.pages[n]), buttons: b.concat([back(["book", s.book], "Back to the book")]), short: s.title + ". " + where + ".",
+    if (n > 0) b.push({ label: "Page before", go: ["story", id, n - 1, from] }, { label: "Start the story over", go: ["story", id, 0, from] });
+    b.push({ label: fav ? "Take out of my favorites" : "Add to my favorites", go: ["storyfavorite", id, n, from] });
+    return { title: s.title, music: null, sound: "page", back: from, reading: true, lines: [where + "."].concat(s.pages[n]), buttons: b.concat([back(from, "Back to the list")]), short: s.title + ". " + where + ".",
       say: (n === 0 ? s.title + ". From " + s.book + ", by " + s.by + ". " : "") + s.pages[n].join(" ") };
   },
-  storyend: function (save, id) {
-    var s = STORIES.filter(function (x) { return x.id === id; })[0], l = STORIES.filter(function (x) { return x.book === s.book; }), nx = l[l.indexOf(s) + 1], fresh = save.storiesRead.indexOf(id) < 0;
-    if (fresh) save.storiesRead.push(id); delete save.marks[id];
+  storyfavorite: function (save, id, n, from) {
+    var i = save.favorites.indexOf(id), text = STORY[id].title + (i < 0 ? " is now in your favorites." : " is no longer in your favorites.");
+    if (i < 0) save.favorites.push(id); else save.favorites.splice(i, 1);
+    var p = PAGES.story(save, id, n, from); p.say = text; p.short = text; p.sound = "gem"; return p;
+  },
+  storyend: function (save, id, from) {
+    var s = STORY[id], l = storiesIn(save, "group", s.group), nx = l[l.indexOf(s) + 1];
+    if (save.storiesRead.indexOf(id) < 0) save.storiesRead.push(id); delete save.marks[id];
     var out = progress(save, { story: 1 }), text = "The end of " + s.title + ". You have read " + save.storiesRead.length + " of " + STORIES.length + " stories." + (out.messages.length ? " " + out.messages.join(" ") : "");
-    return { title: "The end", sound: out.newAchievements.length ? "trophy" : "sparkle", music: "stars", back: ["book", s.book], lines: [{ head: text }], say: text,
-      buttons: (nx ? [{ label: "Next story: " + nx.title, go: ["story", nx.id, 0] }] : []).concat([{ label: "All the stories in this book", go: ["book", s.book] }, { label: "Home", go: ["home"] }]) };
+    from = from || ["storylist", "group", s.group];
+    return { title: "The end", sound: out.newAchievements.length ? "trophy" : "sparkle", music: "stars", back: from, lines: [{ head: text }], say: text,
+      buttons: (nx ? [{ label: "Next story: " + nx.title, go: ["story", nx.id, 0] }] : []).concat([{ label: "Back to the list", go: from }, { label: "Story library", go: ["stories"] }, { label: "Home", go: ["home"] }]) };
   },
   // ---- culture library
   library: function (save) {
@@ -205,7 +250,8 @@ var HELP_TEXT = [
   "Everywhere: F1 is help, F2 turns the app's own voice on or off, F3 sound effects, F4 music. If you use a screen reader, you may like to turn the app's voice off with F2.",
   "Sign in and save: make a player with your name. A password is only needed if you want one. Your levels, stars, beads, quests, tests, stories and lessons save by themselves on this device. Guests can play, but nothing is saved.",
   "Daily quests: three new ones each day. Each gives 10 beads, and all three give 20 more.",
-  "The stories are by Zitkala-Sa, of the Yankton Dakota, Charles Eastman, of the Santee Dakota, with Elaine Goodale Eastman, and E. Pauline Johnson, a Mohawk author who wrote down what Chief Joe Capilano, of the Squamish, told her. Their books are in the public domain, and their words are not changed. The texts come from Project Gutenberg.",
+  "Story library: three shelves hold history and true lives, myths and legends, and animal tales and other stories. You can also look by nation, by book, or from A to Z. Add the ones you love to your favorites. The library keeps your page, so you can stop and keep reading later.",
+  "The stories are by Zitkala-Sa, of the Yankton Dakota, Charles Eastman, of the Santee Dakota, partly with Elaine Goodale Eastman, and E. Pauline Johnson, a Mohawk author who wrote down what Chief Joe Capilano, of the Squamish, told her. The Cherokee stories were told by Swimmer, John Ax and other Cherokee storytellers to James Mooney. The books are in the public domain, and their words are not changed. The texts come from Project Gutenberg.",
   "About respect: this app was made to learn and to honor, and it was not made by a Native nation. Sacred songs and ceremonies are left out on purpose. The best teachers are Native people themselves: visit tribal museums, read Native authors, and listen to Native musicians. If a fact is wrong, please tell us, so we can fix it.",
   "The music and sounds are made by the app, and are not traditional songs of any nation.",
   "Copyright (C) 2026 Carol and Josh (jhdrummer3). Free software under the GNU Affero General Public License, version 3 or later."

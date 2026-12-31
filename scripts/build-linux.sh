@@ -32,7 +32,7 @@ if [ -f "$HERE/../www/engine.js" ]; then
 else
   WORK=$(mktemp -d "${TMPDIR:-/tmp}/many-nations-with-sona-build.XXXXXX")
   trap 'rm -rf "$WORK"' EXIT
-  say "Downloading Many Nations With Sona from GitHub (about 1 MB; it makes its own sounds)."
+  say "Downloading Many Nations With Sona from GitHub (about 2 MB; it makes its own sounds)."
   curl -fsSL --retry 3 "https://github.com/$REPO/archive/refs/heads/main.tar.gz" | tar xz -C "$WORK"
   SRC=$(echo "$WORK"/*/); SRC=${SRC%/}
 fi

@@ -51,9 +51,9 @@ for (const t of K.TESTS) { const R = K.startRound("test", t.id, { save, rng: K.m
 // Every page, reached by following every button from home.
 const seen = new Set(), todo = [["home"]]; let pages = 0;
 while (todo.length) {
-  const go = todo.pop(), id = JSON.stringify(go); if (seen.has(id)) continue; seen.add(id); pages++;
+  const go = todo.pop(), id = JSON.stringify(/^story(end|favorite)?$/.test(go[0]) ? go.slice(0, 3 - (go[0] === "storyend")) : go); if (seen.has(id)) continue; seen.add(id); pages++;
   ok(K.PAGES[go[0]], "page " + id); const p = K.PAGES[go[0]](save, ...go.slice(1));
-  ok(p.title && p.say, "page words " + id); if (go[0] !== "story") check([{ say: p.say }], id); ok(p.buttons.length, "buttons " + id);
+  ok(p.title && p.say, "page words " + id); if (!/^story(favorite)?$/.test(go[0])) check([{ say: p.say }], id); ok(p.buttons.length, "buttons " + id);
   if (p.music) ok(K.SK.MUSIC_NAMES.includes(p.music), "music " + p.music);
   for (const l of p.lines) ok(typeof (l.head || l) === "string" && !/undefined/.test(l.head || l), "line " + id);
   for (const b of p.buttons) { ok(b.label && (b.go || b.play || b.act || b.sound || b.say || "tune" in b), "button " + b.label); if (b.sound) ok(K.SK.SOUND_NAMES.includes(b.sound), "sound " + b.sound); if (b.tune) ok(K.SK.MUSIC_NAMES.includes(b.tune), "tune " + b.tune); if (b.go) todo.push(b.go); if (b.play && b.play[0] !== "test") ok(K.GAMES.some(g => g.id === b.play[0]), "play"); }
@@ -62,6 +62,10 @@ while (todo.length) {
 ok(save.storiesRead.length === K.STORIES.length && save.cooked.length === K.RECIPES.length && save.topicsRead.length === K.TOPICS.length, "all learning done");
 const missing = K.ACHIEVEMENTS.filter(a => !save.achievements.includes(a.id)).map(a => a.id); ok(missing.join() === "streak3,streak7,streak30,beads100", "missing achievements " + missing);
 ok(save.daily.quests.every(q => q.done), "quests done " + JSON.stringify(save.daily.quests)); ok(K.totalLevels(save) === 2400, "levels " + K.totalLevels(save));
+// The story library: every story is on a shelf, and found by group, nation, book and letter.
+for (const k of ["group", "people", "book"]) { const all = new Set(K.STORIES.map(s => s[k])); let n = 0; for (const v of all) n += K.PAGES.storylist(save, k, v).buttons.length - 1; ok(n === K.STORIES.length, k + " lists hold " + n); }
+for (const s of K.STORIES) { ok(["history", "myths", "other"].includes(s.shelf) && s.group && s.people && s.pages.every(p => p.length && p.every(t => t && !/undefined|Project Gutenberg|\[Illus/.test(t))), "story " + s.id); ok(K.STORIES.filter(x => x.group === s.group).every(x => x.shelf === s.shelf), "group on two shelves " + s.group); }
+{ const s = K.newSave(), id = K.STORIES[0].id; K.PAGES.story(s, id, 2); ok(K.PAGES.stories(s).buttons[0].label.startsWith("Keep reading"), "keep reading"); K.PAGES.storyfavorite(s, id, 2); ok(s.favorites[0] === id && K.PAGES.storylist(s, "favorites", "").buttons.length === 2, "favorite"); K.PAGES.storyfavorite(s, id, 2); ok(!s.favorites.length, "not favorite"); const old = K.newSave(); delete old.favorites; delete old.lastStory; ok(K.PAGES.stories(K.fixSave(old)).say, "old save"); }
 // Losing, broken saves, quests by day.
 for (const g of ["trivia", "truth", "whoami", "lands", "count"]) { const s = K.newSave(), R = K.startRound(g, 1, { save: s, rng: K.makeRng(5) }); while (!R.over) { const q = R.qs[R.qi]; K.roundPress(R, String((q.choices.indexOf(q.a) + 1) % q.choices.length)); } ok(!R.passed && s.games[g].unlocked === 1 && !bad(K.PAGES.result(s, R).say), g + " can be lost"); }
 for (const g of ["rice", "snake", "lacrosse"]) { const R = K.startRound(g, 60, { save: K.newSave(), rng: K.makeRng(5) }); for (let i = 0; i < 9000 && !R.over; i++) { check(K.roundTick(R, 0.05), g); if (g === "snake" && R.phase === "swing" && R.power === 1) K.roundPress(R, "throw"); } ok(R.over && !R.passed, g + " can be lost"); }

@@ -27,15 +27,15 @@ app.whenReady().then(async () => {
       await tick(1800); ok(document.title.startsWith("Level 1 complete"), "result"); ok(saved()["Rose Lee"].save.games.trivia.stars[1] === 3, "stars saved");
       go("Next level"); ok(R.level === 2, "next level"); key("Escape"); ok(document.title.startsWith("Culture Quiz"), "escape");
       go("Levels 1 to 10"); go("Level 9"); ok(said.at(-1).includes("locked"), "locked level"); key("Escape"); key("Escape"); key("Escape");
-      go("Stories"); go("Old Indian Legends"); go("Iktomi and the Ducks"); go("Next page"); key("Escape"); ok([...document.querySelectorAll("button")].some(b => b.textContent.includes("on page 2")), "bookmark");
-      ok(saved()["Rose Lee"].save.marks["zit-iktomi-and-the-ducks"] === 1, "bookmark saved"); key("Escape"); key("Escape");
+      go("Story library"); go("Animal tales"); go("Iktomi the trickster"); go("Iktomi and the Ducks"); go("Next page"); go("Add to my favorites"); ok(saved()["Rose Lee"].save.favorites.length === 1, "favorite saved"); key("Escape"); ok([...document.querySelectorAll("button")].some(b => b.textContent.includes("on page 2")), "bookmark");
+      ok(saved()["Rose Lee"].save.marks["zit-iktomi-and-the-ducks"] === 1, "bookmark saved"); key("Escape"); key("Escape"); go("Keep reading"); ok(document.body.textContent.includes("Page 2 of"), "keeps reading"); key("Escape"); go("Iktomi and the Fawn"); key("Escape"); key("Escape"); key("Escape"); go("My favorite stories"); go("Iktomi and the Ducks"); key("Escape"); ok(document.title.startsWith("My favorite"), "back to favorites"); key("Escape"); key("Escape");
       go("Cooking"); go("Three Sisters Stew"); go("Start cooking"); for (let i = 0; i < 6; i++) go("Next step"); go("Finished"); ok(saved()["Rose Lee"].save.cooked[0] === "stew", "cooking saved"); go("Home");
       go("Music room"); go("Play the flute"); key("3"); key("Escape"); go("Tune: Rain on Cedar"); key("Escape");
       go("Tests"); go("Nations Test"); ok(R.qs.length === 20, "test"); key("Escape"); ok(document.title.startsWith("Tests"), "back to tests"); key("Escape");
       go("Settings"); document.getElementById("s_contrast").click(); ok(document.body.classList.contains("contrast"), "contrast"); document.getElementById("s_contrast").click(); key("Escape");
       for (const g of GAMES) for (const L of [1, 200]) { startGame(g.id, L); await tick(60); for (const k of ["r", "h", "1", "ArrowLeft", " "]) key(k); ok(document.querySelectorAll(".acts button").length, "buttons " + g.id); leaveRound(); }
       homePage(); ok(said.every(t => !/undefined|NaN/.test(t)), "spoken words"); return said.length + " things spoken";`);
-    await shot("home");
+    await shot("home"); await js("open('stories')"); await shot("stories");
     for (const [n, code] of [["match", "startGame('match',60);press('1');press('2')"], ["rice", "startGame('rice',90);R.wait=0.1;await tick(1500)"], ["snake", "startGame('snake',1);key(' ');await tick(1700)"], ["lacrosse", "startGame('lacrosse',90);press('0');await tick(900)"], ["moccasin", "startGame('moccasin',150)"], ["drum", "startGame('drum',1)"], ["quiz", "startGame('trivia',50)"]]) { await js(code); await shot(n); }
   } catch (e) { errors.push(String(e && e.message || e)); }
   console.log(errors.length ? "WEB FAIL " + errors.join("\n") : "WEB OK " + out); app.exit(errors.length ? 1 : 0);
