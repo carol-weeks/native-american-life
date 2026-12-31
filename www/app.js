@@ -102,7 +102,7 @@ function btn(label, fn, desc, aria) {
 const p_ = (text, cls) => el("p", { text: text, cls: cls || "" });
 function page(id, title, kids, focus, back) {
   if (id !== "play") stopRound();
-  digitButtons = null;
+  digitButtons = null; pageCount++;
   pageId = id; backFn = back || null;
   const m = $("main"); m.innerHTML = "";
   const h = el("h1", { text: title, tabindex: "-1" }); m.appendChild(h);
@@ -126,9 +126,13 @@ function show(spec) {
   page(spec.id || here[0], spec.title, words.concat(buttons), spec.reading && !S.speech ? null : buttons[0], back);
   if (spec.digits) digitButtons = buttons;
   if (spec.music !== undefined) music(spec.music);
-  if (spec.sound) play(spec.sound);
-  say(spec.say, true, spec.short);
+  if (spec.sound) later(spec.soundWait, () => play(spec.sound));
+  if (spec.sayWait) hush();
+  later(S.sounds ? spec.sayWait : 0, () => say(spec.say, true, spec.short));
 }
+// A page may hold back its sound or its words, so they do not talk over each other. Leaving the page stops both.
+let pageCount = 0;
+function later(ms, fn) { if (!ms) { fn(); return; } const n = pageCount; setTimeout(() => { if (n === pageCount) fn(); }, ms); }
 let digitButtons = null;
 function open(name, ...args) { const spec = PAGES[name](save(), ...args); spec.here = [name, ...args]; show(spec); }
 function act_(name) { ({ account: accountPage, settings: settingsPage, signin: () => signInPage() })[name](); }
@@ -288,7 +292,7 @@ document.addEventListener("keydown", e => {
   if (e.key === "F3") { e.preventDefault(); S.sounds = !S.sounds; persist(); say(S.sounds ? "Sound effects on." : "Sound effects off.", true); return; }
   if (e.key === "F4") { e.preventDefault(); S.music = !S.music; persist(); refreshMusic(); say(S.music ? "Music on." : "Music off.", true); return; }
   if (e.ctrlKey || e.altKey || e.metaKey || /INPUT|SELECT/.test(document.activeElement && document.activeElement.tagName)) return;
-  if (digitButtons && /^[1-9]$/.test(e.key)) { const b = digitButtons[e.key - 1]; if (b && b._spec.sound && !e.repeat) { e.preventDefault(); play(b._spec.sound); } return; }
+  if (digitButtons && /^[1-9]$/.test(e.key)) { const b = digitButtons[e.key - 1]; if (b && (b._spec.sound || b._spec.digit) && !e.repeat) { e.preventDefault(); if (b._spec.sound) play(b._spec.sound); else doButton(b._spec); } return; }
   if (pageId !== "play" || !R) return;
   let a = null;
   if (e.key === "F5") a = "repeat"; else if (e.key === "F6") a = "hint";

@@ -7,8 +7,10 @@ A talking, fully accessible app about the many Native nations of North America, 
 - **Culture library**: 79 nations by homeland, 58 people to know, 29 place names, and 11 topics of facts. A new fact of the day on the home page.
 - **10 tests** with grades, and new questions each time.
 - **16 cooking lessons**, read one step at a time, with safety notes.
+- **Instruments**: 18 to hear and learn about, from the powwow drum to the Apache fiddle, and a listening game where you name the instrument.
+- **Herbs and remedies**: 11 herbal recipes, step by step, and 19 plant remedies: how people used the plant long ago, what doctors say today, and a safety note. History, not medical advice.
 - **Music room**: 9 lessons, 8 tunes, and a flute and drums to play.
-- **Daily quests**, streaks, beads and 70 achievements.
+- **Daily quests**, streaks, beads and 74 achievements.
 - **Sign in and save progress**, with several players and optional passwords. Everything stays on your own device.
 
 ## Respect
@@ -32,7 +34,7 @@ Tab and arrows move, Enter chooses, Escape goes back. In games: 1 to 9 answer, R
 
 ## Sources
 
-Stories: *Myths of the Cherokee* (1900), *Old Indian Legends* (1901), *Indian Boyhood* (1902), *Wigwam Evenings* (1909), *Legends of Vancouver* (1911), *Indian Heroes and Great Chieftains* (1918) and *American Indian Stories* (1921), public domain, from Project Gutenberg. `tools/build_stories.py` makes `www/stories.js` from them without changing the words. Sounds are 24-bit, 48,000 Hz stereo, made by `www/sounds.js`.
+Stories: *Myths of the Cherokee* (1900), *Old Indian Legends* (1901), *Indian Boyhood* (1902), *Wigwam Evenings* (1909), *Legends of Vancouver* (1911), *Indian Heroes and Great Chieftains* (1918) and *American Indian Stories* (1921), public domain, from Project Gutenberg. `tools/build_stories.py` makes `www/stories.js` from them without changing the words. Plant remedies: *Uses of Plants by the Indians of the Missouri River Region* by Melvin R. Gilmore (1919, Smithsonian), and health pages from the National Institutes of Health, MedlinePlus, Mount Sinai and state extension services. Sounds are 24-bit, 48,000 Hz stereo, made by `www/sounds.js`.
 
 ## License
 

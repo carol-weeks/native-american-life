@@ -26,6 +26,8 @@ function storiesIn(save, kind, v) {
   return STORIES.filter(function (s) { return s[kind] === v; });
 }
 
+function recipeButton(save, r) { return { label: r.name + ", " + r.level.toLowerCase() + (save.cooked.indexOf(r.id) >= 0 ? ", done" : ""), desc: cap(r.from) + ". " + r.time, go: ["recipe", r.id] }; }
+
 var PAGES = {
   home: function (save, who, greet) {
     var q = dailyQuests(save).quests, done = q.filter(function (g) { return g.done; }).length;
@@ -34,9 +36,9 @@ var PAGES = {
     return { title: who ? "Native American Life: " + who : "Native American Life", music: "river", lines: [{ head: sum }, fact], back: null, buttons: [
       { label: "Games", go: ["games"], desc: "Twelve games with 200 levels each" }, { label: "Daily quests", go: ["quests"], desc: done + " of 3 done today" },
       { label: "Story library", go: ["stories"], desc: STORIES.length + " stories: history, myths, and other stories" }, { label: "Culture library", go: ["library"], desc: "Facts, nations, people and place names" },
-      { label: "Tests", go: ["tests"], desc: "Ten tests with grades" }, { label: "Cooking lessons", go: ["cooking"], desc: RECIPES.length + " lessons, step by step" }, { label: "Music room", go: ["music"], desc: "Lessons, tunes, and a flute to play" },
+      { label: "Tests", go: ["tests"], desc: "Ten tests with grades" }, { label: "Cooking lessons", go: ["cooking"], desc: RECIPES.filter(function (r) { return !r.herb; }).length + " lessons, step by step" }, { label: "Herbs and remedies", go: ["herbs"], desc: "Herbal recipes, and the history of healing plants" }, { label: "Instruments", go: ["instruments"], desc: INSTRUMENTS.length + " to hear, and a listening game" }, { label: "Music room", go: ["music"], desc: "Lessons, tunes, and a flute to play" },
       { label: "Achievements", go: ["achievements"] }, { label: "My progress", go: ["progress"] }, { label: "Sign in and save progress", act: "account" }, { label: "Settings", act: "settings" }, { label: "Help", go: ["help"] }, { label: who ? "Sign out" : "Sign in", act: "signin" }],
-      say: (greet ? greet + " " : "") + sum + " " + fact + " Choose games, the story library, the culture library, tests, cooking or music." };
+      say: (greet ? greet + " " : "") + sum + " " + fact + " Choose games, the story library, the culture library, tests, cooking, herbs, instruments or music." };
   },
   // ---- games
   games: function (save) {
@@ -175,22 +177,25 @@ var PAGES = {
   },
   // ---- cooking
   cooking: function (save) {
-    return { title: "Cooking lessons", music: "harvest", back: ["home"], lines: ["Home kitchen versions of foods from many nations. Children should cook with a grown-up.", "You have finished " + save.cooked.length + " of " + RECIPES.length + " lessons."], say: "Cooking lessons. Choose a dish. Children should cook with a grown-up.",
-      buttons: RECIPES.map(function (r) { return { label: r.name + ", " + r.level.toLowerCase() + (save.cooked.indexOf(r.id) >= 0 ? ", done" : ""), desc: r.from + ". " + r.time, go: ["recipe", r.id] }; }).concat([back(["home"])]) };
+    var foods = RECIPES.filter(function (r) { return !r.herb; });
+    return { title: "Cooking lessons", music: "harvest", back: ["home"], lines: ["Home kitchen versions of foods from many nations. Children should cook with a grown-up.", "You have finished " + foods.filter(function (r) { return save.cooked.indexOf(r.id) >= 0; }).length + " of " + foods.length + " lessons."], say: "Cooking lessons. Choose a dish. Children should cook with a grown-up.",
+      buttons: foods.map(function (r) { return recipeButton(save, r); }).concat([{ label: "Herbal recipes", desc: "Teas, drinks and foods with herbs", go: ["herbrecipes"] }, back(["home"])]) };
   },
   recipe: function (save, id) {
     var r = RECIPES.filter(function (x) { return x.id === id; })[0], head = "Food of the " + r.from + ". " + r.level + ". Takes " + r.time + ". Serves " + r.serves + ".";
     if (/^(many|the |Great)/.test(r.from)) head = head.replace("Food of the ", "From ");
-    return { title: r.name, back: ["cooking"], reading: true, lines: [head, r.lesson, { head: "You need" }].concat(r.need, [{ head: "Safety" }, r.safe, { head: "Steps" }], r.steps.map(function (s, i) { return (i + 1) + ". " + s; })), short: r.name,
+    if (r.herb) head = "From " + r.from + ". " + r.level + ". Takes " + r.time + ". Serves " + r.serves + ".";
+    var up = [r.herb ? "herbrecipes" : "cooking"];
+    return { title: r.name, back: up, reading: true, lines: [head, r.lesson, { head: "You need" }].concat(r.need, [{ head: "Safety" }, r.safe, { head: "Steps" }], r.steps.map(function (s, i) { return (i + 1) + ". " + s; })), short: r.name,
       say: r.name + ". " + head + " " + r.lesson + " Safety: " + r.safe + " Press Start cooking to go step by step.",
-      buttons: [{ label: "Start cooking, step by step", go: ["cook", id, 0] }, { label: "Hear what you need", say: "You need: " + r.need.join(". ") + ".", short: "What you need" }, back(["cooking"])] };
+      buttons: [{ label: "Start cooking, step by step", go: ["cook", id, 0] }, { label: "Hear what you need", say: "You need: " + r.need.join(". ") + ".", short: "What you need" }, back(up)] };
   },
   cook: function (save, id, n) {
     var r = RECIPES.filter(function (x) { return x.id === id; })[0], total = r.steps.length;
     if (n === total) {
       if (save.cooked.indexOf(id) < 0) save.cooked.push(id);
       var out = progress(save, { cook: 1 }), t = "You made " + r.name + "! Check that the stove and oven are off. " + out.messages.join(" ");
-      return { title: "Lesson complete", sound: "fanfare", music: "harvest", back: ["cooking"], lines: [{ head: t }], say: t, buttons: [{ label: "More cooking lessons", go: ["cooking"] }, { label: "Home", go: ["home"] }] };
+      return { title: "Lesson complete", sound: "fanfare", music: "harvest", back: [r.herb ? "herbrecipes" : "cooking"], lines: [{ head: t }], say: t, buttons: [{ label: r.herb ? "More herbal recipes" : "More cooking lessons", go: [r.herb ? "herbrecipes" : "cooking"] }, { label: "Home", go: ["home"] }] };
     }
     var step = "Step " + (n + 1) + " of " + total + ". " + r.steps[n];
     return { title: r.name + ", step " + (n + 1), music: null, sound: "page", back: ["recipe", id], lines: [{ head: step }], say: (n === 0 ? "Safety first: " + r.safe + " " : "") + step,
@@ -219,6 +224,64 @@ var PAGES = {
     return { title: "Drums and rattles", music: null, digits: true, back: ["music"], lines: ["Press the keys 1 to 5, or the buttons. Try a slow, even beat, like a heart."], say: "Drums and rattles. Press the keys 1 to 5. Try a slow, even beat.",
       buttons: [["Large drum", "drum0"], ["Frame drum", "drum1"], ["Water drum", "drum2"], ["Rattle", "rattle"], ["Jingles", "jingle"]].map(function (x) { return { label: x[0], sound: x[1] }; }).concat([back(["music"])]) };
   },
+  // ---- instruments
+  instruments: function (save) {
+    return { title: "Instruments", music: null, back: ["home"], lines: [INSTRUMENTS.length + " instruments of the Native nations. You have heard " + save.instruments.length + ".", "The sounds are made by the app, to give you an idea. A real instrument, played by a Native musician, is far better.", "Some instruments, such as eagle bone whistles, are sacred. They are left out on purpose."],
+      say: "Instruments. " + INSTRUMENTS.length + " instruments, and you have heard " + save.instruments.length + ". Choose a family, or play the listening game.",
+      buttons: [{ label: "Listening game: name the instrument", go: ["earquiz"], desc: "You have named " + save.earRight }].concat(Object.keys(FAMILIES).map(function (f) { return { label: FAMILIES[f].name, desc: FAMILIES[f].about, go: ["family", f] }; }),
+        [{ label: "Play the flute", go: ["flute"] }, { label: "Play the drums and rattles", go: ["drums"] }, { label: "Music room", go: ["music"] }, back(["home"])]) };
+  },
+  family: function (save, f) {
+    return { title: FAMILIES[f].name, music: null, back: ["instruments"], lines: [FAMILIES[f].about], say: FAMILIES[f].name + ". " + FAMILIES[f].about + " Choose one.",
+      buttons: INSTRUMENTS.filter(function (x) { return x.family === f; }).map(function (x) { return { label: x.name + (save.instruments.indexOf(x.id) >= 0 ? ", heard" : ""), go: ["instrument", x.id] }; }).concat([back(["instruments"])]) };
+  },
+  instrument: function (save, id) {
+    var i = INSTRUMENTS.map(function (x) { return x.id; }).indexOf(id), x = INSTRUMENTS[i], nx = INSTRUMENTS[(i + 1) % INSTRUMENTS.length];
+    if (save.instruments.indexOf(id) < 0) save.instruments.push(id);
+    var extra = progress(save, { music: 1 }).messages.join(" "), l = ["Played by " + x.from + ".", "How it is made: " + x.made, "How it is played: " + x.play];
+    return { title: x.name, music: null, sound: x.sound, sayWait: Math.round(SK.SOUND_LEN[x.sound] * 1000), back: ["family", x.family], reading: true, lines: l.concat(extra ? [{ head: extra }] : []), short: x.name + ". " + extra, say: x.name + ". " + l.join(" ") + " " + extra,
+      buttons: [{ label: "Hear the " + x.name.toLowerCase(), sound: x.sound }, { label: "Read it again", say: l.join(" "), short: x.name }, { label: "Next instrument: " + nx.name, go: ["instrument", nx.id] }, back(["family", x.family])] };
+  },
+  earquiz: function () {
+    var x = pick(INSTRUMENTS, Math.random), c = [x], y;
+    while (c.length < 4) { y = pick(INSTRUMENTS, Math.random); if (c.indexOf(y) < 0) c.push(y); }
+    c.sort(function (a, b) { return a.name < b.name ? -1 : 1; });
+    return { title: "Name the instrument", music: null, sound: x.sound, soundWait: 1700, digits: true, back: ["instruments"], lines: [{ head: "Listen. Which instrument is it?" }], say: "Which instrument is it?",
+      buttons: c.map(function (o) { return { label: o.name, go: ["earanswer", x.id, o.id], digit: true }; }).concat([{ label: "Hear it again", sound: x.sound }, back(["instruments"])]) };
+  },
+  earanswer: function (save, id, chosen) {
+    var by = function (k) { return INSTRUMENTS.filter(function (x) { return x.id === k; })[0]; }, x = by(id), o = by(chosen), good = x === o;
+    if (good) save.earRight++;
+    var extra = progress(save, { music: good ? 1 : 0 }).messages.join(" "), t = (good ? "Yes! It is the " + x.name.toLowerCase() + ". You have named " + save.earRight + "." : "No, that was the " + x.name.toLowerCase() + ", not the " + o.name.toLowerCase() + ".") + (extra ? " " + extra : "");
+    return { title: good ? "Right" : "Not this time", music: null, sound: good ? "right" : "wrong", back: ["instruments"], lines: [{ head: t }], say: t,
+      buttons: [{ label: "Next sound", go: ["earquiz"] }, { label: "Hear the " + x.name.toLowerCase(), sound: x.sound }].concat(good ? [] : [{ label: "Hear the " + o.name.toLowerCase(), sound: o.sound }], [{ label: "Learn about the " + x.name.toLowerCase(), go: ["instrument", x.id] }, back(["instruments"])]) };
+  },
+  // ---- herbs
+  herbs: function (save) {
+    var h = RECIPES.filter(function (r) { return r.herb; });
+    return { title: "Herbs and remedies", music: "cedar", back: ["home"], lines: ["Herbal recipes are teas, drinks and foods you can make. Plant remedies tell how people used plants for healing, and what doctors say today.", REMEDY_NOTE], say: "Herbs and remedies. Choose herbal recipes, or plant remedies. " + REMEDY_NOTE,
+      buttons: [{ label: "Herbal recipes", desc: h.length + " teas, drinks and foods, step by step", go: ["herbrecipes"] }, { label: "Plant remedies", desc: REMEDIES.length + " plants and their history", go: ["remedies"] }, { label: "Safety first", go: ["herbsafety"] }, back(["home"])] };
+  },
+  herbrecipes: function (save) {
+    var h = RECIPES.filter(function (r) { return r.herb; }), d = h.filter(function (r) { return save.cooked.indexOf(r.id) >= 0; }).length;
+    return { title: "Herbal recipes", music: "cedar", back: ["herbs"], lines: ["Drink these because they taste good, not as medicine. Children should cook with a grown-up.", "You have finished " + d + " of " + h.length + "."], say: "Herbal recipes. You have finished " + d + " of " + h.length + ". Children should cook with a grown-up. Choose one.",
+      buttons: h.map(function (r) { return recipeButton(save, r); }).concat([back(["herbs"])]) };
+  },
+  remedies: function (save) {
+    return { title: "Plant remedies", music: "cedar", back: ["herbs"], lines: [REMEDY_NOTE, "You have read " + save.remedies.length + " of " + REMEDIES.length + "."], say: "Plant remedies. This is history, not medical advice. You have read " + save.remedies.length + " of " + REMEDIES.length + ". Choose a plant.",
+      buttons: REMEDIES.map(function (r) { return { label: r.name + (save.remedies.indexOf(r.id) >= 0 ? ", read" : ""), go: ["remedy", r.id] }; }).concat([{ label: "Safety first", go: ["herbsafety"] }, back(["herbs"])]) };
+  },
+  remedy: function (save, id) {
+    var i = REMEDIES.map(function (x) { return x.id; }).indexOf(id), r = REMEDIES[i], nx = REMEDIES[(i + 1) % REMEDIES.length];
+    if (save.remedies.indexOf(id) < 0) save.remedies.push(id);
+    var extra = progress(save, { topic: 1 }).messages.join(" "), l = ["Safety: " + r.safe, "Long ago: " + r.then, "Today: " + r.now, "This is history, not medical advice."];
+    return { title: r.name, sound: "page", back: ["remedies"], reading: true, lines: l.concat(extra ? [{ head: extra }] : []), short: r.name + ". Safety: " + r.safe + " " + extra, say: r.name + ". " + l.join(" ") + " " + extra,
+      buttons: [{ label: "Next plant: " + nx.name, go: ["remedy", nx.id] }, { label: "Read it again", say: l.join(" "), short: r.name }, back(["remedies"])] };
+  },
+  herbsafety: function () {
+    var l = [REMEDY_NOTE].concat(REMEDY_LINES);
+    return { title: "Safety first", back: ["herbs"], reading: true, lines: l, say: "Safety first. " + l.join(" "), short: "Safety first", buttons: [{ label: "Read it again", say: l.join(" "), short: "Safety first" }, back(["herbs"])] };
+  },
   // ---- quests, achievements, progress, help
   quests: function (save) {
     var d = dailyQuests(save), l = d.quests.map(questLine), tail = "You have " + save.beads + " beads. Streak: " + plural(save.streak, "day") + ". Best streak: " + plural(save.bestStreak, "day") + ".";
@@ -233,7 +296,7 @@ var PAGES = {
   },
   progress: function (save) {
     var l = [totalLevels(save) + " of " + LEVELS * GAMES.length + " levels finished, with " + totalStars(save) + " stars.", save.stats.questsDone + " daily quests done. Best streak: " + plural(save.bestStreak, "day") + ". " + save.beads + " beads.",
-      save.storiesRead.length + " of " + STORIES.length + " stories read. " + save.topicsRead.length + " of " + TOPICS.length + " library topics read.", testsPassed(save) + " of " + TESTS.length + " tests passed. " + save.cooked.length + " of " + RECIPES.length + " cooking lessons and " + save.heard.length + " of " + MUSIC_LESSONS.length + " music lessons done."];
+      save.storiesRead.length + " of " + STORIES.length + " stories read. " + save.topicsRead.length + " of " + TOPICS.length + " library topics read.", testsPassed(save) + " of " + TESTS.length + " tests passed. " + save.cooked.length + " of " + RECIPES.length + " cooking lessons and herbal recipes, and " + save.heard.length + " of " + MUSIC_LESSONS.length + " music lessons done.", save.instruments.length + " of " + INSTRUMENTS.length + " instruments heard, " + save.earRight + " named in the listening game. " + save.remedies.length + " of " + REMEDIES.length + " plant remedies read."];
     GAMES.forEach(function (g) { l.push(g.name + ": " + levelsDone(save, g.id) + " levels done, " + gameStars(save, g.id) + " stars."); });
     return { title: "My progress", back: ["home"], reading: true, lines: l, say: l.join(" "), short: "My progress", buttons: [back(["home"])] };
   },
@@ -251,6 +314,8 @@ var HELP_TEXT = [
   "Sign in and save: make a player with your name. A password is only needed if you want one. Your levels, stars, beads, quests, tests, stories and lessons save by themselves on this device. Guests can play, but nothing is saved.",
   "Daily quests: three new ones each day. Each gives 10 beads, and all three give 20 more.",
   "Story library: three shelves hold history and true lives, myths and legends, and animal tales and other stories. You can also look by nation, by book, or from A to Z. Add the ones you love to your favorites. The library keeps your page, so you can stop and keep reading later.",
+  "Instruments: hear " + INSTRUMENTS.length + " instruments and learn who plays them. In the listening game, a sound plays and you name it with the keys 1 to 4.",
+  "Herbs and remedies: herbal recipes are for good taste. Plant remedies are history, not medical advice. Sources: Uses of Plants by the Indians of the Missouri River Region, by Melvin Gilmore, 1919, and health pages from the National Institutes of Health, MedlinePlus, Mount Sinai and state extension services.",
   "The stories are by Zitkala-Sa, of the Yankton Dakota, Charles Eastman, of the Santee Dakota, partly with Elaine Goodale Eastman, and E. Pauline Johnson, a Mohawk author who wrote down what Chief Joe Capilano, of the Squamish, told her. The Cherokee stories were told by Swimmer, John Ax and other Cherokee storytellers to James Mooney. The books are in the public domain, and their words are not changed. The texts come from Project Gutenberg.",
   "About respect: this app was made to learn and to honor, and it was not made by a Native nation. Sacred songs and ceremonies are left out on purpose. The best teachers are Native people themselves: visit tribal museums, read Native authors, and listen to Native musicians. If a fact is wrong, please tell us, so we can fix it.",
   "The music and sounds are made by the app, and are not traditional songs of any nation.",

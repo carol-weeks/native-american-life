@@ -17,7 +17,7 @@ const HERE = GLib.path_get_dirname(System.programPath || System.programInvocatio
 const WWW = GLib.getenv("NATIVE_AMERICAN_LIFE_WWW") || GLib.build_filenamev([HERE, "..", "www"]);
 const SILENT = !!GLib.getenv("NATIVE_AMERICAN_LIFE_SILENT");   // tests: no speech, no sound
 function readText(path) { const [, bytes] = GLib.file_get_contents(path); return new TextDecoder().decode(bytes); }
-const FILES = ["nations.js", "library.js", "stories.js", "engine.js", "pages.js", "sounds.js", "draw.js"];
+const FILES = ["nations.js", "library.js", "healing.js", "stories.js", "engine.js", "pages.js", "sounds.js", "draw.js"];
 const NS = (0, eval)(FILES.map(f => readText(GLib.build_filenamev([WWW, f]))).join("\n;\n") +
   "\n;({ VERSION, GAMES, GAME, DIFFICULTY, PAGES, WELCOME, newSave, fixSave, startRound, roundStart, roundPress, roundKey, roundTick, totalStars, makeRng, plural, drawRound, SK })");
 
@@ -163,7 +163,7 @@ class Win {
     const scroll = new Gtk.ScrolledWindow({ hscrollbar_policy: Gtk.PolicyType.NEVER }); scroll.add(box);
     this.stack.add_named(scroll, id); scroll.show_all(); this.stack.set_visible_child_name(id);
     for (const n of this.stack.get_children()) if (n !== scroll) this.stack.remove(n);
-    this.pageId = id; this.backFn = null; this.digits = null; this.win.set_title(title.startsWith(NAME) ? title : title + " - " + NAME);
+    this.pageCount = (this.pageCount || 0) + 1; this.pageId = id; this.backFn = null; this.digits = null; this.win.set_title(title.startsWith(NAME) ? title : title + " - " + NAME);
     if (focus) { this.quiet = true; focus.grab_focus(); this.quiet = false; }
   }
   onFocus(widget) {
@@ -205,9 +205,12 @@ class Win {
     this.backFn = spec.back ? () => this.open(...spec.back) : spec.backAct ? () => this.job(spec.backAct) : null;
     this.digits = spec.digits ? spec.buttons : null;
     if (spec.music !== undefined) this.audio.music(spec.music);
-    if (spec.sound) this.audio.play(spec.sound);
-    this.say(spec.say, true, spec.short);
+    if (spec.sound) this.later(spec.soundWait, () => this.audio.play(spec.sound));
+    if (spec.sayWait) this.speaker.stop();
+    this.later(this.settings.sounds ? spec.sayWait : 0, () => this.say(spec.say, true, spec.short));
   }
+  // A page may hold back its sound or its words, so they do not talk over each other. Leaving the page stops both.
+  later(ms, fn) { if (!ms) { fn(); return; } const n = this.pageCount; GLib.timeout_add(GLib.PRIORITY_DEFAULT, ms, () => { if (n === this.pageCount) fn(); return false; }); }
   open(name, ...args) { if (name === "home") this.homePage(); else this.show(NS.PAGES[name](this.save(), ...args), [name, ...args]); }
   job(name) { if (name === "account") this.accountPage(); else if (name === "settings") this.settingsPage(); else this.signInPage(); }
   doButton(b) {
@@ -383,7 +386,7 @@ class Win {
       return true;
     }
     if (this.win.get_focus() instanceof Gtk.Entry) return false;
-    if (this.digits && /^(KP_)?[1-9]$/.test(name)) { const b = this.digits[name.slice(-1) - 1]; if (b && b.sound) this.audio.play(b.sound); return true; }
+    if (this.digits && /^(KP_)?[1-9]$/.test(name)) { const b = this.digits[name.slice(-1) - 1]; if (b && b.sound) this.audio.play(b.sound); else if (b && b.digit) this.doButton(b); return true; }
     if (this.pageId === "play" && this.R) {
       if (ev.get_state()[1] & (Gdk.ModifierType.CONTROL_MASK | Gdk.ModifierType.MOD1_MASK)) return false;
       const R = this.R; let a = null;
