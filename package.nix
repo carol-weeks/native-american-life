@@ -1,37 +1,65 @@
 # SPDX-License-Identifier: AGPL-3.0-or-later
-# Many Nations With Sona. Copyright (C) 2026 Carol and Josh (jhdrummer3).
+# Native American Life. Copyright (C) 2026 Carol and Josh (jhdrummer3).
 { lib, stdenv, gjs, gtk3, gobject-introspection, wrapGAppsHook3, gst_all_1, at-spi2-core
-, gsettings-desktop-schemas, python3, espeak-ng, procps }:
+, gsettings-desktop-schemas, python3, espeak-ng, procps, fetchurl, piper-tts }:
 
-stdenv.mkDerivation {
-  pname = "many-nations-with-sona";
-  version = "1.0.0";
-  src = lib.cleanSource ./.;
+# Two Piper voices that run on this computer (rhasspy/piper-voices): Kristin (public domain) and
+# Joe (CC0). Without Piper, eSpeak NG talks. See VOICES.md.
+let
+  voices = "https://huggingface.co/rhasspy/piper-voices/resolve/main/en/en_US";
+  kristin = fetchurl { url = "${voices}/kristin/medium/en_US-kristin-medium.onnx"; hash = "sha256-WEmVf5Kcv3IMJY+EWGktYQP/8vDj07GcgllHS7BqGNQ="; };
+  kristinConfig = fetchurl { url = "${voices}/kristin/medium/en_US-kristin-medium.onnx.json"; hash = "sha256-VoFCbUrq0iGV3nBTHu7t20ZJPPr/xXZLLqPbc0KLZRw="; };
+  joe = fetchurl { url = "${voices}/joe/medium/en_US-joe-medium.onnx"; hash = "sha256-q/S5mONARcvQDq8FDeLeYg+B3tbri4WiSwIqHCs/CNI="; };
+  joeConfig = fetchurl { url = "${voices}/joe/medium/en_US-joe-medium.onnx.json"; hash = "sha256-m5GmUgkP+opJ42Vpr6msyOrSs6IqlQ6ObKEZFPPoXVY="; };
+in stdenv.mkDerivation {
+  pname = "native-american-life";
+  version = "1.5.0";
+  # The Windows and Android build folders are large and not needed here.
+  src = lib.cleanSourceWith {
+    src = lib.cleanSource ./.;
+    filter = path: type: !(type == "directory" && (baseNameOf path == "build" || baseNameOf path == "cache"));
+  };
   nativeBuildInputs = [ wrapGAppsHook3 gobject-introspection ];
   buildInputs = [ gjs gtk3 at-spi2-core gsettings-desktop-schemas gst_all_1.gstreamer gst_all_1.gst-plugins-base gst_all_1.gst-plugins-good ];
   dontBuild = true;
   installPhase = ''
     runHook preInstall
-    d=$out/share/many-nations-with-sona
-    mkdir -p $d/www $d/linux $out/bin
-    cp www/nations.js www/library.js www/stories.js www/engine.js www/pages.js www/sounds.js www/draw.js $d/www/
-    cp linux/main.js linux/makesounds.js linux/speak_helper.py linux/app_voices.py $d/linux/
-    cat > $out/bin/many-nations-with-sona <<SH
+    d=$out/share/native-american-life
+    mkdir -p $d/www $d/linux $d/voices $out/bin $out/libexec
+    cp www/nations.js www/library.js www/healing.js www/leaders.js www/stories.js www/engine.js www/pages.js www/sounds.js www/voice.js www/draw.js $d/www/
+    cp linux/main.js linux/makesounds.js linux/voice_helper.py $d/linux/
+    cp LICENSE VOICES.md $d/
+    cat > $out/bin/native-american-life <<SH
     #!${stdenv.shell}
     exec ${gjs}/bin/gjs $d/linux/main.js "\$@"
     SH
-    chmod +x $out/bin/many-nations-with-sona
-    install -Dm644 data/org.sona.ManyNations.desktop $out/share/applications/org.sona.ManyNations.desktop
-    install -Dm644 data/org.sona.ManyNations.svg $out/share/icons/hicolor/scalable/apps/org.sona.ManyNations.svg
+    chmod +x $out/bin/native-american-life
+    install -Dm644 data/org.sona.NativeAmericanLife.desktop $out/share/applications/org.sona.NativeAmericanLife.desktop
+    install -Dm644 data/org.sona.NativeAmericanLife.svg $out/share/icons/hicolor/scalable/apps/org.sona.NativeAmericanLife.svg
+    # The voice helper runs with Piper's own Python and libraries
+    # (the first three lines of Piper's program set them up).
+    v=$out/libexec/native-american-life-voices
+    head -n 3 ${piper-tts}/bin/.piper-wrapped > $v
+    grep -q site.addsitedir $v || { echo "Piper's program changed: update package.nix"; exit 1; }
+    cat linux/voice_helper.py >> $v
+    chmod +x $v
+    ln -s ${kristin} $d/voices/kristin.onnx; ln -s ${kristinConfig} $d/voices/kristin.onnx.json
+    ln -s ${joe} $d/voices/joe.onnx; ln -s ${joeConfig} $d/voices/joe.onnx.json
+    printf 'helper=%s\nkristin=%s\njoe=%s\n' $v $d/voices/kristin.onnx $d/voices/joe.onnx > $d/linux/natural_voices.cfg
     runHook postInstall
   '';
   preFixup = ''
     gappsWrapperArgs+=(--prefix PATH : ${lib.makeBinPath [ python3 espeak-ng procps gjs ]})
   '';
+  # Both voices really speak.
+  doInstallCheck = true;
+  installCheckPhase = ''
+    $out/libexec/native-american-life-voices --check $out/share/native-american-life/voices/kristin.onnx $out/share/native-american-life/voices/joe.onnx
+  '';
   meta = {
-    description = "Many Nations With Sona: games, stories, facts, tests, cooking and music about Native nations, for blind and sighted people";
+    description = "Native American Life: games, stories, facts, tests, cooking and music about Native nations, for blind and sighted people";
     license = lib.licenses.agpl3Plus;
-    mainProgram = "many-nations-with-sona";
+    mainProgram = "native-american-life";
     platforms = lib.platforms.linux;
   };
 }

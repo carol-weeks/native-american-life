@@ -1,17 +1,19 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
-// Many Nations With Sona for phones (Android), Windows and web browsers (iPhone too).
+// Native American Life for phones (Android), Windows and web browsers (iPhone too).
 // Copyright (C) 2026 Carol and Josh (jhdrummer3).
 // The games, pages, sounds and pictures are the same files the Linux app uses.
 "use strict";
-const NAME = "Many Nations With Sona";
+const NAME = "Native American Life";
 const $ = id => document.getElementById(id);
 const native = window.AppNative || null;
-const KEY = "manynations";
+const PIPER = !!(native && native.make);      // Windows and Android make Piper voices; a web page uses the device's voice
+if (PIPER) NALVoice.setup(native);
+const KEY = "nativeamericanlife";
 function load() { try { const v = JSON.parse(localStorage.getItem(KEY)); if (v && v.users) return v; } catch (e) { /* none yet */ } return { last: null, users: {} }; }
 const P = load();
 function persist() { if (!user) return; try { localStorage.setItem(KEY, JSON.stringify(P)); } catch (e) { say("Could not save. The storage for this app may be full.", true); } }
-const DEFAULTS = { speech: true, rate: 1, sounds: true, effectsVolume: 90, music: true, musicVolume: 30, difficulty: "Normal", sayLanes: true, pictures: true, big: false, contrast: false };
-function fillSettings(s) { s = s || {}; for (const k in DEFAULTS) if (!(k in s)) s[k] = DEFAULTS[k]; for (const k of Object.keys(s)) if (!(k in DEFAULTS)) delete s[k]; if (!DIFFICULTY[s.difficulty]) s.difficulty = "Normal"; return s; }
+const DEFAULTS = { speech: true, voice: "kristin", rate: 1, sounds: true, effectsVolume: 90, music: true, musicVolume: 30, difficulty: "Normal", sayLanes: true, pictures: true, big: false, contrast: false };
+function fillSettings(s) { s = s || {}; for (const k in DEFAULTS) if (!(k in s)) s[k] = DEFAULTS[k]; for (const k of Object.keys(s)) if (!(k in DEFAULTS)) delete s[k]; if (!DIFFICULTY[s.difficulty]) s.difficulty = "Normal"; if (!NALVoice.VOICES[s.voice]) s.voice = "kristin"; return s; }
 let user = null, signedIn = false, S = fillSettings({}), guestSave = newSave();
 const prof = () => user ? P.users[user] : null;
 function save() { const p = prof(); if (!p) return guestSave; p.save = fixSave(p.save); return p.save; }
@@ -22,18 +24,17 @@ async function hashPin(pin, salt) {
 }
 const newSalt = () => Math.random().toString(36).slice(2) + Date.now().toString(36);
 
-// ---- Speech: the device's voice speaks every instruction (unless turned off).
+// ---- Speech: Piper, or the device's voice on a web page, speaks every instruction (unless turned off).
 let lastText = "", alt = false;
 function say(text, urgent, short) {
   if (!text) return;
   lastText = text; alt = !alt;
   $("status").textContent = (short || text) + (alt ? "" : " ");
   if (!S.speech) return;
-  if (native && native.speakAs) native.speakAs(text, S.rate, 1, "", !!urgent);
-  else if (native && native.speak) native.speak(text, S.rate, !!urgent);
+  if (PIPER) NALVoice.say(text, !!urgent, S.rate, S.voice);
   else if (window.speechSynthesis) { if (urgent) speechSynthesis.cancel(); const u = new SpeechSynthesisUtterance(text); u.rate = S.rate; u.lang = "en-US"; speechSynthesis.speak(u); }
 }
-function hush() { if (native && native.stop) native.stop(); else if (window.speechSynthesis) speechSynthesis.cancel(); }
+function hush() { if (PIPER) NALVoice.stop(); else if (window.speechSynthesis) speechSynthesis.cancel(); }
 
 // ---- Sound: effects made when first needed; tunes made in the background (a Web Worker).
 let ac = null; const buffers = {}; let musicSrc = null, musicGain = null, song = null; const pending = {};
@@ -43,11 +44,11 @@ function audio() {
   return ac;
 }
 function toBuffer(b) { const a = audio(); if (!a) return null; const buf = a.createBuffer(2, b.l.length, SK.SOUND_RATE); buf.copyToChannel(b.l, 0); buf.copyToChannel(b.r, 1); return buf; }
-let worker = null;
+let worker = null, songLoud = false;
 try {
   const src = "var SKIT=(" + SonaSoundKit.toString() + ")();onmessage=function(e){var b=SKIT.makeMusic(e.data);postMessage({name:e.data,l:b.l,r:b.r},[b.l.buffer,b.r.buffer]);};";
   worker = new Worker(URL.createObjectURL(new Blob([src], { type: "text/javascript" })));
-  worker.onmessage = e => { buffers["m:" + e.data.name] = toBuffer(e.data); delete pending[e.data.name]; if (song === e.data.name) { song = null; music(e.data.name); } };
+  worker.onmessage = e => { buffers["m:" + e.data.name] = toBuffer(e.data); delete pending[e.data.name]; if (song === e.data.name) { song = null; music(e.data.name, songLoud); } };
 } catch (e) { worker = null; }
 function play(name, pan, vol) {
   if (!S.sounds) return; const a = audio(); if (!a) return;
@@ -60,18 +61,19 @@ function play(name, pan, vol) {
   node.connect(a.destination); src.start();
 }
 function stopMusic() { if (musicSrc) { try { musicSrc.stop(); } catch (e) { /* already stopped */ } musicSrc = null; } }
-function music(name) {
+// loud: a song the player chose to hear, not music in the background.
+function music(name, loud) {
   if (song === name && musicSrc) return;
-  stopMusic(); song = name;
+  stopMusic(); song = name; songLoud = !!loud;
   if (!name || !S.music) return;
   const a = audio(); if (!a) return;
   const b = buffers["m:" + name];
-  if (!b) { if (worker) { if (!pending[name]) { pending[name] = 1; worker.postMessage(name); } } else setTimeout(() => { if (song === name) { buffers["m:" + name] = toBuffer(SK.makeMusic(name)); song = null; music(name); } }, 400); return; }
+  if (!b) { if (worker) { if (!pending[name]) { pending[name] = 1; worker.postMessage(name); } } else setTimeout(() => { if (song === name) { buffers["m:" + name] = toBuffer(SK.makeMusic(name)); song = null; music(name, songLoud); } }, 400); return; }
   musicSrc = a.createBufferSource(); musicSrc.buffer = b; musicSrc.loop = true;
-  musicGain = a.createGain(); musicGain.gain.value = S.musicVolume / 100;
+  musicGain = a.createGain(); musicGain.gain.value = Math.max(S.musicVolume, songLoud ? 80 : 0) / 100;
   musicSrc.connect(musicGain).connect(a.destination); musicSrc.start();
 }
-function refreshMusic() { const s = song; stopMusic(); song = null; music(s); }
+function refreshMusic() { const s = song; stopMusic(); song = null; music(s, songLoud); }
 function canvasPen(c) {
   const col = a => "rgb(" + a.map(v => Math.round(v * 255)).join(",") + ")";
   return {
@@ -102,12 +104,12 @@ function btn(label, fn, desc, aria) {
 const p_ = (text, cls) => el("p", { text: text, cls: cls || "" });
 function page(id, title, kids, focus, back) {
   if (id !== "play") stopRound();
-  digitButtons = null;
+  digitButtons = null; pageCount++;
   pageId = id; backFn = back || null;
   const m = $("main"); m.innerHTML = "";
   const h = el("h1", { text: title, tabindex: "-1" }); m.appendChild(h);
   for (const k of kids) if (k) m.appendChild(k);
-  document.title = title + " - " + NAME; (focus || h).focus(); window.scrollTo(0, 0);
+  document.title = title.startsWith(NAME) ? title : title + " - " + NAME; (focus || h).focus(); window.scrollTo(0, 0);
 }
 function select(id, label, options, value, onChange) {
   const s = el("select", { id: id });
@@ -126,15 +128,19 @@ function show(spec) {
   page(spec.id || here[0], spec.title, words.concat(buttons), spec.reading && !S.speech ? null : buttons[0], back);
   if (spec.digits) digitButtons = buttons;
   if (spec.music !== undefined) music(spec.music);
-  if (spec.sound) play(spec.sound);
-  say(spec.say, true, spec.short);
+  if (spec.sound) later(spec.soundWait, () => play(spec.sound));
+  if (spec.sayWait) hush();
+  later(S.sounds ? spec.sayWait : 0, () => say(spec.say, true, spec.short));
 }
+// A page may hold back its sound or its words, so they do not talk over each other. Leaving the page stops both.
+let pageCount = 0;
+function later(ms, fn) { if (!ms) { fn(); return; } const n = pageCount; setTimeout(() => { if (n === pageCount) fn(); }, ms); }
 let digitButtons = null;
 function open(name, ...args) { const spec = PAGES[name](save(), ...args); spec.here = [name, ...args]; show(spec); }
 function act_(name) { ({ account: accountPage, settings: settingsPage, signin: () => signInPage() })[name](); }
 function doButton(b) {
   if (b.sound) play(b.sound);
-  if ("tune" in b) { song = null; music(b.tune); }
+  if ("tune" in b) { hush(); stopMusic(); song = null; music(b.tune, b.loud); if (b.tune && !S.music) { say("Music is off. Press F4 to turn it on.", true); return; } }
   if (b.say) say(b.say, true, b.short);
   if (b.go) { if (b.go[0] === "home") homePage(); else open(...b.go); } else if (b.play) startGame(b.play[0], b.play[1]); else if (b.act) act_(b.act);
 }
@@ -270,8 +276,9 @@ function settingsPage() {
   const range = (label, key, lo, hi, step, after) => { const id = "s_" + key, r = el("input", { type: "range", id: id, min: String(lo), max: String(hi), step: String(step) }); r.value = S[key]; r.addEventListener("change", () => { S[key] = parseFloat(r.value); keep(); if (after) after(); }); return el("label", { for: id }, [document.createTextNode(label + " "), r]); };
   const speeds = Object.keys(DIFFICULTY);
   const [dl, ds] = select("s_difficulty", "Speed of the listening games", speeds.map(n => n + (n === "Easy" ? ", slower" : n === "Hard" ? ", faster" : "")), speeds.indexOf(S.difficulty), v => { S.difficulty = speeds[v]; keep(); say("Speed: " + S.difficulty + ".", true); });
+  const who = Object.keys(NALVoice.VOICES), voices = PIPER ? select("s_voice", "Voice, who talks", who.map(k => NALVoice.VOICES[k]), who.indexOf(S.voice), v => { S.voice = who[v]; keep(); say("Hello, my name is " + NALVoice.VOICES[S.voice].split(",")[0] + ". I will read to you.", true); }) : [];
   page("settings", "Settings", [dl, ds, check("Say left, middle and right in the listening games", "sayLanes"),
-    check("The app's own voice", "speech", () => { if (!S.speech) hush(); }), range("Voice speed", "rate", 0.5, 2, 0.1),
+    check("The app's own voice", "speech", () => { if (!S.speech) hush(); }), ...voices, range("Voice speed", "rate", 0.5, 2, 0.1),
     check("Sound effects", "sounds"), range("Effects volume", "effectsVolume", 0, 100, 5), check("Music", "music", refreshMusic), range("Music volume", "musicVolume", 0, 100, 5, () => { if (musicGain) musicGain.gain.value = S.musicVolume / 100; }),
     check("Show pictures", "pictures"), check("Large text", "big"), check("High contrast", "contrast"),
     p_(user ? "Settings are saved for " + user + "." : "You are a guest: settings are not saved."), btn("Back", () => homePage())], ds, () => homePage());
@@ -288,7 +295,7 @@ document.addEventListener("keydown", e => {
   if (e.key === "F3") { e.preventDefault(); S.sounds = !S.sounds; persist(); say(S.sounds ? "Sound effects on." : "Sound effects off.", true); return; }
   if (e.key === "F4") { e.preventDefault(); S.music = !S.music; persist(); refreshMusic(); say(S.music ? "Music on." : "Music off.", true); return; }
   if (e.ctrlKey || e.altKey || e.metaKey || /INPUT|SELECT/.test(document.activeElement && document.activeElement.tagName)) return;
-  if (digitButtons && /^[1-9]$/.test(e.key)) { const b = digitButtons[e.key - 1]; if (b && b._spec.sound && !e.repeat) { e.preventDefault(); play(b._spec.sound); } return; }
+  if (digitButtons && /^[1-9]$/.test(e.key)) { const b = digitButtons[e.key - 1]; if (b && (b._spec.sound || b._spec.digit) && !e.repeat) { e.preventDefault(); if (b._spec.sound) play(b._spec.sound); else doButton(b._spec); } return; }
   if (pageId !== "play" || !R) return;
   let a = null;
   if (e.key === "F5") a = "repeat"; else if (e.key === "F6") a = "hint";
@@ -304,7 +311,7 @@ function wakeUp() { audio(); if (firstTouch) { firstTouch = false; if (!native &
 document.addEventListener("pointerdown", wakeUp, { once: true });
 // Android: the Back button, and leaving the app.
 window.appBack = () => { if (backFn) { hush(); backFn(); return true; } return false; };
-window.appPause = () => { persist(); stopMusic(); song = null; if (R && !R.over && R.game !== "test") leaveRound(); };
+window.appPause = () => { persist(); hush(); stopMusic(); song = null; if (R && !R.over && R.game !== "test") leaveRound(); };
 
 applyLooks();
 signInPage(true);

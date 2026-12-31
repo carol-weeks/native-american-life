@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
-// Many Nations With Sona: twelve games with 200 levels each, tests, saving,
+// Native American Life: twelve games with 200 levels each, tests, saving,
 // daily quests and achievements. The Linux, phone, Windows and web apps all
 // use this same file. Copyright (C) 2026 Carol and Josh (jhdrummer3).
 //
@@ -9,7 +9,7 @@
 // { say, sound, pan, urgent }. When R.over is true the round is finished and
 // already recorded in the save (R.result tells what happened).
 "use strict";
-var VERSION = "1.0.0";
+var VERSION = "1.5.0";
 var LEVELS = 200;
 var GAMES = [
   { id: "match", name: "Matching Game", about: "Turn over cards and find the pairs: nations, people, homes, foods, tools and place names.", music: "harvest" },
@@ -25,6 +25,7 @@ var GAMES = [
   { id: "snake", name: "Snow Snake", about: "A winter throwing sport. Listen to the rising sound, and throw when it is highest.", music: null },
   { id: "lacrosse", name: "Lacrosse Shot", about: "Listen for the goalie, then shoot where the goal is open.", music: null }
 ];
+var STORY = {}; STORIES.forEach(function (s) { STORY[s.id] = s; });
 var GAME = {}; GAMES.forEach(function (g) { GAME[g.id] = g; });
 var DIFFICULTY = { Easy: { speed: 0.75 }, Normal: { speed: 1 }, Hard: { speed: 1.3 } };
 
@@ -519,7 +520,7 @@ MAKERS.lacrosse = function (R) {
 var STAT_NAMES = ["levels", "rounds", "trivia", "truth", "riddles", "lands", "testRight", "matches", "words", "count", "rice", "drum", "stones", "snake", "perfectThrow", "goals", "perfect", "questsDone", "daysAll", "story", "topic", "cook", "music", "test"];
 function newSave() {
   var g = {}, st = {}; GAMES.forEach(function (x) { g[x.id] = { unlocked: 1, stars: {}, played: 0 }; }); STAT_NAMES.forEach(function (n) { st[n] = 0; });
-  return { v: 1, games: g, achievements: [], beads: 0, stats: st, daily: null, streak: 0, bestStreak: 0, lastAllDay: "", storiesRead: [], marks: {}, topicsRead: [], cooked: [], heard: [], tests: {} };
+  return { v: 1, games: g, achievements: [], beads: 0, stats: st, daily: null, streak: 0, bestStreak: 0, lastAllDay: "", storiesRead: [], favorites: [], lastStory: "", marks: {}, topicsRead: [], cooked: [], heard: [], instruments: [], songs: [], remedies: [], chiefs: [], animals: [], earRight: 0, tests: {} };
 }
 function fixSave(s) {
   var base = newSave(), k;
@@ -560,9 +561,15 @@ var ACHIEVEMENTS = (function () {
     ["tryall", "Try Everything", "Play all twelve games", function (s) { return GAMES.every(function (g) { return s.games[g.id].played > 0; }); }],
     ["quest1", "Quest Finisher", "Finish all three daily quests in one day", st("daysAll", 1)], ["streak3", "Three Good Days", "Finish the daily quests 3 days in a row", function (s) { return s.bestStreak >= 3; }], ["streak7", "One Good Week", "Finish the daily quests 7 days in a row", function (s) { return s.bestStreak >= 7; }], ["streak30", "One Whole Moon", "Finish the daily quests 30 days in a row", function (s) { return s.bestStreak >= 30; }],
     ["story1", "Good Listener", "Read a story to the end", function (s) { return s.storiesRead.length >= 1; }], ["story10", "Winter Evenings", "Read 10 stories", function (s) { return s.storiesRead.length >= 10; }], ["storyall", "Keeper of Stories", "Read all " + STORIES.length + " stories", function (s) { return s.storiesRead.length >= STORIES.length; }],
+    ["story50", "Fifty Evenings", "Read 50 stories", function (s) { return s.storiesRead.length >= 50; }], ["history10", "Remembering", "Read 10 stories from the history shelf", function (s) { return s.storiesRead.filter(function (id) { return STORY[id] && STORY[id].shelf === "history"; }).length >= 10; }],
     ["topicall", "Library Reader", "Read every topic in the culture library", function (s) { return s.topicsRead.length >= TOPICS.length; }],
     ["cook1", "First Meal", "Finish a cooking lesson", function (s) { return s.cooked.length >= 1; }], ["cook5", "Good Cook", "Finish 5 different cooking lessons", function (s) { return s.cooked.length >= 5; }], ["cookall", "Feast Maker", "Finish every cooking lesson", function (s) { return s.cooked.length >= RECIPES.length; }],
     ["musicall", "Open Ears", "Hear every music lesson", function (s) { return s.heard.length >= MUSIC_LESSONS.length; }],
+    ["kids10", "Story Circle", "Read 10 stories from the children's shelf", function (s) { return s.storiesRead.filter(function (id) { return STORY[id] && STORY[id].shelf === "children"; }).length >= 10; }],
+    ["songsall", "Songs Remembered", "Open every song from long ago", function (s) { return s.songs.length >= OLD_SONGS.length; }],
+    ["install", "Many Voices", "Hear every instrument", function (s) { return s.instruments.length >= INSTRUMENTS.length; }], ["ear10", "Sharp Ears", "Name 10 instruments by their sound", function (s) { return s.earRight >= 10; }],
+    ["herb3", "Tea Maker", "Finish 3 herbal recipes", function (s) { return RECIPES.filter(function (r) { return r.herb && s.cooked.indexOf(r.id) >= 0; }).length >= 3; }], ["remedyall", "Plant Student", "Read about every plant remedy", function (s) { return s.remedies.length >= REMEDIES.length; }],
+    ["chiefsall", "Learning from Leaders", "Read about every famous chief", function (s) { return s.chiefs.length >= CHIEFS.length; }], ["animalsall", "All Our Relatives", "Read the meanings of every animal", function (s) { return s.animals.length >= ANIMALS.length; }],
     ["test1", "Test Passed", "Pass a test", function (s) { return testsPassed(s) >= 1; }], ["testall", "Graduate", "Pass all ten tests", function (s) { return testsPassed(s) >= TESTS.length; }], ["perfect", "Five for Five", "Get every question right in a quiz level", st("perfect", 1)],
     ["rice100", "Full Canoe", "Gather 100 bundles of rice", st("rice", 100)], ["words50", "Good Speller", "Spell 50 words", st("words", 50)], ["pairs100", "Pair Finder", "Find 100 matching pairs", st("matches", 100)], ["goals50", "Sharp Shooter", "Score 50 lacrosse goals", st("goals", 50)], ["perfthrow", "Straight Down the Track", "Make a perfect snow snake throw", st("perfectThrow", 1)],
     ["beads100", "String of Beads", "Collect 100 beads", function (s) { return s.beads >= 100; }]

@@ -1,19 +1,19 @@
 #!/usr/bin/env bash
 # SPDX-License-Identifier: AGPL-3.0-or-later
-# Many Nations With Sona for Linux: build and install it for your user. No root needed.
+# Native American Life for Linux: build and install it for your user. No root needed.
 # Copyright (C) 2026 Carol and Josh (jhdrummer3).
 #
 # From a copy of the source:   bash scripts/build-linux.sh
 # Or download and install the newest version in one step:
-#   curl -fsSL https://raw.githubusercontent.com/sona-groop/many-nations-with-sona/main/scripts/build-linux.sh | bash
+#   curl -fsSL https://raw.githubusercontent.com/sona-groop/native-american-life/main/scripts/build-linux.sh | bash
 #
 # With Nix (Sona, NixOS) it builds with Nix and adds it to your Nix profile.
 # Elsewhere it needs GJS with GTK 3 and GStreamer, and copies the game into
-# ~/.local/share/many-nations-with-sona-program. Your saved progress is not touched.
+# ~/.local/share/native-american-life-program. Your saved progress is not touched.
 set -euo pipefail
 
-REPO=sona-groop/many-nations-with-sona
-APP=many-nations-with-sona
+REPO=sona-groop/native-american-life
+APP=native-american-life
 DATA=${XDG_DATA_HOME:-$HOME/.local/share}
 BIN=$HOME/.local/bin
 say() { printf '%s\n' "$*"; }
@@ -21,7 +21,7 @@ die() { say "Error: $*" >&2; exit 1; }
 
 case "$(uname -s)" in
   Linux) ;;
-  *) die "this script is for Linux. Windows has ManyNations-Setup.exe on the GitHub release page, and any web browser can play https://sona-groop.github.io/many-nations-with-sona/" ;;
+  *) die "this script is for Linux. Windows has NativeAmericanLife-Setup.exe on the GitHub release page, and any web browser can play https://sona-groop.github.io/native-american-life/" ;;
 esac
 
 # Run from a copy of the source? Then build that copy; else download it.
@@ -30,14 +30,14 @@ WORK=""
 if [ -f "$HERE/../www/engine.js" ]; then
   SRC=$(cd "$HERE/.." && pwd)
 else
-  WORK=$(mktemp -d "${TMPDIR:-/tmp}/many-nations-with-sona-build.XXXXXX")
+  WORK=$(mktemp -d "${TMPDIR:-/tmp}/native-american-life-build.XXXXXX")
   trap 'rm -rf "$WORK"' EXIT
-  say "Downloading Many Nations With Sona from GitHub (about 1 MB; it makes its own sounds)."
+  say "Downloading Native American Life from GitHub (about 2 MB; it makes its own sounds, and the voices are 126 MB more)."
   curl -fsSL --retry 3 "https://github.com/$REPO/archive/refs/heads/main.tar.gz" | tar xz -C "$WORK"
   SRC=$(echo "$WORK"/*/); SRC=${SRC%/}
 fi
 
-if command -v nix-build >/dev/null && [ -z "${MANY_NATIONS_NO_NIX:-}" ]; then
+if command -v nix-build >/dev/null && [ -z "${NATIVE_AMERICAN_LIFE_NO_NIX:-}" ]; then
   say "Nix found. Building with Nix."
   OUT=$(nix-build -Q "$SRC" --no-out-link)
   NIX="nix --extra-experimental-features nix-command"
@@ -47,7 +47,7 @@ if command -v nix-build >/dev/null && [ -z "${MANY_NATIONS_NO_NIX:-}" ]; then
   else
     nix-env -i "$OUT" >/dev/null
   fi
-  say "Installed. Open Many Nations With Sona from the Games menu, or run: $APP"
+  say "Installed. Open Native American Life from the Games menu, or run: $APP"
   exit 0
 fi
 
@@ -59,28 +59,37 @@ gjs -c 'imports.gi.versions.Gst = "1.0"; imports.gi.Gst;' 2>/dev/null || missing
 command -v python3 >/dev/null || missing+=("python3 (for speech)")
 if [ ${#missing[@]} -gt 0 ]; then
   say "These are missing: ${missing[*]}"
-  say "On Debian or Ubuntu: sudo apt install gjs gir1.2-gtk-3.0 gir1.2-gstreamer-1.0 gstreamer1.0-plugins-good python3 espeak-ng speech-dispatcher"
-  say "On Fedora: sudo dnf install gjs gtk3 gstreamer1-plugins-good python3 espeak-ng speech-dispatcher"
-  say "On Arch: sudo pacman -S gjs gtk3 gst-plugins-good python espeak-ng speech-dispatcher"
+  say "On Debian or Ubuntu: sudo apt install gjs gir1.2-gtk-3.0 gir1.2-gstreamer-1.0 gstreamer1.0-plugins-good python3 espeak-ng"
+  say "On Fedora: sudo dnf install gjs gtk3 gstreamer1-plugins-good python3 espeak-ng"
+  say "On Arch: sudo pacman -S gjs gtk3 gst-plugins-good python espeak-ng"
   die "install them, then run this script again."
 fi
-command -v espeak-ng >/dev/null || command -v spd-say >/dev/null || say "Note: no speech found. Install espeak-ng or speech-dispatcher to hear the game talk."
+command -v espeak-ng >/dev/null || python3 -c "import piper" 2>/dev/null || say "Note: no speech found. Install Piper or espeak-ng to hear the app talk."
 
-D=$DATA/many-nations-with-sona-program
+D=$DATA/native-american-life-program
 say "Installing into $D."
 rm -rf "$D.new"
 mkdir -p "$D.new/www" "$D.new/linux" "$BIN" "$DATA/applications" "$DATA/icons/hicolor/scalable/apps"
-cp "$SRC"/www/{nations,library,stories,engine,pages,sounds,draw}.js "$D.new/www/"
-cp "$SRC"/linux/main.js "$SRC"/linux/makesounds.js "$SRC"/linux/speak_helper.py "$SRC"/linux/app_voices.py "$D.new/linux/"
-cp "$SRC/LICENSE" "$D.new/"
+cp "$SRC"/www/{nations,library,healing,leaders,stories,engine,pages,sounds,voice,draw}.js "$D.new/www/"
+cp "$SRC"/linux/main.js "$SRC"/linux/makesounds.js "$SRC"/linux/voice_helper.py "$D.new/linux/"
+cp "$SRC/LICENSE" "$SRC/VOICES.md" "$D.new/"
+if python3 -c 'import piper' 2>/dev/null; then
+  say "Getting the two Piper voices (126 MB)."
+  mkdir -p "$D.new/voices"; V=https://huggingface.co/rhasspy/piper-voices/resolve/main/en/en_US
+  for n in kristin joe; do for e in onnx onnx.json; do curl -fsSL --retry 3 -o "$D.new/voices/$n.$e" "$V/$n/medium/en_US-$n-medium.$e"; done; done
+  chmod +x "$D.new/linux/voice_helper.py"
+  printf 'helper=%s\nkristin=%s\njoe=%s\n' "$D/linux/voice_helper.py" "$D/voices/kristin.onnx" "$D/voices/joe.onnx" > "$D.new/linux/natural_voices.cfg"
+else
+  say "Note: Piper is not installed, so eSpeak talks. For the natural voices, install Piper (pip install piper-tts) and run this script again."
+fi
 rm -rf "$D"; mv "$D.new" "$D"
 cat > "$BIN/$APP" <<SH
 #!/bin/sh
 exec gjs "$D/linux/main.js" "\$@"
 SH
 chmod +x "$BIN/$APP"
-cp "$SRC/data/org.sona.ManyNations.svg" "$DATA/icons/hicolor/scalable/apps/"
-sed "s|^Exec=.*|Exec=$BIN/$APP|" "$SRC/data/org.sona.ManyNations.desktop" > "$DATA/applications/org.sona.ManyNations.desktop"
+cp "$SRC/data/org.sona.NativeAmericanLife.svg" "$DATA/icons/hicolor/scalable/apps/"
+sed "s|^Exec=.*|Exec=$BIN/$APP|" "$SRC/data/org.sona.NativeAmericanLife.desktop" > "$DATA/applications/org.sona.NativeAmericanLife.desktop"
 command -v update-desktop-database >/dev/null && update-desktop-database "$DATA/applications" 2>/dev/null || true
-say "Installed. Open Many Nations With Sona from the Games menu, or run: $BIN/$APP"
+say "Installed. Open Native American Life from the Games menu, or run: $BIN/$APP"
 case ":$PATH:" in *":$BIN:"*) ;; *) say "Note: $BIN is not on your PATH, so use the full path above or the menu." ;; esac

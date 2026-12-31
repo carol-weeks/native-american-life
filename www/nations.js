@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
-// Many Nations With Sona: nations, people, words and places.
+// Native American Life: nations, people, words and places.
 // Copyright (C) 2026 Carol and Josh (jhdrummer3).
 //
 // There is no single "Native American culture". Every fact here names the

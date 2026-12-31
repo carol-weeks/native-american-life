@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
-// Many Nations With Sona: the culture library, quiz questions, cooking
+// Native American Life: the culture library, quiz questions, cooking
 // lessons and music lessons. Copyright (C) 2026 Carol and Josh (jhdrummer3).
 "use strict";
 // ---- Culture library: topics with facts ------------------------------------------
@@ -408,9 +408,21 @@ var MUSIC_LESSONS = [
   { name: "Bells and jingles", sound: "jingle", text: "Dancers wear bells on their ankles, so every step can be heard. A jingle dress has rows of metal cones, once rolled from the lids of snuff cans. Hundreds of cones together sound like falling rain." },
   { name: "The Apache fiddle", sound: "fiddle", text: "The Apache fiddle, called tsii' edo'a'tl, or wood that sings, is made from the stalk of an agave plant, with one or two strings of horsehair. Chesley Goseyun Wilson, a San Carlos Apache, is one of its best known makers." },
   { name: "Songs without words", sound: "flute4", text: "Many songs use vocables. These are sounds, such as hey, ya and wey, that carry the feeling of the song. Because they are not words of one language, people from many nations can sing together. Vocables are not nonsense: each one has its own place in the song." },
-  { name: "Listening with respect", sound: "flute2", text: "Some songs are sacred, or belong to one family. They are not in this app, and they should not be recorded or copied. The music here was made new for this app by a computer. It is not a traditional song of any nation. To hear the real thing, listen to Native musicians, such as R. Carlos Nakai, Joanne Shenandoah, the drum group Black Lodge Singers, or go to a powwow." }
+  { name: "Listening with respect", sound: "flute2", text: "Some songs are sacred, or belong to one family. They are not in this app, and they should not be recorded or copied. Most of the music here was made new for this app by a computer. Only the seven tunes in Songs From Long Ago are real songs, written down from Native singers before 1900. To hear the real thing, listen to Native musicians, such as R. Carlos Nakai, Joanne Shenandoah, the drum group Black Lodge Singers, or go to a powwow." }
 ];
 var TUNES = [["river", "River in the Morning", "a slow flute tune"], ["cedar", "Rain on Cedar", "flute and soft rattle"], ["mesa", "Evening on the Mesa", "a low, quiet flute"], ["prairie", "Wind in the Long Grass", "flute and frame drum"], ["harvest", "Three Sisters Garden", "a bright, happy tune"], ["stars", "The Year the Stars Fell", "a gentle night tune"], ["canoe", "Paddles in Time", "a steady tune for paddling"], ["snow", "Snow on the Lake", "a slow winter tune"]];
+
+// Songs from long ago: real tunes. The notes are in sounds.js. None of them belongs to a ceremony.
+var SONG_SOURCE = "From Indian Story and Song from North America, by Alice Fletcher, printed in 1900.";
+var OLD_SONGS = [
+  ["lovecall", "Love Call", "Omaha", "This one was always played on the flute. A young man who was too shy to sing would play from the hills. The girl who knew his tune would hear it, and wait for him at the spring."],
+  ["trysting", "Trysting Love Song", "Omaha", "Trysting means meeting someone in secret. At dawn a young man hid on a hill and sang, I see them coming! A girl and her aunt were walking to the spring for water. The aunt paid no attention, but the girl knew the song was for her."],
+  ["dawn", "Love Song at Dawn", "Omaha", "The words mean: As the day comes forth from night, so I come forth to seek thee. Many Omaha love songs speak of the dawn, because love is like a new day."],
+  ["oldman", "The Old Man's Love Song", "Omaha", "An old man made this song himself. At every dawn he went up a hill and sang, With the dawn I seek thee. Nobody knew who it was for. Later the young men learned it, and sang it to their own sweethearts."],
+  ["teasing", "Song About a Heartbreaker", "Omaha", "This is a funny song. The people made it to tease a young man who broke many hearts. In the song he lies in the sunshine and says, Why blame me? The gods made me as I am! Then he sighs, Hi!"],
+  ["pawnee", "Pawnee Love Song", "Pawnee", "This love song has no words. The music tells of a young man who calls a girl to ride away with him over the wide prairie."],
+  ["bonegame", "Bone Game Song", "a nation of Vancouver Island, in Canada", "Two rows of players face each other. One player hides a small bone in one hand, and moves both hands to the beat, while the other side tries to guess where it is. The singers strike boards on the floor. The book does not say which nation sang it."]
+].map(function (x) { return { id: x[0], name: x[1], from: x[2], text: x[3] }; });
 
 // Tests: longer than a quiz, with a grade at the end.
 var TESTS = [

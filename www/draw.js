@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
-// Many Nations With Sona: pictures for sighted players. Everything shown here
+// Native American Life: pictures for sighted players. Everything shown here
 // is also spoken and written, so the game never needs the pictures.
 // pen has rect, circle, ring, line, poly and text. Copyright (C) 2026 Carol and Josh (jhdrummer3).
 "use strict";
