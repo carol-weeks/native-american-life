@@ -1,0 +1,210 @@
+// SPDX-License-Identifier: AGPL-3.0-or-later
+// Many Nations With Sona: every sound effect and tune is made here, by a small
+// synthesizer, at 48,000 samples a second in stereo. The Linux app saves them
+// as 24-bit WAV files; the phone and Windows app plays them with Web Audio.
+// Copyright (C) 2026 Carol and Josh (jhdrummer3). All tunes are original.
+"use strict";
+// The whole kit is one function, so the apps can also run it in the background
+// (a Web Worker on phones and Windows, a helper process on Linux).
+function SonaSoundKit() {
+var SOUND_RATE = 48000;
+
+function sbuf(sec) { const n = Math.max(1, Math.ceil(sec * SOUND_RATE)); return { l: new Float32Array(n), r: new Float32Array(n) }; }
+function mtof(m) { return 440 * Math.pow(2, (m - 69) / 12); }
+var WAVES = {
+  square: x => x < 0.5 ? 0.55 : -0.55,
+  pulse: x => x < 0.25 ? 0.55 : -0.55,
+  tri: x => 4 * Math.abs(x - 0.5) - 1,
+  saw: x => 2 * x - 1,
+  organ: x => 0.6 * Math.sin(6.2832 * x) + 0.3 * Math.sin(12.566 * x) + 0.15 * Math.sin(25.13 * x),
+  sine: x => Math.sin(6.2832 * x)
+};
+// One note. env: "pluck" fades away, "pad" swells, else short attack and release.
+function tone(b, t0, dur, f0, f1, kind, vol, pan, env, vib) {
+  const R = SOUND_RATE, s0 = Math.floor(t0 * R), n = Math.min(Math.floor(dur * R), b.l.length - s0);
+  if (n <= 0) return;
+  const w = WAVES[kind] || WAVES.sine, L = b.l, Rr = b.r;
+  const gl = vol * Math.min(1, 1 - (pan || 0)), gr = vol * Math.min(1, 1 + (pan || 0));
+  const full = Math.floor(dur * R);
+  const att = env === "pad" ? Math.min(0.25, dur / 3) * R : 0.004 * R, rel = Math.min(0.06, dur / 4) * R;
+  const decay = env === "pluck" ? Math.exp(-5 / full) : 1, df = (f1 - f0) / full / R;
+  let ph = 0, e2 = 1, f = f0 / R, vm = 1;
+  for (let i = 0; i < n; i++) {
+    if (vib && (i & 31) === 0) vm = 1 + vib * Math.sin(2 * Math.PI * 5.5 * i / R);
+    ph += f * vm; if (ph >= 1) ph -= 1;
+    f += df;
+    let e = e2; e2 *= decay;
+    if (i < att) e *= i / att;
+    if (i > full - rel) e *= (full - i) / rel;
+    const v = w(ph) * e, k = s0 + i;
+    L[k] += v * gl; Rr[k] += v * gr;
+  }
+}
+function noise(b, t0, dur, vol, pan, bright, decay) {
+  const R = SOUND_RATE, s0 = Math.floor(t0 * R), n = Math.floor(dur * R);
+  let last = 0, seed = 12345 + s0;
+  const gl = vol * Math.min(1, 1 - (pan || 0)), gr = vol * Math.min(1, 1 + (pan || 0));
+  for (let i = 0; i < n; i++) {
+    const k = s0 + i; if (k >= b.l.length) break;
+    seed = (seed * 1103515245 + 12345) & 0x7fffffff;
+    const w = seed / 0x3fffffff - 1;
+    const v = bright ? w - last * 0.9 : last * 0.9 + w * 0.1 * 3;
+    last = w;
+    const e = Math.exp(-(decay || 8) * i / R) * (i < 48 ? i / 48 : 1) * (i > n - 200 ? (n - i) / 200 : 1);
+    b.l[k] += v * e * gl; b.r[k] += v * e * gr;
+  }
+}
+function kick(b, t, v) { tone(b, t, 0.18, 120, 40, "sine", v || 0.7, 0, "pluck"); }
+function snare(b, t, v, p) { noise(b, t, 0.14, v || 0.25, p || 0, true, 22); tone(b, t, 0.08, 220, 180, "tri", (v || 0.25) * 0.6, 0, "pluck"); }
+function hat(b, t, v, p) { noise(b, t, 0.04, v || 0.12, p === undefined ? 0.3 : p, true, 80); }
+function arp(b, t0, notes, step, kind, vol, pan, len) { notes.forEach((m, i) => tone(b, t0 + i * step, len || step * 1.6, mtof(m), mtof(m), kind, vol, pan, "pluck")); }
+
+// ---- Drum skin, wooden flute and fiddle -------------------------------------------
+var FLUTE = [57, 60, 62, 64, 67, 69];   // A minor pentatonic, the scale of many modern flutes
+function skin(b, t, f, dur, vol) { tone(b, t, dur, f * 1.25, f * 0.94, "sine", vol * 0.75, 0, "pluck"); tone(b, t, dur * 0.5, f * 2.1, f * 1.7, "sine", vol * 0.22, 0.1, "pluck"); noise(b, t, 0.05, vol * 0.18, 0, false, 45); }
+// A breath of air, a small slide up to the note, and a slow waver that grows. A faint echo gives space.
+function fluteNote(b, t0, dur, midi, vol, pan) {
+  const R = SOUND_RATE, f = mtof(midi + 12), n = Math.floor(dur * R), s0 = Math.floor(t0 * R); let ph = 0, lp = 0;
+  let seed = Math.floor(midi * 977 + t0 * 131) | 1; const rnd = () => { seed = (seed * 1103515245 + 12345) & 0x7fffffff; return seed / 0x3fffffff - 1; };
+  for (const [delay, g, p] of [[0, 1, pan], [0.23, 0.22, -0.5], [0.41, 0.12, 0.5]]) {
+    const o = s0 + Math.floor(delay * R); ph = 0;
+    for (let i = 0; i < n && o + i < b.l.length; i++) {
+      const t = i / R, left = (n - i) / R, e = Math.min(1, t / 0.07) * Math.min(1, left / 0.16), wave = Math.max(0, Math.min(1, (t - 0.35) / 0.5));
+      ph += f * (1 - 0.03 * Math.exp(-t * 28)) * (1 + 0.006 * wave * Math.sin(2 * Math.PI * 4.8 * t)) / R;
+      lp += 0.25 * (rnd() - lp);
+      const v = (0.62 * Math.sin(2 * Math.PI * ph) + 0.16 * Math.sin(4 * Math.PI * ph) + 0.07 * Math.sin(6 * Math.PI * ph) + lp * (0.05 + 0.22 * Math.exp(-t * 22))) * e * vol * g * (1 + 0.12 * wave * Math.sin(2 * Math.PI * 4.8 * t));
+      b.l[o + i] += v * Math.min(1, 1 - p); b.r[o + i] += v * Math.min(1, 1 + p);
+    }
+  }
+}
+function fiddleNote(b, t, dur, midi) { const f = mtof(midi); tone(b, t, dur, f, f, "saw", 0.13, -0.1, "pad", 0.008); tone(b, t, dur, f * 2.003, f * 2.003, "saw", 0.05, 0.1, "pad", 0.01); noise(b, t, dur, 0.012, 0, true, 2); }
+
+// ---- Sound effects ---------------------------------------------------------------
+var SOUNDS = {
+  click: b => tone(b, 0, 0.04, 1400, 1200, "sine", 0.25, 0, "pluck"),
+  bump: b => tone(b, 0, 0.12, 160, 110, "square", 0.25, 0, "pluck"),
+  right: b => { arp(b, 0, [72, 76, 79, 84], 0.07, "tri", 0.35, 0.2); tone(b, 0.28, 0.35, mtof(88), mtof(88), "sine", 0.18, -0.2, "pluck"); },
+  wrong: b => { tone(b, 0, 0.3, 330, 180, "tri", 0.35, 0, "pluck", 0.03); tone(b, 0.05, 0.3, 335, 185, "tri", 0.2, 0.3, "pluck", 0.03); },
+  streak: b => { for (let i = 0; i < 8; i++) tone(b, i * 0.05, 0.15, mtof(72 + i * 2), mtof(72 + i * 2), "sine", 0.25, -0.7 + i * 0.2, "pluck"); },
+  fanfare: b => { const m = [[67, 0, 0.15], [67, 0.15, 0.1], [72, 0.25, 0.25], [76, 0.5, 0.2], [79, 0.7, 0.5], [76, 1.2, 0.15], [79, 1.35, 0.7]];
+    for (const x of m) { tone(b, x[1], x[2], mtof(x[0]), mtof(x[0]), "saw", 0.16, -0.3, "", 0.006); tone(b, x[1], x[2], mtof(x[0] - 12), mtof(x[0] - 12), "square", 0.1, 0.3); }
+    kick(b, 0); kick(b, 0.5); snare(b, 0.7); kick(b, 1.35); noise(b, 1.35, 0.9, 0.12, 0, true, 3); },
+  star: b => { for (let i = 0; i < 5; i++) tone(b, i * 0.04, 0.3, mtof(96 - i * 3), mtof(96 - i * 3), "sine", 0.15, i % 2 ? 0.5 : -0.5, "pluck"); },
+  sticker: b => { tone(b, 0, 0.08, 300, 900, "sine", 0.4, 0, "pluck"); arp(b, 0.08, [84, 88, 91], 0.05, "tri", 0.2, 0.3); },
+  match: b => { arp(b, 0, [79, 84, 88, 91, 96], 0.045, "sine", 0.25, 0); noise(b, 0, 0.4, 0.05, 0, true, 6); },
+  miss: b => tone(b, 0, 0.35, 220, 160, "tri", 0.3, 0, "pluck", 0.05),
+  flip: b => { noise(b, 0, 0.07, 0.15, 0, true, 40); tone(b, 0.02, 0.06, 600, 900, "sine", 0.12, 0, "pluck"); },
+  page: b => { noise(b, 0, 0.25, 0.12, -0.6, false, 10); noise(b, 0.1, 0.2, 0.08, 0.6, true, 18); },
+  hello: b => { tone(b, 0, 0.6, mtof(76), mtof(76), "sine", 0.3, -0.3, "pluck"); tone(b, 0.3, 0.9, mtof(72), mtof(72), "sine", 0.3, 0.3, "pluck"); },
+  levelup: b => { for (let i = 0; i < 12; i++) tone(b, i * 0.06, 0.12, mtof(60 + i * 2), mtof(60 + i * 2), "square", 0.12, -0.8 + i * 0.15, "pluck"); tone(b, 0.72, 0.6, mtof(84), mtof(84), "saw", 0.12, 0, "", 0.01); },
+  applause: b => { for (let i = 0; i < 70; i++) { const t = (i * 0.0277) % 1.6 + (i % 7) * 0.005; noise(b, t, 0.05, 0.12, ((i * 37) % 20) / 10 - 1, true, 60); } },
+  drum: b => { kick(b, 0, 0.8); noise(b, 0, 0.1, 0.1, 0, false, 30); },
+  // Teacher calls.
+  woof: b => { tone(b, 0, 0.12, 500, 300, "saw", 0.3, -0.2, "pluck", 0.02); tone(b, 0.18, 0.14, 520, 280, "saw", 0.3, -0.2, "pluck", 0.02); },
+  squeak: b => { tone(b, 0, 0.12, 1800, 2400, "sine", 0.2, 0.2); tone(b, 0.14, 0.1, 2400, 1900, "sine", 0.2, 0.2); },
+  tweet: b => { for (let i = 0; i < 3; i++) tone(b, i * 0.13, 0.1, 3000, 4200, "sine", 0.2, 0.4, "pluck", 0.02); },
+  boing: b => tone(b, 0, 0.45, 180, 520, "sine", 0.35, 0, "pluck", 0.08),
+  cork: b => { noise(b, 0, 0.05, 0.35, 0, true, 50); tone(b, 0.01, 0.15, 900, 500, "sine", 0.25, 0, "pluck"); },
+  whirl: b => { for (let i = 0; i < 6; i++) noise(b, i * 0.12, 0.2, 0.18, Math.sin(i * 1.6), false, 6); tone(b, 0, 0.8, 200, 900, "tri", 0.1, 0, "pad", 0.05); },
+  honk: b => { tone(b, 0, 0.25, 330, 300, "saw", 0.22, 0, "", 0.02); tone(b, 0.3, 0.3, 330, 290, "saw", 0.22, 0, "", 0.02); },
+  sparkle: b => { for (let i = 0; i < 7; i++) tone(b, i * 0.06, 0.4, mtof(88 + (i * 5) % 12), mtof(88 + (i * 5) % 12), "sine", 0.12, i % 2 ? 0.6 : -0.6, "pluck"); },
+  tick: b => { for (let i = 0; i < 4; i++) { tone(b, i * 0.25, 0.03, 2000, 1800, "square", 0.15, i % 2 ? 0.4 : -0.4, "pluck"); } },
+  rustle: b => { noise(b, 0, 0.5, 0.15, -0.4, false, 4); noise(b, 0.15, 0.4, 0.1, 0.4, true, 8); },
+  clink: b => { for (let i = 0; i < 2; i++) { tone(b, i * 0.18, 0.5, 2300 + i * 400, 2280 + i * 400, "sine", 0.18, i ? 0.3 : -0.3, "pluck"); tone(b, i * 0.18, 0.4, 3650 + i * 500, 3600 + i * 500, "sine", 0.08, 0, "pluck"); } },
+  hoot: b => { tone(b, 0, 0.3, 420, 380, "sine", 0.3, -0.2, "", 0.01); tone(b, 0.38, 0.5, 400, 340, "sine", 0.3, -0.2, "", 0.012); noise(b, 0, 0.8, 0.02, 0, false, 3); },
+  splash: b => { noise(b, 0, 0.7, 0.35, 0, false, 5); noise(b, 0.05, 0.5, 0.15, -0.5, true, 9); noise(b, 0.1, 0.5, 0.15, 0.5, true, 9); tone(b, 0, 0.25, 500, 150, "sine", 0.2, 0, "pluck"); },
+  pop: b => { noise(b, 0, 0.06, 0.5, 0, true, 60); tone(b, 0, 0.08, 900, 300, "sine", 0.3, 0, "pluck"); },
+  drum_snare: b => snare(b, 0, 0.5, 0),
+  drum_hat: b => { noise(b, 0, 0.08, 0.3, 0.3, true, 60); },
+  drum_clap: b => { for (let i = 0; i < 3; i++) noise(b, i * 0.012, 0.12, 0.3, 0, true, 30); },
+  drum_cymbal: b => { noise(b, 0, 1.2, 0.25, 0, true, 2.5); tone(b, 0, 1, 5200, 5100, "square", 0.02, 0.3, "pluck"); },
+  drum_cowbell: b => { tone(b, 0, 0.35, 540, 540, "square", 0.15, 0, "pluck"); tone(b, 0, 0.35, 800, 800, "square", 0.12, 0, "pluck"); },
+  // ---- Game sounds
+  wand: b => { for (let i = 0; i < 10; i++) tone(b, i * 0.05, 0.4, mtof(84 + (i * 7) % 15), mtof(86 + (i * 7) % 15), "sine", 0.13, -0.8 + i * 0.17, "pluck"); noise(b, 0, 0.6, 0.04, 0, true, 5); },
+  tap: b => { tone(b, 0, 0.12, mtof(88), mtof(88), "sine", 0.3, 0, "pluck"); tone(b, 0, 0.08, mtof(100), mtof(100), "sine", 0.08, 0, "pluck"); },
+  step: b => { noise(b, 0, 0.08, 0.2, 0, false, 30); tone(b, 0, 0.06, 300, 220, "tri", 0.15, 0, "pluck"); },
+  beep: b => tone(b, 0, 0.14, mtof(76), mtof(76), "sine", 0.35, 0, "pluck"),
+  beep1: b => tone(b, 0, 0.14, mtof(79), mtof(79), "sine", 0.35, 0, "pluck"),
+  beep2: b => tone(b, 0, 0.14, mtof(83), mtof(83), "sine", 0.35, 0, "pluck"),
+  beep3: b => tone(b, 0, 0.14, mtof(88), mtof(88), "sine", 0.35, 0, "pluck"),
+  thud: b => { tone(b, 0, 0.22, 110, 70, "sine", 0.6, 0, "pluck"); noise(b, 0, 0.08, 0.15, 0, false, 30); },
+  catch: b => { noise(b, 0, 0.1, 0.18, 0, false, 25); arp(b, 0.03, [84, 88, 91], 0.05, "tri", 0.22, 0); },
+  crack: b => { noise(b, 0, 0.04, 0.5, 0, true, 80); noise(b, 0.05, 0.12, 0.15, 0.2, false, 25); tone(b, 0.06, 0.15, 300, 120, "sine", 0.15, 0, "pluck"); },
+  clunk: b => { tone(b, 0, 0.3, 160, 90, "square", 0.25, 0, "pluck"); noise(b, 0, 0.1, 0.25, 0, false, 30); },
+  pebble: b => { noise(b, 0, 0.05, 0.2, 0, true, 60); tone(b, 0, 0.1, 400, 250, "tri", 0.12, 0, "pluck"); },
+  gem: b => { for (let i = 0; i < 4; i++) tone(b, i * 0.07, 0.5, mtof(91 + i * 4), mtof(91 + i * 4), "sine", 0.2, i % 2 ? 0.4 : -0.4, "pluck"); },
+  trophy: b => { arp(b, 0, [72, 76, 79, 84, 88, 91], 0.08, "saw", 0.12, 0); tone(b, 0.48, 0.8, mtof(96), mtof(96), "sine", 0.2, 0, "pluck"); noise(b, 0.48, 0.8, 0.06, 0, true, 4); },
+  // ---- Many Nations sounds. A drum skin: a deep note that falls a little, with a soft stick.
+  drum0: b => { skin(b, 0, 72, 0.9, 0.9); },
+  drum1: b => { skin(b, 0, 118, 0.45, 0.7); noise(b, 0, 0.05, 0.12, 0, true, 50); },
+  drum2: b => { tone(b, 0, 0.5, 190, 290, "sine", 0.5, 0, "pluck"); tone(b, 0, 0.3, 380, 520, "sine", 0.12, 0, "pluck"); noise(b, 0, 0.03, 0.15, 0, false, 60); },
+  rattle: b => { for (let i = 0; i < 9; i++) noise(b, i * 0.022 + (i % 3) * 0.004, 0.09, 0.2 - i * 0.012, Math.sin(i * 2) * 0.3, true, 45); },
+  jingle: b => { for (let i = 0; i < 14; i++) { const f = 3100 + ((i * 617) % 2700); tone(b, i * 0.017, 0.3, f, f, "sine", 0.07, Math.sin(i * 3) * 0.4, "pluck"); } noise(b, 0, 0.25, 0.05, 0, true, 20); },
+  fiddle: b => { fiddleNote(b, 0, 0.7, 57); fiddleNote(b, 0.7, 0.5, 60); fiddleNote(b, 1.2, 1.1, 57); },
+  paddle: b => { noise(b, 0, 0.25, 0.22, 0, false, 9); tone(b, 0.02, 0.18, 420, 200, "sine", 0.14, 0, "pluck"); },
+  plop: b => { tone(b, 0, 0.14, 300, 760, "sine", 0.3, 0, "pluck"); noise(b, 0, 0.12, 0.08, 0, false, 20); },
+  loon: b => { tone(b, 0, 0.45, 620, 640, "sine", 0.25, -0.2, "pad", 0.005); tone(b, 0.42, 0.6, 940, 900, "sine", 0.28, -0.2, "pad", 0.012); tone(b, 1.0, 0.7, 640, 590, "sine", 0.22, -0.2, "pad", 0.006); },
+  slide: b => { noise(b, 0, 2.2, 0.2, -0.3, false, 1.5); noise(b, 0.1, 2.0, 0.12, 0.5, true, 2); tone(b, 0, 1.8, 900, 240, "sine", 0.06, 0, "pluck"); },
+  goalie: b => { for (let i = 0; i < 3; i++) { tone(b, i * 0.12, 0.09, 1050, 820, "tri", 0.4, 0, "pluck"); noise(b, i * 0.12, 0.03, 0.25, 0, true, 70); } },
+  stamp: b => { for (let i = 0; i < 2; i++) { tone(b, 0.05 + i * 0.2, 0.16, 140, 80, "sine", 0.6, 0, "pluck"); noise(b, 0.05 + i * 0.2, 0.08, 0.2, 0, false, 30); } },
+  whistle: b => { tone(b, 0, 0.35, 2350, 2350, "sine", 0.22, 0, "", 0.03); tone(b, 0, 0.35, 2480, 2480, "sine", 0.14, 0, "", 0.03); },
+  goal: b => { noise(b, 0, 0.18, 0.2, 0, false, 14); arp(b, 0.12, [69, 72, 76, 81], 0.08, "tri", 0.3, 0); },
+  block: b => { tone(b, 0, 0.12, 700, 420, "square", 0.22, 0, "pluck"); tone(b, 0.1, 0.3, 200, 130, "tri", 0.3, 0, "pluck"); }
+};
+// One tone per card in the Matching Game.
+for (let i = 0; i < 6; i++) SOUNDS["flute" + i] = (j => b => fluteNote(b, 0, 1.5, FLUTE[j], 0.5, 0))(i);
+for (let i = 0; i <= 10; i++) SOUNDS["pow" + i] = (j => b => { tone(b, 0, 0.09, mtof(57 + j * 2.4), mtof(57 + j * 2.4), "tri", 0.4, 0, "pluck"); if (j === 10) tone(b, 0, 0.16, mtof(93), mtof(93), "sine", 0.3, 0, "pluck"); })(i);
+for (let i = 0; i < 8; i++) SOUNDS["card" + i] = (j => b => { noise(b, 0, 0.05, 0.1, 0, true, 40); tone(b, 0.03, 0.25, mtof(72 + [0, 2, 4, 7, 9, 12, 14, 16][j]), mtof(72 + [0, 2, 4, 7, 9, 12, 14, 16][j]), "sine", 0.3, 0, "pluck"); })(i);
+var SOUND_LEN = { drum0: 1.1, drum1: 0.7, drum2: 0.6, jingle: 0.7, fiddle: 2.5, loon: 1.8, slide: 2.4, goal: 0.8, flute0: 1.9, flute1: 1.9, flute2: 1.9, flute3: 1.9, flute4: 1.9, flute5: 1.9, pow10: 0.25, wand: 1.0, trophy: 1.4, gem: 0.8, bell0: 0.8, bell1: 0.7, bell2: 0.5, thud: 0.3, clunk: 0.4, drum_cymbal: 1.3, splash: 0.8, pop: 0.3, hoot: 0.95, fanfare: 2.3, applause: 1.8, whirl: 0.9, levelup: 1.4, hello: 1.3, tick: 1.0, rustle: 0.6, streak: 0.6, star: 0.5, wrong: 0.4, right: 0.7, boing: 0.5, honk: 0.65, knock: 0.5, sparkle: 0.9, page: 0.35, match: 0.5 };
+var SOUND_NAMES = Object.keys(SOUNDS);
+function makeSound(name) {
+  const b = sbuf(SOUND_LEN[name] || 0.6);
+  if (SOUNDS[name]) SOUNDS[name](b);
+  return finish(b);
+}
+function finish(b) { for (const ch of [b.l, b.r]) for (let i = 0; i < ch.length; i++) ch[i] = Math.tanh(ch[i] * 1.1) * 0.92; return b; }
+
+// ---- Tunes: new ones, made for this app. Not traditional songs of any nation. -------
+// Each is a flute melody in phrases, with quiet between them, over a soft beat.
+var MUSIC = {
+  river: { beat: 0.72, seed: 11, low: 0, bars: 12, drum: "", pad: true }, cedar: { beat: 0.62, seed: 23, low: 0, bars: 12, drum: "r.r.r.r.", pad: true }, mesa: { beat: 0.85, seed: 37, low: -5, bars: 10, drum: "", pad: true },
+  prairie: { beat: 0.56, seed: 41, low: 0, bars: 14, drum: "d...d...", pad: false }, harvest: { beat: 0.44, seed: 59, low: 3, bars: 16, drum: "d.r.d.r.", pad: false }, stars: { beat: 0.8, seed: 61, low: 5, bars: 10, drum: "", pad: true },
+  canoe: { beat: 0.5, seed: 73, low: 0, bars: 14, drum: "d.d.d.d.", pad: true }, snow: { beat: 0.9, seed: 89, low: 2, bars: 10, drum: "", pad: true }, celebrate: { beat: 0.38, seed: 97, low: 5, bars: 12, drum: "drrrdrrr", pad: true }
+};
+var MUSIC_NAMES = Object.keys(MUSIC);
+function songRng(seed) { let a = seed * 9301 + 49297; return () => { a = (a * 9301 + 49297) % 233280; return a / 233280; }; }
+function makeMusic(name) {
+  const S = MUSIC[name]; if (!S) return sbuf(0.1);
+  const rng = songRng(S.seed), bt = S.beat, bar = 4 * bt, b = sbuf(S.bars * bar + 1.2), scale = [0, 3, 5, 7, 10, 12, 15], root = 57 + S.low;
+  // Two phrases of two bars, A and B: long notes at the ends, so the flute can breathe.
+  const RH = [[1, 1, 2, 3], [2, 1, 1, 3], [1.5, 0.5, 2, 3], [3, 1, 3], [1, 1, 1, 1, 3]];
+  function phrase(start, end) { const r = RH[Math.floor(rng() * RH.length)]; let d = start; return r.map((len, i) => { if (i) d = Math.max(0, Math.min(6, d + [-1, 1, -1, 1, 2, -2][Math.floor(rng() * 6)])); if (i === r.length - 1) d = end; return [d, len]; }); }
+  const A = phrase(4, 3), A2 = phrase(4, 0), B = phrase(5, 4), plan = [A, A2, B, A2];
+  for (let p = 0; p * 2 < S.bars; p++) { let t = p * 2 * bar; for (const [d, len] of plan[p % 4]) { const m = root + scale[d]; if (len >= 2 && d < 6) fluteNote(b, t, 0.07, root + scale[d + 1], 0.2, 0.1); fluteNote(b, t + (len >= 2 ? 0.06 : 0), len * bt * 0.95, m, 0.4, 0.1); t += len * bt; } }
+  for (let k = 0; k < S.bars; k++) {
+    const t = k * bar;
+    if (S.pad && k % 2 === 0) for (const [m, p] of [[root - 12, -0.4], [root - 5, 0.4]]) tone(b, t, bar * 2, mtof(m), mtof(m), "sine", 0.05, p, "pad", 0.002);
+    for (let i = 0; i < S.drum.length; i++) { const c = S.drum[i], ts = t + i * bt / 2; if (c === "d") skin(b, ts, 86, 0.5, 0.32); else if (c === "r") for (let q = 0; q < 4; q++) noise(b, ts + q * 0.02, 0.06, 0.05, 0.3, true, 50); }
+  }
+  return finish(b);
+}
+
+// 24-bit PCM WAV, 48,000 Hz, two channels.
+function wavBytes(b) {
+  const n = b.l.length, data = n * 6, out = new Uint8Array(44 + data), v = new DataView(out.buffer);
+  const str = (o, s) => { for (let i = 0; i < s.length; i++) out[o + i] = s.charCodeAt(i); };
+  str(0, "RIFF"); v.setUint32(4, 36 + data, true); str(8, "WAVE"); str(12, "fmt ");
+  v.setUint32(16, 16, true); v.setUint16(20, 1, true); v.setUint16(22, 2, true);
+  v.setUint32(24, SOUND_RATE, true); v.setUint32(28, SOUND_RATE * 6, true); v.setUint16(32, 6, true); v.setUint16(34, 24, true);
+  str(36, "data"); v.setUint32(40, data, true);
+  let o = 44;
+  for (let i = 0; i < n; i++) for (const ch of [b.l, b.r]) {
+    let s = Math.round(Math.max(-1, Math.min(1, ch[i])) * 8388607); if (s < 0) s += 16777216;
+    out[o++] = s & 255; out[o++] = (s >> 8) & 255; out[o++] = (s >> 16) & 255;
+  }
+  return out;
+}
+
+return { SOUND_RATE: SOUND_RATE, SOUND_NAMES: SOUND_NAMES, MUSIC_NAMES: MUSIC_NAMES, makeSound: makeSound, makeMusic: makeMusic, wavBytes: wavBytes };
+}
+var SK = SonaSoundKit();

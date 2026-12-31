@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=Many Nations With Sona
+Comment=Learn about the many Native nations of North America: 12 games with 200 levels each, stories, facts, tests, cooking and music. For blind and sighted people.
+Exec=many-nations-with-sona
+Icon=org.sona.ManyNations
+Terminal=false
+Categories=Education;Game;
+Keywords=native american;indigenous;culture;history;quiz;stories;cooking;accessible;
