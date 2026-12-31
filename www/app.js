@@ -43,11 +43,11 @@ function audio() {
   return ac;
 }
 function toBuffer(b) { const a = audio(); if (!a) return null; const buf = a.createBuffer(2, b.l.length, SK.SOUND_RATE); buf.copyToChannel(b.l, 0); buf.copyToChannel(b.r, 1); return buf; }
-let worker = null;
+let worker = null, songLoud = false;
 try {
   const src = "var SKIT=(" + SonaSoundKit.toString() + ")();onmessage=function(e){var b=SKIT.makeMusic(e.data);postMessage({name:e.data,l:b.l,r:b.r},[b.l.buffer,b.r.buffer]);};";
   worker = new Worker(URL.createObjectURL(new Blob([src], { type: "text/javascript" })));
-  worker.onmessage = e => { buffers["m:" + e.data.name] = toBuffer(e.data); delete pending[e.data.name]; if (song === e.data.name) { song = null; music(e.data.name); } };
+  worker.onmessage = e => { buffers["m:" + e.data.name] = toBuffer(e.data); delete pending[e.data.name]; if (song === e.data.name) { song = null; music(e.data.name, songLoud); } };
 } catch (e) { worker = null; }
 function play(name, pan, vol) {
   if (!S.sounds) return; const a = audio(); if (!a) return;
@@ -60,18 +60,19 @@ function play(name, pan, vol) {
   node.connect(a.destination); src.start();
 }
 function stopMusic() { if (musicSrc) { try { musicSrc.stop(); } catch (e) { /* already stopped */ } musicSrc = null; } }
-function music(name) {
+// loud: a song the player chose to hear, not music in the background.
+function music(name, loud) {
   if (song === name && musicSrc) return;
-  stopMusic(); song = name;
+  stopMusic(); song = name; songLoud = !!loud;
   if (!name || !S.music) return;
   const a = audio(); if (!a) return;
   const b = buffers["m:" + name];
-  if (!b) { if (worker) { if (!pending[name]) { pending[name] = 1; worker.postMessage(name); } } else setTimeout(() => { if (song === name) { buffers["m:" + name] = toBuffer(SK.makeMusic(name)); song = null; music(name); } }, 400); return; }
+  if (!b) { if (worker) { if (!pending[name]) { pending[name] = 1; worker.postMessage(name); } } else setTimeout(() => { if (song === name) { buffers["m:" + name] = toBuffer(SK.makeMusic(name)); song = null; music(name, songLoud); } }, 400); return; }
   musicSrc = a.createBufferSource(); musicSrc.buffer = b; musicSrc.loop = true;
-  musicGain = a.createGain(); musicGain.gain.value = S.musicVolume / 100;
+  musicGain = a.createGain(); musicGain.gain.value = Math.max(S.musicVolume, songLoud ? 80 : 0) / 100;
   musicSrc.connect(musicGain).connect(a.destination); musicSrc.start();
 }
-function refreshMusic() { const s = song; stopMusic(); song = null; music(s); }
+function refreshMusic() { const s = song; stopMusic(); song = null; music(s, songLoud); }
 function canvasPen(c) {
   const col = a => "rgb(" + a.map(v => Math.round(v * 255)).join(",") + ")";
   return {
@@ -138,7 +139,7 @@ function open(name, ...args) { const spec = PAGES[name](save(), ...args); spec.h
 function act_(name) { ({ account: accountPage, settings: settingsPage, signin: () => signInPage() })[name](); }
 function doButton(b) {
   if (b.sound) play(b.sound);
-  if ("tune" in b) { song = null; music(b.tune); }
+  if ("tune" in b) { hush(); stopMusic(); song = null; music(b.tune, b.loud); if (b.tune && !S.music) { say("Music is off. Press F4 to turn it on.", true); return; } }
   if (b.say) say(b.say, true, b.short);
   if (b.go) { if (b.go[0] === "home") homePage(); else open(...b.go); } else if (b.play) startGame(b.play[0], b.play[1]); else if (b.act) act_(b.act);
 }

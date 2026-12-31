@@ -83,20 +83,21 @@ class Audio {
     if (p.pan) p.pan.set_property("panorama", Math.max(-1, Math.min(1, pan || 0)));
     p.pb.set_state(Gst.State.PLAYING);
   }
-  music(name) {
+  // loud: a song the player chose to hear, not music in the background.
+  music(name, loud) {
     if (!this.ok) return;
     if (this.song === name && this.musicBin) return;
-    this.stopMusic(); this.song = name;
+    this.stopMusic(); this.song = name; this.loud = !!loud;
     if (!name || !this.settings.music) return;
-    if (!this.has("music_" + name)) { if (!this.wait) this.wait = GLib.timeout_add(GLib.PRIORITY_DEFAULT, 700, () => { this.wait = 0; const s = this.song; this.song = null; if (s) this.music(s); return false; }); return; }
-    const pb = this.bin("music_" + name, this.settings.musicVolume / 100); if (!pb) return;
+    if (!this.has("music_" + name)) { if (!this.wait) this.wait = GLib.timeout_add(GLib.PRIORITY_DEFAULT, 700, () => { this.wait = 0; const s = this.song; this.song = null; if (s) this.music(s, this.loud); return false; }); return; }
+    const pb = this.bin("music_" + name, Math.max(this.settings.musicVolume, this.loud ? 80 : 0) / 100); if (!pb) return;
     const bus = pb.get_bus(); bus.add_signal_watch();
     bus.connect("message", (_b, msg) => { if (msg.type === Gst.MessageType.EOS) pb.seek_simple(Gst.Format.TIME, Gst.SeekFlags.FLUSH, 0); });
     this.musicBin = pb; this.musicBus = bus; pb.set_state(Gst.State.PLAYING);
   }
   musicVolume() { if (this.musicBin) this.musicBin.set_property("volume", this.settings.musicVolume / 100); }
   stopMusic() { if (this.musicBin) { this.musicBin.set_state(Gst.State.NULL); this.musicBus.remove_signal_watch(); this.musicBin = null; } }
-  refreshMusic() { const s = this.song; this.stopMusic(); this.song = null; if (s) this.music(s); }
+  refreshMusic() { const s = this.song; this.stopMusic(); this.song = null; if (s) this.music(s, this.loud); }
   stopAll() { this.ok = false; if (this.wait) { GLib.source_remove(this.wait); this.wait = 0; } for (const p of this.players) { p.pb.set_state(Gst.State.NULL); p.bus.remove_signal_watch(); } this.players = []; this.stopMusic(); if (this.maker) this.maker.force_exit(); }
 }
 function cairoPen(cr) {
@@ -215,7 +216,7 @@ class Win {
   job(name) { if (name === "account") this.accountPage(); else if (name === "settings") this.settingsPage(); else this.signInPage(); }
   doButton(b) {
     if (b.sound) this.audio.play(b.sound);
-    if ("tune" in b) { this.audio.stopMusic(); this.audio.music(b.tune); if (b.tune && !this.settings.music) { this.say("Music is off. Press F4 to turn it on.", true); return; } }
+    if ("tune" in b) { this.speaker.stop(); this.audio.stopMusic(); this.audio.music(b.tune, b.loud); if (b.tune && !this.settings.music) { this.say("Music is off. Press F4 to turn it on.", true); return; } }
     if (b.say) this.say(b.say, true, b.short);
     if (b.go) this.open(...b.go); else if (b.play) this.startGame(b.play[0], b.play[1]); else if (b.act) this.job(b.act);
   }

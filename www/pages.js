@@ -14,9 +14,16 @@ function back(to, label) { return { label: label || "Back", go: to }; }
 var WELCOME = "Hello, and welcome. North America is the home of many nations, each with its own language, stories and ways of living.";
 
 var SHELVES = {
+  children: { name: "Children's stories", about: "Short stories, many of them funny, that Haudenosaunee and Blackfeet families told their children." },
   history: { name: "History and true lives", about: "True stories of leaders, childhood, school days and long ago, told by people who knew them." },
   myths: { name: "Myths and legends", about: "How the world came to be, spirits, monsters, stars and storms." },
   other: { name: "Animal tales and other stories", about: "Tricksters, talking animals, and stories of family and village life." }
+};
+// A few words before a group of stories.
+var GROUP_NOTES = {
+  "Why the animals are the way they are": "The Haudenosaunee chiefs wrote in the front of this book in 1917 that these stories are told to children to make them good and brave and kind and unselfish.",
+  "Boys, girls and the Little People": "In Haudenosaunee stories, the Little People are tiny helpers with great powers. The chiefs wrote that these stories make children good and brave and kind and unselfish.",
+  "Blackfeet stories": "Many of these are about Old Man, or Napi. He is wise and foolish at the same time, and his tricks go wrong. Blackfeet families tell them to laugh together."
 };
 function onShelf(k) { return STORIES.filter(function (s) { return s.shelf === k; }); }
 function sortTitle(s) { return s.title.replace(/^(The|An?) /, ""); }
@@ -35,7 +42,7 @@ var PAGES = {
     var fact = "Fact of the day: " + factOfDay();
     return { title: who ? "Native American Life: " + who : "Native American Life", music: "river", lines: [{ head: sum }, fact], back: null, buttons: [
       { label: "Games", go: ["games"], desc: "Twelve games with 200 levels each" }, { label: "Daily quests", go: ["quests"], desc: done + " of 3 done today" },
-      { label: "Story library", go: ["stories"], desc: STORIES.length + " stories: history, myths, and other stories" }, { label: "Culture library", go: ["library"], desc: "Facts, nations, people and place names" },
+      { label: "Story library", go: ["stories"], desc: STORIES.length + " stories for children and adults" }, { label: "Culture library", go: ["library"], desc: "Facts, nations, people and place names" },
       { label: "Tests", go: ["tests"], desc: "Ten tests with grades" }, { label: "Cooking lessons", go: ["cooking"], desc: RECIPES.filter(function (r) { return !r.herb; }).length + " lessons, step by step" }, { label: "Herbs and remedies", go: ["herbs"], desc: "Herbal recipes, and the history of healing plants" }, { label: "Instruments", go: ["instruments"], desc: INSTRUMENTS.length + " to hear, and a listening game" }, { label: "Music room", go: ["music"], desc: "Lessons, tunes, and a flute to play" },
       { label: "Achievements", go: ["achievements"] }, { label: "My progress", go: ["progress"] }, { label: "Sign in and save progress", act: "account" }, { label: "Settings", act: "settings" }, { label: "Help", go: ["help"] }, { label: who ? "Sign out" : "Sign in", act: "signin" }],
       say: (greet ? greet + " " : "") + sum + " " + fact + " Choose games, the story library, the culture library, tests, cooking, herbs, instruments or music." };
@@ -82,10 +89,10 @@ var PAGES = {
     if (last && save.marks[last.id]) b.push({ label: "Keep reading: " + last.title, desc: "Page " + (save.marks[last.id] + 1) + " of " + last.pages.length, go: ["story", last.id, Math.min(save.marks[last.id], last.pages.length - 1)] });
     Object.keys(SHELVES).forEach(function (k) { b.push({ label: SHELVES[k].name, desc: SHELVES[k].about + " " + plural(onShelf(k).length, "story", "stories"), go: ["shelf", k] }); });
     b.push({ label: "My favorite stories", desc: plural(save.favorites.length, "story", "stories"), go: ["storylist", "favorites", ""] }, { label: "Surprise me with a story", go: ["storysurprise"] }, { label: "Stories by nation", go: ["storyindex", "people"] }, { label: "Stories by book and author", go: ["storyindex", "book"] }, { label: "Stories from A to Z", go: ["storyindex", "letter"] }, { label: "Stories I have read", desc: plural(save.storiesRead.length, "story", "stories"), go: ["storylist", "read", ""] });
-    return { title: "Story library", music: "stars", back: ["home"], lines: [{ head: n + " stories on three shelves. You have read " + save.storiesRead.length + "." },
-      "They come from seven books printed between 1900 and 1921. Six of the books have a Native author. The Cherokee stories were told by Cherokee storytellers to James Mooney, who wrote them down.",
-      "The words are not changed, so you will meet old words, such as savage, squaw and half-breed, that hurt people and are not used today.", "Many families tell some of these stories only in winter. Listen as a guest."],
-      buttons: b.concat([back(["home"])]), say: "Story library. " + n + " stories on three shelves: history, myths, and other stories. You have read " + save.storiesRead.length + ". These are old books, and their words are not changed. Some old words in them are hurtful, and are not used today." };
+    return { title: "Story library", music: "stars", back: ["home"], lines: [{ head: n + " stories on four shelves. You have read " + save.storiesRead.length + "." },
+      "They come from nine books printed between 1900 and 1921. Six of the books have a Native author. In the other three, Cherokee, Haudenosaunee and Blackfeet storytellers told their stories to a writer, who wrote them down.",
+      "The words are not changed, so you will meet old words, such as savage, squaw, half-breed and Red Children, that hurt people and are not used today.", "Many families tell some of these stories only in winter. Listen as a guest."],
+      buttons: b.concat([back(["home"])]), say: "Story library. " + n + " stories on four shelves: children's stories, history, myths, and other stories. You have read " + save.storiesRead.length + ". These are old books, and their words are not changed. Some old words in them are hurtful, and are not used today." };
   },
   shelf: function (save, k) {
     var l = onShelf(k), groups = []; l.forEach(function (s) { if (groups.indexOf(s.group) < 0) groups.push(s.group); });
@@ -102,8 +109,8 @@ var PAGES = {
   storylist: function (save, kind, value) {
     var l = storiesIn(save, kind, value), here = ["storylist", kind, value], up = kind === "group" ? ["shelf", l[0].shelf] : kind === "favorites" || kind === "read" ? ["stories"] : ["storyindex", kind];
     var title = kind === "favorites" ? "My favorite stories" : kind === "read" ? "Stories I have read" : kind === "letter" ? "Stories that start with " + value : value;
-    var none = kind === "favorites" ? "No favorites yet. While you read a story, press Add to my favorites." : "You have not finished a story yet.";
-    return { title: title, back: up, lines: l.length ? (kind === "book" ? ["By " + l[0].by + ", " + l[0].year + "."] : []) : [none], say: title + ". " + (l.length ? plural(l.length, "story", "stories") + ". Choose one." : none),
+    var note = kind === "group" && GROUP_NOTES[value] || "", none = kind === "favorites" ? "No favorites yet. While you read a story, press Add to my favorites." : "You have not finished a story yet.";
+    return { title: title, back: up, lines: l.length ? (kind === "book" ? ["By " + l[0].by + ", " + l[0].year + "."] : note ? [note] : []) : [none], say: title + ". " + (note ? note + " " : "") + (l.length ? plural(l.length, "story", "stories") + ". Choose one." : none),
       buttons: l.map(function (s) {
         var m = Math.min(save.marks[s.id] || 0, s.pages.length - 1);
         return { label: s.title + (m ? ", on page " + (m + 1) : save.storiesRead.indexOf(s.id) >= 0 ? ", read" : ""), desc: (kind === "people" ? "" : s.people + ". ") + plural(s.pages.length, "page") + (s.older ? ". For older readers: it has fighting, death or sadness" : ""), go: ["story", s.id, m, here] };
@@ -204,8 +211,8 @@ var PAGES = {
   },
   // ---- music
   music: function (save) {
-    return { title: "Music room", music: null, back: ["home"], lines: ["Learn about drums, flutes and songs. The tunes here are new ones, made for this app. They are not traditional songs."], say: "Music room. Choose the lessons, the tunes, or play the flute.",
-      buttons: [{ label: "Play the flute", go: ["flute"], desc: "Six notes, on the keys 1 to 6" }, { label: "Play the drums and rattles", go: ["drums"], desc: "Keys 1 to 5" }].concat(
+    return { title: "Music room", music: null, back: ["home"], lines: ["Learn about drums, flutes and songs. Songs From Long Ago are real tunes from Omaha, Pawnee and Vancouver Island singers. The other tunes are new ones, made for this app."], say: "Music room. Choose songs from long ago, the lessons, the tunes, or play the flute.",
+      buttons: [{ label: "Songs from long ago", go: ["songs"], desc: OLD_SONGS.length + " real songs, with their stories" }, { label: "Play the flute", go: ["flute"], desc: "Six notes, on the keys 1 to 6" }, { label: "Play the drums and rattles", go: ["drums"], desc: "Keys 1 to 5" }].concat(
         MUSIC_LESSONS.map(function (m, i) { return { label: "Lesson: " + m.name + (save.heard.indexOf(i) >= 0 ? ", heard" : ""), go: ["musiclesson", i] }; }),
         TUNES.map(function (t) { return { label: "Tune: " + t[1], desc: t[2], tune: t[0], say: "Playing " + t[1] + "." }; }), [{ label: "Stop the music", tune: null, say: "Music stopped." }, back(["home"])]) };
   },
@@ -215,6 +222,18 @@ var PAGES = {
     var extra = progress(save, { music: 1 }).messages.join(" ");
     return { title: m.name, sound: m.sound, back: ["music"], reading: true, lines: [m.text].concat(extra ? [{ head: extra }] : []), say: m.text + " " + extra, short: m.name + ". " + extra,
       buttons: [{ label: "Hear the sound", sound: m.sound }, { label: "Next lesson: " + MUSIC_LESSONS[nx].name, go: ["musiclesson", nx] }, back(["music"])] };
+  },
+  songs: function (save) {
+    return { title: "Songs from long ago", music: null, back: ["music"], lines: ["These are real tunes. Native people sang or played them for Alice Fletcher, or for the musicians who worked with her, and they were written down before 1900. Here the app plays the tune on its flute.", "Songs that belong to ceremonies are left out. To hear Omaha people themselves, ask for Omaha Indian Music at the Library of Congress website."],
+      say: "Songs from long ago. These are real tunes that Native people sang or played, written down before 1900. Choose a song.",
+      buttons: OLD_SONGS.map(function (x) { return { label: x.name + (save.songs.indexOf(x.id) >= 0 ? ", opened" : ""), desc: cap(x.from), go: ["song", x.id] }; }).concat([back(["music"])]) };
+  },
+  song: function (save, id) {
+    var i = OLD_SONGS.map(function (x) { return x.id; }).indexOf(id), x = OLD_SONGS[i], nx = OLD_SONGS[(i + 1) % OLD_SONGS.length], from = "A song of " + (/^a /.test(x.from) ? x.from : "the " + x.from) + ".";
+    if (save.songs.indexOf(id) < 0) save.songs.push(id);
+    var extra = progress(save, { music: 1 }).messages.join(" ");
+    return { title: x.name, music: null, back: ["songs"], reading: true, lines: [from, x.text, SONG_SOURCE].concat(extra ? [{ head: extra }] : []), short: x.name + ". " + extra, say: x.name + ". " + from + " " + x.text + " " + (extra ? extra + " " : "") + "Press Play the song to hear it.",
+      buttons: [{ label: "Play the song", tune: x.id, loud: true }, { label: "Stop the song", tune: null }, { label: "Read it again", say: from + " " + x.text, short: x.name }, { label: "Next song: " + nx.name, go: ["song", nx.id] }, back(["songs"])] };
   },
   flute: function () {
     return { title: "Play the flute", music: null, digits: true, back: ["music"], lines: ["Press the keys 1 to 6, or the buttons, from the lowest note to the highest. These notes always sound good together, so make up your own song. Leave quiet spaces, like breathing."], say: "Play the flute. Press the keys 1 to 6, low to high. Make up your own song.",
@@ -296,7 +315,7 @@ var PAGES = {
   },
   progress: function (save) {
     var l = [totalLevels(save) + " of " + LEVELS * GAMES.length + " levels finished, with " + totalStars(save) + " stars.", save.stats.questsDone + " daily quests done. Best streak: " + plural(save.bestStreak, "day") + ". " + save.beads + " beads.",
-      save.storiesRead.length + " of " + STORIES.length + " stories read. " + save.topicsRead.length + " of " + TOPICS.length + " library topics read.", testsPassed(save) + " of " + TESTS.length + " tests passed. " + save.cooked.length + " of " + RECIPES.length + " cooking lessons and herbal recipes, and " + save.heard.length + " of " + MUSIC_LESSONS.length + " music lessons done.", save.instruments.length + " of " + INSTRUMENTS.length + " instruments heard, " + save.earRight + " named in the listening game. " + save.remedies.length + " of " + REMEDIES.length + " plant remedies read."];
+      save.storiesRead.length + " of " + STORIES.length + " stories read. " + save.topicsRead.length + " of " + TOPICS.length + " library topics read.", testsPassed(save) + " of " + TESTS.length + " tests passed. " + save.cooked.length + " of " + RECIPES.length + " cooking lessons and herbal recipes, and " + save.heard.length + " of " + MUSIC_LESSONS.length + " music lessons done.", save.instruments.length + " of " + INSTRUMENTS.length + " instruments heard, " + save.earRight + " named in the listening game. " + save.songs.length + " of " + OLD_SONGS.length + " songs from long ago opened. " + save.remedies.length + " of " + REMEDIES.length + " plant remedies read."];
     GAMES.forEach(function (g) { l.push(g.name + ": " + levelsDone(save, g.id) + " levels done, " + gameStars(save, g.id) + " stars."); });
     return { title: "My progress", back: ["home"], reading: true, lines: l, say: l.join(" "), short: "My progress", buttons: [back(["home"])] };
   },
@@ -313,11 +332,11 @@ var HELP_TEXT = [
   "Everywhere: F1 is help, F2 turns the app's own voice on or off, F3 sound effects, F4 music. If you use a screen reader, you may like to turn the app's voice off with F2.",
   "Sign in and save: make a player with your name. A password is only needed if you want one. Your levels, stars, beads, quests, tests, stories and lessons save by themselves on this device. Guests can play, but nothing is saved.",
   "Daily quests: three new ones each day. Each gives 10 beads, and all three give 20 more.",
-  "Story library: three shelves hold history and true lives, myths and legends, and animal tales and other stories. You can also look by nation, by book, or from A to Z. Add the ones you love to your favorites. The library keeps your page, so you can stop and keep reading later.",
+  "Story library: four shelves hold children's stories, history and true lives, myths and legends, and animal tales and other stories. You can also look by nation, by book, or from A to Z. Add the ones you love to your favorites. The library keeps your page, so you can stop and keep reading later.",
   "Instruments: hear " + INSTRUMENTS.length + " instruments and learn who plays them. In the listening game, a sound plays and you name it with the keys 1 to 4.",
   "Herbs and remedies: herbal recipes are for good taste. Plant remedies are history, not medical advice. Sources: Uses of Plants by the Indians of the Missouri River Region, by Melvin Gilmore, 1919, and health pages from the National Institutes of Health, MedlinePlus, Mount Sinai and state extension services.",
-  "The stories are by Zitkala-Sa, of the Yankton Dakota, Charles Eastman, of the Santee Dakota, partly with Elaine Goodale Eastman, and E. Pauline Johnson, a Mohawk author who wrote down what Chief Joe Capilano, of the Squamish, told her. The Cherokee stories were told by Swimmer, John Ax and other Cherokee storytellers to James Mooney. The books are in the public domain, and their words are not changed. The texts come from Project Gutenberg.",
+  "The stories are by Zitkala-Sa, of the Yankton Dakota, Charles Eastman, of the Santee Dakota, partly with Elaine Goodale Eastman, and E. Pauline Johnson, a Mohawk author who wrote down what Chief Joe Capilano, of the Squamish, told her. The Cherokee stories were told by Swimmer, John Ax and other Cherokee storytellers to James Mooney. The children's stories were told by 23 Haudenosaunee storytellers, such as Edward Cornplanter and Mary Printup, to Mabel Powers, and by Blackfeet elders to George Bird Grinnell. The books are in the public domain, and their words are not changed. The texts come from Project Gutenberg.",
   "About respect: this app was made to learn and to honor, and it was not made by a Native nation. Sacred songs and ceremonies are left out on purpose. The best teachers are Native people themselves: visit tribal museums, read Native authors, and listen to Native musicians. If a fact is wrong, please tell us, so we can fix it.",
-  "The music and sounds are made by the app, and are not traditional songs of any nation.",
+  "The sounds are made by the app. Its background music is new, and is not a traditional song of any nation. Songs From Long Ago, in the Music room, are real tunes. " + SONG_SOURCE,
   "Copyright (C) 2026 Carol and Josh (jhdrummer3). Free software under the GNU Affero General Public License, version 3 or later."
 ];

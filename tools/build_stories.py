@@ -1,10 +1,10 @@
 #!/usr/bin/env python3
 # SPDX-License-Identifier: AGPL-3.0-or-later
-# Makes www/stories.js from public domain books: six by Native authors, and one of
-# Cherokee stories told to James Mooney by Cherokee storytellers.
+# Makes www/stories.js from public domain books: six by Native authors, and three of stories
+# that Cherokee, Haudenosaunee and Blackfeet storytellers told to writers who wrote them down.
 # The words of the stories are never changed; only line breaks are joined.
 # Usage: python3 -I tools/build_stories.py FOLDER_WITH_BOOKS www/stories.js
-# (the folder holds 338, 28099, 3478, 336, 337, 10376 and 45634 .txt from gutenberg.org)
+# (the folder holds 338, 28099, 3478, 336, 337, 10376, 45634, 22096 and 13833 .txt from gutenberg.org)
 import json, re, sys
 src, out = sys.argv[1:3]
 OLDER = {"THE LITTLE BOY MAN", "THE RETURN OF THE LITTLE BOY MAN", "THE FIRST BATTLE", "THE WAR-PARTY", "THE GHOST WIFE", "THE MAGIC ARROWS", "THE TREE-BOUND", "SHOOTING OF THE RED EAGLE", "THE WARLIKE SEVEN", "THE LOST SALMON-RUN", "THE BADGER AND THE BEAR", "IYA, THE CAMP-EATER", "THE LOST ISLAND"}
@@ -88,13 +88,22 @@ for l in ml:
 OLD = {5, 66, 72, 95, 85, 86, 14}
 rows = [(mh[k], n, sh, g, k in OLD) for lst, sh, g in ((M, "myths", "Cherokee myths"), (A, "other", "Cherokee animal tales"), (H, "history", "Cherokee and Seneca history")) for k, n in lst]
 add("mooney", "45634", "Cherokee storytellers such as Swimmer and John Ax, written down by James Mooney", "Cherokee", "Myths of the Cherokee", 1900, list(mh.values()), rows)
+# Stories for children.
+WONDER = ["HOW THE TURKEY BUZZARD GOT HIS SUIT", "WHY THE PARTRIDGE DRUMS", "WHY DOGS CHASE FOXES", "WHY HERMIT THRUSH IS SO SHY", "WHY THE CUCKOO IS SO LAZY", "HOW THE COON OUTWITTED THE FOX", "WHY THE GOLDFINCHES LOOK LIKE THE SUN", "WHY THE WOODPECKER BORES FOR ITS FOOD", "WHY THE CHIPMUNK HAS BLACK STRIPES", "WHY CROWS ARE POOR", "WHY THE INDIAN LOVES HIS DOG", "WHY HOUNDS OUTRUN OTHER ANIMALS", "WHY INDIANS NEVER SHOOT PIGEONS", "WHY THE HARE HAS A SPLIT LIP AND SHORT TAIL", "HOW THE ROBIN BURNED HIS BREAST"]
+PEOPLE = ["HOW THE INDIANS LEARNED TO HEAL", "HOW GOOD AND EVIL CAME TO BE", "HOW A BOY WAS CURED OF BOASTING", "WHAT THE ASH AND THE MAPLE LEARNED", "HOW THE WOMAN OVERCAME THE BEAR", "WHY THE ICE ROOF FELL", "HOW TWO INDIAN BOYS SETTLED A QUARREL", "HOW MICE OVERCAME THE WARRIORS", "GREEDY FAWN AND THE PORRIDGE", "HOW OLD MAN WINTER WAS DRIVEN BACK", "WHY LIGHTNING SOMETIMES STRIKES", "CORN PLUME AND BEAN MAIDEN", "HOW MORNING STAR LOST HER FISH", "HOW LITTLE SHOOTER LOST HIS LUCK", "HOW AN INDIAN BOY WON HIS NAME", "HOW THE FAIRIES WORKED MAGIC"]
+nice2 = lambda h: re.sub(r" (his|For|An)\b", lambda m: {"his": " His", "For": " for", "An": " an"}[m[1]], title(h))
+add("powers", "22096", "Mabel Powers, from stories told to her by Seneca, Onondaga, Tuscarora, Mohawk and Cayuga storytellers", "Haudenosaunee", "Stories the Iroquois Tell Their Children", 1917, WONDER + PEOPLE + ["WHY THE EAGLE DEFENDS AMERICANS", "IROQUOIS FAIRY STORIES"],
+    [(h, nice2(h), "children", "Why the animals are the way they are", False) for h in WONDER] + [(h, nice2(h), "children", "Boys, girls and the Little People", h == "WHY LIGHTNING SOMETIMES STRIKES") for h in PEOPLE])
+OLDMAN = ["TWO FAST RUNNERS", "THE WONDERFUL BIRD", "THE RABBITS' MEDICINE", "THE LOST ELK MEAT", "THE ROLLING ROCK", "BEAR AND BULLBERRIES", "THE THEFT FROM THE SUN", "BOBCAT AND BIRCH TREE", "THE RED-EYED DUCK"]
+add("grin", "13833", "George Bird Grinnell, from stories told by Blackfeet elders", "Blackfeet", "Blackfeet Indian Stories", 1915, OLDMAN + ["THE WOLF MAN", "OLD MAN STORIES", "THE SMART WOMAN CHIEF", "THE ANCIENT BLACKFEET"],
+    [(h, nice2(h), "children", "Blackfeet stories", False) for h in OLDMAN])
 # Whose story it is.
 WHO = {"dull-knife": "Cheyenne", "roman-nose": "Cheyenne", "little-wolf": "Cheyenne", "chief-joseph": "Nez Perce", "hole-in-the-day": "Ojibwe", "little-crow": "Dakota", "tamahay": "Dakota", "seneca": "Seneca"}
 for s in found:
     k = s["id"].split("-", 1)
-    s["people"] = next((v for w, v in WHO.items() if k[0] in ("hero", "mooney") and w in k[1]), {"hero": "Lakota", "mooney": "Cherokee", "john": "Squamish"}.get(k[0], "Dakota"))
+    s["people"] = next((v for w, v in WHO.items() if k[0] in ("hero", "mooney") and w in k[1]), {"hero": "Lakota", "mooney": "Cherokee", "john": "Squamish", "powers": "Haudenosaunee", "grin": "Blackfeet"}.get(k[0], "Dakota"))
 assert len({s["id"] for s in found}) == len(found)
-js = "// SPDX-License-Identifier: CC0-1.0\n// Stories from seven public domain books. Made by tools/build_stories.py; the words are the authors' own.\n\"use strict\";\nvar STORIES = " + json.dumps(found, ensure_ascii=False, indent=0) + ";\n"
+js = "// SPDX-License-Identifier: CC0-1.0\n// Stories from nine public domain books. Made by tools/build_stories.py; the words are the authors' own.\n\"use strict\";\nvar STORIES = " + json.dumps(found, ensure_ascii=False, indent=0) + ";\n"
 open(out, "w", encoding="utf-8").write(js)
 print(len(found), "stories", sum(len(s["pages"]) for s in found), "pages", len(js), "bytes")
 from collections import Counter

@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: CC0-1.0
-// Stories from seven public domain books. Made by tools/build_stories.py; the words are the authors' own.
+// Stories from nine public domain books. Made by tools/build_stories.py; the words are the authors' own.
 "use strict";
 var STORIES = [
 {
@@ -6869,5 +6869,1469 @@ var STORIES = [
 "shelf": "history",
 "group": "Cherokee and Seneca history",
 "people": "Cherokee"
+},
+{
+"id": "powers-how-the-turkey-buzzard-got-his-suit",
+"title": "How the Turkey Buzzard Got His Suit",
+"by": "Mabel Powers, from stories told to her by Seneca, Onondaga, Tuscarora, Mohawk and Cayuga storytellers",
+"nation": "Haudenosaunee",
+"book": "Stories the Iroquois Tell Their Children",
+"year": 1917,
+"older": false,
+"pages": [
+[
+"It was a long, long time ago, when the earth was very young. Trees and flowers were growing everywhere, but there were no birds. One morning the Great Spirit drew back the blanket from the door of his wigwam in the sky. He looked upon the earth and smiled, for he saw that his work was good.",
+"\"Today,\" thought he, \"I will make big butterflies, to fly in and out among the beautiful trees and flowers of the earth. They shall sing as they fly.\"",
+"Then the Great Spirit spoke, and the tree tops were full of birds, - but they had no feathers.",
+"All day he watched them fly and listened to their songs. But their naked bodies and long legs did not please him. Before the sun had set he had made feathered suits, of every size and color, to cover them.",
+"That night, as the birds hid their heads under their wings, the Great Spirit spoke to them. He told about the feathered suits he had made for them, and where these suits could be found.",
+"A council was called next day by the birds. They chose Gah gah go wah, the Turkey Buzzard, to get the suits. He could fly over a long trail and not be tired.",
+"The birds told him that if he would go, he might have the first choice of the suits of feathers, but he must try on no suit more than once.",
+"Turkey Buzzard promised and set out toward the setting sun. Twice the sun set, and three times it rose, before he found the feathered suits. There were many of them, and they were very beautiful. He could not make up his mind which one he would like best to wear."
+],
+[
+"Then he remembered that he could try on each suit of feathers once. So he began to put them on.",
+"The feathers of the first suit were too long. They trailed on the ground as he walked. Neither could he fly well in them. Turkey Buzzard laid that suit aside.",
+"The next suit shone like gold. The feathers were a beautiful yellow. Turkey Buzzard put it on and strutted up and down the forest.",
+"\"Oh, how handsome I am!\" he said. \"But I must not keep this, for if I did, I should shine so like the face of the Great Spirit, that all the other birds would see me.\"",
+"And he slipped off the suit of yellow feathers as quickly as possible.",
+"A third suit was of pure white feathers. Turkey Buzzard thought it looked very beautiful. It was a perfect fit.",
+"\"But it will get dirty too soon,\" he said. \"I will not choose this.\"",
+"And this, too, was laid aside.",
+"There were not enough feathers in the fourth suit. Turkey Buzzard shivered with cold. It was not warm enough. He would not have it.",
+"There were too many feathers, and too many pieces, in the fifth suit. It took too much time to put it on. Turkey Buzzard did not want that.",
+"So he went from one suit to another, trying on and taking off. Always he had some new fault to find. Something was wrong with each one. Nothing quite pleased him. No suit was just right."
+],
+[
+"At last there was but one suit left. It was not pretty. It was a plain, dull color, - and very short of feathers at the neck and head. Turkey Buzzard put it on. He did not like it. It did not fit him well: it was cut too low in the neck. Turkey Buzzard thought it was the homeliest suit of all. But it was the last suit, so he kept it on.",
+"Then Gah gah go wah, the Turkey Buzzard, gathered up the suits and flew back to the bird lodge. He still wore the plain, dull-colored suit.",
+"The birds again called a council. Each was told to select a suit from those that Gah gah go wah had brought, and put it on. This they did.",
+"Then the birds in their beautiful feathered suits began to walk and fly about the Turkey Buzzard, and to make fun of his plain, dull dress.",
+"But Gah gah go wah held his head high. He walked proudly about among the birds. He looked with scorn on their beautiful suits. After a time he spoke.",
+"He said, \"Gah gah go wah, the Turkey Buzzard, does not want your suits. He had the pick of them all. He likes his own suit best.\"",
+"Adapted from Erminie Smith's Myths of the Iroquois."
+]
+],
+"shelf": "children",
+"group": "Why the animals are the way they are",
+"people": "Haudenosaunee"
+},
+{
+"id": "powers-why-the-partridge-drums",
+"title": "Why the Partridge Drums",
+"by": "Mabel Powers, from stories told to her by Seneca, Onondaga, Tuscarora, Mohawk and Cayuga storytellers",
+"nation": "Haudenosaunee",
+"book": "Stories the Iroquois Tell Their Children",
+"year": 1917,
+"older": false,
+"pages": [
+[
+"It was after the Great Spirit had made all the beautiful birds, that the Evil Spirit came along. He saw the beautiful birds and heard their beautiful songs. He saw that the earth people liked the birds and liked to hear them sing.",
+"Now the Evil Spirit did not wish people to be happy, so he said, \"I will make a bird that will make people afraid. I will make a big bird that will not sing, but will make a great noise.\"",
+"So the Evil Spirit went to work. In a short time he had made a big bird, that could not sing, but could drum.",
+"The big bird flew away into the wood. That night a drumming noise was heard in the wood. The people were afraid. They could not sleep, because of the noise.",
+"In the morning, they went into the woods to search for the noise. Deep in the forest could still be heard that strange drumming. They followed it, until they came to a deep, dark place in the woods. There was a loud fluttering and whirring of wings, and a great bird flew out from among them, along the ground and over the trees.",
+"The people were afraid. They called to the Great Spirit to help them.",
+"The Great Spirit was near. He heard their cry, and went after the bird, for he was very angry.",
+"The Great Spirit said, \"I will not have my people frightened by this great bird; it shall die.\"",
+"The big bird gave the Great Spirit a long chase. At last the Great Spirit came upon it. He seized it, and threw it against a large tree."
+],
+[
+"As the big bird struck the tree, drops of blood flew in all directions. They changed into smaller birds that went whirring into the woods, just as the big bird had done. There they began to drum.",
+"Like the big bird, these smaller birds like to startle people. They flutter out from under the leaves, and with a whirring noise they fly far into the wood. There they perch on an old log, or a rock, and drum with their wings.",
+"Some of the earth people say they are drumming for their mates. But others still think that the birds drum to make people afraid.",
+"So this is how the Indians say the partridges came to be. This is why they drum, and why some of the earth children still love to hunt partridges."
+]
+],
+"shelf": "children",
+"group": "Why the animals are the way they are",
+"people": "Haudenosaunee"
+},
+{
+"id": "powers-why-dogs-chase-foxes",
+"title": "Why Dogs Chase Foxes",
+"by": "Mabel Powers, from stories told to her by Seneca, Onondaga, Tuscarora, Mohawk and Cayuga storytellers",
+"nation": "Haudenosaunee",
+"book": "Stories the Iroquois Tell Their Children",
+"year": 1917,
+"older": false,
+"pages": [
+[
+"A fox was running through the wood near a river. He had a fish in his mouth.",
+"The fish had been stolen from an Indian who lived down the stream. The fox had been passing near the Indian's wigwam. He saw the fish hanging by the fire. It was cleaned and ready to cook.",
+"\"What a tasty breakfast!\" thought the fox. \"I think I will watch the man eat.\"",
+"Soon the Indian went into the wigwam. The fox slipped up to the fire. He seized the fish, and ran away with it.",
+"When the Indian came back, he had no breakfast. The fish was gone. No fox was to be seen.",
+"The fox ran along, feeling much pleased with himself.",
+"\"What a cunning fox I am,\" he chuckled. \"I will play another foxy trick. This time it shall be on the bear I see coming.\"",
+"He ran up a tree that had been bent half way to earth by the West Wind. There he began to eat his fish. He smacked his lips so loudly that the bear heard him.",
+"The bear stopped under the tree, and asked, \"What are you eating that tastes so good?\"",
+"For answer the fox threw down a bit of the fish. The bear smacked his lips and cried, \"More! More!\"",
+"\"Go to the river, swim out to the big log, and catch your own fish,\" called the fox. \"It's very easy! Just drop your tail into the water. Hold it there till a fish comes along and bites, then pull it up. That is the way I catch my fish. You can catch all the fish you want with your own tail.\"",
+"The bear hurried on to the river. He swam to the log and dropped his tail into the water, as the fox had advised."
+],
+[
+"All day he sat and fished with his tail, - for bears then had very long tails.",
+"The sun set, but no fish had pulled his tail. All night the bear sat on the log and fished. Cold North Wind blew his breath over the water. The river grew still and white.",
+"Towards morning, the bear felt that his tail was getting very heavy. Now at last he was sure he had a fish. He tried to pull it up. But alas! his tail was frozen fast in the ice.",
+"Then the fox came along. He laughed long and loudly at the bear, and asked if the fishing was good.",
+"Some dogs heard the fox, and came tearing through the thick underbrush. They saw the fox and started after him.",
+"The fox slyly led them on to the frozen river toward the bear. The bear saw them coming, and called to the fox to go around some other way. The fox made believe he did not hear, and came straight on to the bear to ask him what he had said.",
+"The dogs leaped upon the bear. The bear struggled. He gave one great pull, and freed himself from the ice. He struck at the dogs so fiercely with his great paws, that they soon left him, and went on after the fox.",
+"Dogs have been running after foxes ever since.",
+"When the bear got his breath, he stood up and looked around at his tail. He found he had only a small piece left. Most of his tail had been left in the ice.",
+"This is why bears have short tails, and why dogs still love to chase the fox."
+]
+],
+"shelf": "children",
+"group": "Why the animals are the way they are",
+"people": "Haudenosaunee"
+},
+{
+"id": "powers-why-hermit-thrush-is-so-shy",
+"title": "Why Hermit Thrush Is So Shy",
+"by": "Mabel Powers, from stories told to her by Seneca, Onondaga, Tuscarora, Mohawk and Cayuga storytellers",
+"nation": "Haudenosaunee",
+"book": "Stories the Iroquois Tell Their Children",
+"year": 1917,
+"older": false,
+"pages": [
+[
+"Some moons after the council when the birds chose their feathered suits, a second council was called. The purpose of this council was to see which bird could fly to heaven, and bring a song to earth.",
+"When all the birds had arrived and were perched upon the council tree, the wise old owl spoke.",
+"\"Friends and brothers, listen,\" said the owl. \"Many of you have strong wings, but your voices are not beautiful. High, high up in the sky, a long trail beyond the clouds, is the Happy Hunting Ground.",
+"\"There live all our brothers of the wood, whom the Great Spirit has called. They sing songs more beautiful than any heard on earth.",
+"\"The bird that can fly beyond the clouds will hear that singing. He shall bring a song to earth. Who will fly the Great Sky Trail, and bring a song to earth? Who-whoo! Who-whoo! Who-whoo!\"",
+"At this, all the birds that were swift of wing flew high in the air. They circled round and round to show their skill. Then they disappeared in the clouds.",
+"But one by one they dropped to earth; for when they had reached the Great Sky Trail beyond the clouds, they were too tired to take it.",
+"At last the eagle arose and stretched his great wings.",
+"\"Listen,\" he said, \"for the Chief of Birds speaks. No other bird is so swift and so strong as the eagle. He has circled the earth. He has flown to the rim of the world. The eagle will fly the Great Sky Trail and bring the song to earth.\"",
+"A little brown thrush sat near the eagle.",
+"\"Oh,\" he thought, \"how I would like to bring that song to earth!\""
+],
+[
+"But he was so small, and his wings were so tired!",
+"Then an idea popped into the little brown head of the thrush. He hopped softly to the back of the eagle, and hid in the thick feathers near the neck. So small and light was the thrush, that the eagle did not feel his weight. He did not know that the little brown thrush was on his back, - and the other birds did not tell him.",
+"The eagle spread his great wings. Up, and up, and up, they soared. The council wood became a little speck and then was seen no more. Over, and under, and through the clouds, on, and on, and on, they sailed, along the Great Sky Trail.",
+"At last the eagle's strength began to fail. He could go no further. The great wings of the chief of birds could beat the air no longer. They fell at his side.",
+"The little brown thrush felt the eagle quiver and begin to drop toward the earth.",
+"Then away flew the little brown thrush. The air was so light it seemed easy to fly. On and on he went, for he was not tired. He had had a ride almost to heaven.",
+"\"Now,\" he thought, \"I will go on and will get the song.\"",
+"For some time, the little brown thrush flew along the Great Sky Trail. All at once the air seemed full of song. He knew he was nearing the Happy Hunting Ground.",
+"He listened. One song seemed more beautiful to him than the rest. Again and again he listened. He caught the notes. He sang them many times, until he was sure that he could carry the song to earth."
+],
+[
+"Then down, and down, and down, he floated, through clouds and storms and sunshine, back to Mother Earth.",
+"Very happy, he flew toward the council wood. He was so full of his beautiful song and the wonderful Sky Trail, he thought he must pour out his song at once.",
+"But when he reached the council wood, he dared not open his mouth! He remembered that he had stolen his ride part way to heaven, - and he knew the other birds knew it.",
+"But that song! he must sing it! He thought his throat would burst, if he did not sing!",
+"So the little brown thrush flew off by himself, into a deep, dark part of the wood. There, hidden by the brush and the bushes, he poured forth the song he had heard on the Great Sky Trail.",
+"Men hearing it to-day, say, \"Listen, a hermit thrush! What a beautiful song! But he is such a shy bird, one seldom can catch a glimpse of him.\"",
+"They do not know why he keeps so close under cover."
+]
+],
+"shelf": "children",
+"group": "Why the animals are the way they are",
+"people": "Haudenosaunee"
+},
+{
+"id": "powers-why-the-cuckoo-is-so-lazy",
+"title": "Why the Cuckoo Is So Lazy",
+"by": "Mabel Powers, from stories told to her by Seneca, Onondaga, Tuscarora, Mohawk and Cayuga storytellers",
+"nation": "Haudenosaunee",
+"book": "Stories the Iroquois Tell Their Children",
+"year": 1917,
+"older": false,
+"pages": [
+[
+"The land was lean and hungry. The Old Man of the North Lodge had breathed upon the valley. His breath had frozen the corn, and there was no bread for the people.",
+"The Indian hunters took to the chase. They followed every track of deer or rabbit. If their arrows brought them meat, they threw it over their shoulders and ran to the village, that the hungry women and children might eat.",
+"But one Indian remained in his wigwam. He sat by the fire with his wife and child, and waited for the hunters to bring game.",
+"This man refused to go on the hunt. He was lazy. All day he sat by the fire and smoked his pipe. Once in a while, he would stir the water in the kettle which he kept boiling for the meat that he hoped the hunters might bring. Whenever the child, his little son, begged him for food, he would say, \"It isn't done yet.\"",
+"At last the little Indian boy grew so sick and faint for want of food that he cried aloud.",
+"The lazy Indian father was angry. He seized the pudding stick, and struck the child to the ground. Instantly a bird flew up and perched on the pole over the fire, from which the kettle hung.",
+"\"Now it's done!\" said the bird solemnly, for it did not seem to have a light heart like other birds.",
+"Now, strange as it may seem this father was no longer cruel and lazy. His lazy spirit seemed to have gone. He wanted to go at once on the chase, and hunt food for his wife and little boy."
+],
+[
+"\"To-night you shall have deer meat to eat,\" he said, as he spread a soft skin by the fire, for the boy to lie on. Then he turned to place the child on the skin, - but no boy was there. He had no son. Only that strange bird perched, joyless and alone, over the fire, on the pole from which the kettle hung.",
+"\"Now it's done!\" the bird cried again, and with that it flew out of the wigwam.",
+"That spring the Indians discovered a new bird in the woods. The bird was too lazy to build a real nest.",
+"This bird did not weave together twigs and moss, leaves and ferns, bits of hair and thistledown, to make a cozy, warm, safe nest for its eggs and young, as did the other birds. This bird would lay its eggs anywhere. Wherever a few sticks lay crosswise in a track, or in a little hollow of the ground, or where some twigs or dried ferns were caught loosely in a bush, there this lazy bird would lay its eggs and rear its young.",
+"It was too lazy to build a real nest, that was safe and warm for its little ones.",
+"The Indians called the bird \"the cuckoo.\" But only one Indian knew how the cuckoo came to be, and why it is too lazy to build a real nest."
+]
+],
+"shelf": "children",
+"group": "Why the animals are the way they are",
+"people": "Haudenosaunee"
+},
+{
+"id": "powers-how-the-coon-outwitted-the-fox",
+"title": "How the Coon Outwitted the Fox",
+"by": "Mabel Powers, from stories told to her by Seneca, Onondaga, Tuscarora, Mohawk and Cayuga storytellers",
+"nation": "Haudenosaunee",
+"book": "Stories the Iroquois Tell Their Children",
+"year": 1917,
+"older": false,
+"pages": [
+[
+"A wise old raccoon sat up in a tree near the river where the bear lost his tail. The coon saw the fox play his foxy trick on the bear, and he did not like it.",
+"\"The fox is getting a big head,\" said the coon. \"This must not be. His head must be made smaller. Some of the foxiness must be taken out of it. He is getting too foxy. He thinks he has the cunning of all the animals, and that no one can outwit him. Some one must play a 'fox' trick on him.\"",
+"Not many days later, the coon saw the fox coming down the trail. The coon was eating some juicy yellow apples that he had found on a tree not far away. As soon as he saw the fox, he ran up a tree, and began to smack his lips as the fox had done to tempt the bear.",
+"The fox stopped under the tree, just as the bear had stopped.",
+"\"What tastes so good?\" he asked.",
+"For answer the coon threw down an apple to the fox, just as the fox had thrown the piece of fish down to the bear.",
+"The fox took the apple and ate it.",
+"\"Fine! Fine!\" said the fox, when he had finished the last mouthful. \"Where did you get it?\"",
+"The coon then told the fox how to find the apple tree. He must follow the trail along the river, down to the pine bluff. Then he must climb the bluff and run toward the setting sun, until he came to an open field. In the center of that field stood a great apple tree. It was filled with juicy yellow apples.",
+"\"But you can climb the tree and pick your own apples. How can I get them off the tree?\" whined the fox."
+],
+[
+"\"Oh, that's easy,\" said the coon. \"Just back off two bow shots from the tree, then lower your head, - so. Run hard and butt the tree with your head. You have such a big head, it will shake the tree so hard that all the apples will fall at once. Do as I tell you, and you will have all the apples you want for a long time.\"",
+"The fox thanked the coon and started at once.",
+"He found the apple tree, just as the coon had said.",
+"\"What a fine open place to run in,\" thought the fox. \"I will get such a fine start that when I hit the tree it will shake the world.\"",
+"Already he began, in his mind, to see the apples falling, like pine needles, and to feel the earth shake under his feet.",
+"The fox did as the coon had told him. One arrow flight he backed off, then another. Then he closed his eyes, lowered his head, and ran swiftly over the thick grass. He struck the tree as hard as ever he could, with his big head.",
+"Not an apple fell, but a dazed, foolish-looking fox fell to the ground.",
+"Next morning as the sun rose, a shame-faced fox was seen running toward the woods beyond the pine bluff. He carried his head low, and he seemed to be playing no foxy tricks."
+]
+],
+"shelf": "children",
+"group": "Why the animals are the way they are",
+"people": "Haudenosaunee"
+},
+{
+"id": "powers-why-the-goldfinches-look-like-the-sun",
+"title": "Why the Goldfinches Look Like the Sun",
+"by": "Mabel Powers, from stories told to her by Seneca, Onondaga, Tuscarora, Mohawk and Cayuga storytellers",
+"nation": "Haudenosaunee",
+"book": "Stories the Iroquois Tell Their Children",
+"year": 1917,
+"older": false,
+"pages": [
+[
+"It was some moons after the coon outwitted the fox, before they again met. The coon was hurrying by, when the fox saw him.",
+"Now the fox had not forgotten the trick the coon had played on him. His head was still sore from that great thump against the apple tree. So the fox started after the coon. He was gaining, and would have caught him, had they not come to a tall pine tree.",
+"The coon ran to the very tiptop of the pine tree. There he was safe, for the fox could not climb.",
+"The fox lay down on the soft pine needles and waited for the coon to come down. The coon stayed up in the pine tree so long that the fox grew tired and sleepy. He closed his eyes and thought he would take a short nap.",
+"The coon watched, until he saw that the fox was sound asleep. Then he took in his mouth some of the pitch from the pine tree. He ran down the tree and rubbed the pitch over the eyes of the sleeping fox.",
+"The fox awoke. He sprang up and tried to seize the coon, but, alas! he could not see what he was doing. The lids of his eyes were held fast with the pine gum. He could not open them.",
+"The coon laughed at the fox's plight, then ran and left him.",
+"The fox lay for some time under the tree. The pine gum, as it dried, held the lids of his eyes closer and closer shut. He thought he should never again see the sun.",
+"Some birds were singing near by. He called them, and told them of his plight. He asked if they would be so kind as to pick open his eyes."
+],
+[
+"The birds flew off and told the other birds. Soon many of the little dark songsters flew back to where the fox lay. Then peck, peck, peck, went the little bills on the eyelids of the fox. Bit by bit they carefully pecked away the pine gum. If one grew tired, another bird would take its place.",
+"At last the fox saw a streak of light. Soon the lid of one eye flew open, then the other. The sun was shining, and the world looked very beautiful to the fox, as he opened his eyes.",
+"He was very grateful to the little birds for bringing him light. He told them to ask what they would, and he would give it to them.",
+"The little birds said, \"We do not like the plain, dark suits which the Turkey Buzzard brought us. Make us look like the sun we have brought to you.\"",
+"The fox looked about him. Beautiful yellow flowers were growing near. He pressed some of the sun color from them, and with the tip of his tail as a brush, he began to paint the dark little birds like the sun.",
+"The birds fluttered so with joy, he thought he would paint the bodies first. Before he could brush the wings and tails with the sun paint, each little bird had darted away, like a streak of sunshine. So happy and light of heart were the birds, that they could not wait for the fox to finish the painting.",
+"This is why goldfinches are yellow like the sun. It is why they have black wings and tails, why they flutter so with joy, and why they never finish their song."
+]
+],
+"shelf": "children",
+"group": "Why the animals are the way they are",
+"people": "Haudenosaunee"
+},
+{
+"id": "powers-why-the-woodpecker-bores-for-its-food",
+"title": "Why the Woodpecker Bores for Its Food",
+"by": "Mabel Powers, from stories told to her by Seneca, Onondaga, Tuscarora, Mohawk and Cayuga storytellers",
+"nation": "Haudenosaunee",
+"book": "Stories the Iroquois Tell Their Children",
+"year": 1917,
+"older": false,
+"pages": [
+[
+"Once upon a time, the Great Spirit left the Happy Hunting Ground and came to earth. He took the form of a poor, hungry man. He went from wigwam to wigwam, asking for food.",
+"Sometimes he found the Indians sitting around the fire, telling stories and talking of the Great Spirit. Then the man would pass by unseen.",
+"One day, he came to a wigwam in which a woman was baking cakes.",
+"\"I am very hungry,\" the man said. \"Will you please give me a cake?\"",
+"The woman looked at the man, and then at the cake. She saw that it was too large to give away.",
+"She said, \"I will not give you this cake, but I will bake you one, if you will wait.\"",
+"The hungry man said, \"I will wait.\"",
+"Then the woman took a small piece of dough and made it into a cake and baked it. But when she took this cake from the coals, it was larger than the first.",
+"Again the woman looked at her cake. Again she saw it was too large to give away. Again she said, \"I will not give you this one, but I will bake you one, if you will wait.\"",
+"Again the man said, \"I will wait.\"",
+"This time the woman took a very, very, tiny bit of dough, and made it into a cake.",
+"\"Surely, this will be small enough to give away,\" she thought, yet when baked it was larger than both the others.",
+"The woman stood and looked at the three cakes. Each was too large to give away.",
+"\"I will not give you any of the cakes,\" she said to the man. \"Go to the woods, and find your food in the bark of trees.\""
+],
+[
+"Then the man stood up and threw off his ragged blanket and worn moccasins. His face shone like the sun, and he was very beautiful. The woman shrank into the shadow of the wigwam. She could not look upon his face, for the light.",
+"\"I am the Great Spirit,\" said he, \"and you are a selfish woman. Women should be kind, and generous, and unselfish. You shall no longer be a woman and live in a warm wigwam, with plenty of cakes to bake. You shall go to the forest and hunt your food in the bark of trees. Summer and winter, you shall eat worms of the same size as the cake you would have made for me.\"",
+"The woman began to grow smaller and smaller. Feathers grew upon her body, and wings sprang from it. The Great Spirit touched her head, and it became red.",
+"\"Always shall you wear this red hood,\" he said, \"as a mark of your shame. Always shall you hide from man. Always shall you hunt for little worms, the size of the cake you made for me.\"",
+"At this a sharp cry was heard, and a bird flew into the fireplace of the wigwam, and up the chimney. As it passed out of the chimney, the soot left those long streaks of black which we see now on the woodpecker's back.",
+"Ever since then, this woodpecker has had a red head, and has been hiding from man on the farther side of the tree trunk, and boring in the bark for little worms."
+]
+],
+"shelf": "children",
+"group": "Why the animals are the way they are",
+"people": "Haudenosaunee"
+},
+{
+"id": "powers-why-the-chipmunk-has-black-stripes",
+"title": "Why the Chipmunk Has Black Stripes",
+"by": "Mabel Powers, from stories told to her by Seneca, Onondaga, Tuscarora, Mohawk and Cayuga storytellers",
+"nation": "Haudenosaunee",
+"book": "Stories the Iroquois Tell Their Children",
+"year": 1917,
+"older": false,
+"pages": [
+[
+"At one time, the animals had tribes and chiefs, like men. It was when the porcupine was chief, that a council was called.",
+"A great fire was lighted, for it was night. When all the animals were seated around the fire, the porcupine spoke.",
+"\"Friends,\" he said, \"we have met here to settle a great question: 'Shall we have night all the time, or day?'\" At this, all the animals began to talk at once. There was great confusion. The night animals kept shouting, \"Night, night! Always night!\" Others of the animals cried, \"Day, day! Always day!\" Still others called for \"Day and night!\"",
+"There was so much noise that it could not be decided what was best.",
+"At last the animals grew tired of calling. One by one the voices grew fainter, and the shouting ceased. Of the night animals, the voice of the bear alone was heard. He had a big voice and still kept calling, \"Night, night! Always night!\"",
+"The animals who wanted day all the time, and those who wanted day and night, also became quiet, - all except the chipmunk. He chattered on, \"We will have light - and then night. We will have light - and then night. Chee, chee, chee!\"",
+"Then the bear, too, became tired. He was fat and lazy, and so sleepy! He thought he would take a short nap.",
+"But all night long the wide-awake little chipmunk kept up his song. Not for a moment did he stop to rest. Out of the dark came his voice, sure and cheery, \"We will have light - and then night. We will have light - and then night! Chee, chee, chee!\""
+],
+[
+"And before the animals knew it, the sun began to rise.",
+"At the first rays of light, the bear sat up, blinked, and rubbed his eyes. He saw that while he had slept, light had indeed come. He knew that he and the night animals had been beaten in the council, and that the chipmunk and the animals who wanted day and night had won.",
+"The bear was very angry. He struck at the chipmunk with his paw. But he was clumsy, and the chipmunk was spry!",
+"The chipmunk laughed and sprang into a hole of a hollow tree near by. But those black stripes on the chipmunk's back show where the paw of the black bear touched him as he slipped into the tree.",
+"Ever since this council, and the little chipmunk called so long and loud for \"light and night,\" we have had day and night."
+]
+],
+"shelf": "children",
+"group": "Why the animals are the way they are",
+"people": "Haudenosaunee"
+},
+{
+"id": "powers-why-crows-are-poor",
+"title": "Why Crows Are Poor",
+"by": "Mabel Powers, from stories told to her by Seneca, Onondaga, Tuscarora, Mohawk and Cayuga storytellers",
+"nation": "Haudenosaunee",
+"book": "Stories the Iroquois Tell Their Children",
+"year": 1917,
+"older": false,
+"pages": [
+[
+"After the Great Spirit had made the Red Children and had given them this beautiful land in which to live, he sent them a great gift, - the gift of the corn.",
+"Ga gaah, the Crow, claims it was he who brought this gift. He says he was called to the wigwam of the Great Spirit in the sky. A grain of corn was placed in his ear, and he was told to carry it to earth, to the Red Children.",
+"Therefore, as Ga gaah brought the gift, he claims he has a right to pull what corn he needs. Ga gaah says he does not \"steal\" corn. He simply takes what belongs to him, his rightful share.",
+"And surely Ga gaah is not greedy! He never takes more corn than he wants for himself. He never hides or stores it away. He takes just what he wishes to eat at the time, and no more, for crows never think of to-morrow.",
+"In summer, they are happy in the cornfields, guarding the roots from insect enemies, and pulling the tender blades whenever they are hungry.",
+"But when winter comes, the crows are sad. Many councils are held. Sometimes a council tree will be black with crows. All are so poor and so hungry, that they get together to try to plan a better way to live.",
+"There is much noise and confusion at a crow council, for all the crows talk at once. All are saying, \"No bird is so poor as the crow; he is always hungry. Next summer, let us plant and raise a big crop of corn, and gather and save it for the winter. Next winter, crows will not be hungry; they will have food."
+],
+[
+"\"We will no longer take from the fields of the Red Children just enough corn for a meal to-day. We will raise our own corn, and lay by a store for the winter.\"",
+"And having agreed that this is a wise plan, the council ends.",
+"A few days later, another council will be called. At this, the crows will plan how and where to plant the corn. Some will be appointed to select a field, others to find seed, and still others to plant and tend the corn.",
+"But, alas! When spring comes, and skies are blue, and the sun shines warm, the crows forget the hunger of the winter, and the councils in the tree. They remember only that the skies are blue, and the sun shines warm, and now there is plenty of corn.",
+"Happy and content, they walk up and down the fields of the Red Children.",
+"\"We have all we want to-day,\" they say, \"Why should we think of to-morrow, or next winter? We had a good meal this morning, and we are sure of one to-night. Is not this enough for a crow? What more can he ask?\"",
+"And the next winter comes, and finds the crows as poor and as hungry as they were the last. Again they are holding noisy councils in the council tree. Again they are laying plans for the great crop of corn that they will raise next summer!"
+]
+],
+"shelf": "children",
+"group": "Why the animals are the way they are",
+"people": "Haudenosaunee"
+},
+{
+"id": "powers-why-the-indian-loves-his-dog",
+"title": "Why the Indian Loves His Dog",
+"by": "Mabel Powers, from stories told to her by Seneca, Onondaga, Tuscarora, Mohawk and Cayuga storytellers",
+"nation": "Haudenosaunee",
+"book": "Stories the Iroquois Tell Their Children",
+"year": 1917,
+"older": false,
+"pages": [
+[
+"The dog is the Indian's best friend. He is the comrade by day and the protector by night. As long as the Indian's dog has strength, he will fight for his friend.",
+"The Indian says this is how the dog came to take his part.",
+"An Indian and his dogs went into the woods to hunt. It was in the days when dogs and men could talk together, and each understood the language of the other.",
+"When they reached the woods, the dogs began to talk with the Indian. They told him many wonderful things about the woods, which he did not know. They taught him many tricks of the chase: how to scent and track the game, and where to look for trails.",
+"The man listened to what the dogs said, and he did as they told him. Soon the sledge which the dogs had drawn to the woods was piled high with deer and other game.",
+"Never had the Indian's arrows brought him so much game. Never had he met with such success in hunting. He was so pleased that he said to the dogs, \"Always shall I talk with you, give ear to what you say, and be one of you.\"",
+"\"Ah, but listen!\" said the dogs. \"If you wish to be one of us, you must live under the law of dogs, not men. Animals have laws different from those of men. When two dogs meet for the first time, they try their strength to see which is the better dog.",
+"\"Men do not fight when strangers meet, they shake hands. As we fight strange dogs, so you, too, must fight strange men, to see which is the best man, - if you are to live under the law of dogs.\""
+],
+[
+"The man said he would think it over, and at sunrise give his answer. Indians always sleep before deciding a question.",
+"Next morning, the man said he would live under the law of animals, and fight strange men.",
+"The following day, the man made ready to leave the woods. From the basswood, he made a strong harness for the dogs, so that they could draw the load of game back to the camp for him.",
+"When the sun was high, the man and the dogs started with the sledge load of game. They had not gone far before they saw two strange Indians coming.",
+"\"Now,\" said the dogs to the man, \"remember you are living under the dog's law. You must fight these strange men.\"",
+"The man attacked first one Indian and then the other. At last both turned on him, and when they left him, he was nearly dead. At this, the dogs took a hand. They leaped upon the Indians and drove them from the woods. Then they came back to where their friend lay on the ground, and began to talk with him and lick his face.",
+"The man could not speak for some time, but when his voice came to him, he said to the dogs, \"No longer do I wish to live under the law of animals. No more shall I fight strangers. From this time, I shall shake hands with strangers, and bid them welcome. From this time, I shall be a man and live under the law of men.\""
+],
+[
+"\"Then,\" said the dogs sadly, \"we shall no longer be able to talk with you, and tell you the things that we know. But we will always stand by you. We will be your friends and will fight for you, when you need us as you did to-day.\"",
+"This is why the Indian and his dog are now unable to speak each other's language. This is also why an Indian's dog will fight to the death for his friend.",
+"Not only is the dog a true friend to the Indian in this world, but in the next as well. It seems that the soul of an Indian on its journey to the Happy Hunting Ground must cross a deep, swift-running stream. On either side of this dark river, there stand two dogs who hold in their teeth a great log upon which the souls pass.",
+"The soul of the Indian who has been kind to his dog crosses the log easily, for the dogs stand guard. As the soul of such an Indian reaches the river, they say, \"This Indian was kind to his dog. He gave him of his own food, and the dog always had a warm place by his fire. We will help this Indian to cross.\"",
+"Then the dogs grip the log firmly in their teeth, and hold it steady while the soul of the kind Indian passes over.",
+"But if the soul of an Indian who has been unkind to his dog comes to the river, the dogs say, \"This man was cruel to his dog. He gave his dog no place by the fire, he beat him, he let him go hungry. This man shall not cross.\"",
+"Then the dogs grip the log lightly in their teeth, and when the soul of the unkind Indian is half way across, they turn it quickly to one side, and the soul is thrown into the deep, dark river.",
+"Many an Indian has been kind to his dog, that he might make sure of a safe crossing on that log."
+]
+],
+"shelf": "children",
+"group": "Why the animals are the way they are",
+"people": "Haudenosaunee"
+},
+{
+"id": "powers-why-hounds-outrun-other-animals",
+"title": "Why Hounds Outrun Other Animals",
+"by": "Mabel Powers, from stories told to her by Seneca, Onondaga, Tuscarora, Mohawk and Cayuga storytellers",
+"nation": "Haudenosaunee",
+"book": "Stories the Iroquois Tell Their Children",
+"year": 1917,
+"older": false,
+"pages": [
+[
+"A hound was chasing a hare through the woods.",
+"Some wolves and panthers were chasing a bull that had been feeding in the valley near the woods. For some time they had been trying to run him down, but they did not seem to gain on him.",
+"When the wolves and panthers saw that they were not gaining on the bull, they halted to take counsel. They decided that it would take a whole day of hard running to get the bull, and a hound was near! Why not go for the hound?",
+"All agreed. They set off for the hound.",
+"Now the bull had heard the wolves and panthers take council, and he, too, set off for the woods.",
+"As he neared the wood, the bull called to the hound and warned him that a pack of wolves and panthers was after him. Just then they came into sight. The hound dared not meet them alone, and he knew not which way to turn.",
+"Then the bull called, \"Come, jump on my back. I can outrun them.\"",
+"The hound ran and leaped on the back of the bull, and away they went.",
+"The bull and the hound talked as they ran. The bull said he thought the wolves would soon grow tired, fall back, and give up the chase. But he was wrong. They were too angry at being outwitted.",
+"\"You think to take our game from us,\" they howled at the bull. \"But we will eat hound meat to-night.\"",
+"The bull saw it was a run for life. All day he ran. For a time it was easy to outrun the wolves and panthers, but at last they began to press hard upon him."
+],
+[
+"As the sun dropped out of the sky, the bull felt his knees begin to weaken. The weight of the hound was telling on him. A moment later, he stumbled and fell.",
+"In an instant, the pack was upon them. But with one leap, the hound cleared the pack and was off down the trail.",
+"The weaker wolves and panthers leaped upon the bull. The stronger went on.",
+"But now the best of them were no match for the hound. He was fresh and strong, for he had been riding all day. They were tired and worn from the long chase, and soon they gave it up.",
+"Because the hound is able to save his strength for the end of the chase, he can now outrun not only wolves and panthers, but all the other animals."
+]
+],
+"shelf": "children",
+"group": "Why the animals are the way they are",
+"people": "Haudenosaunee"
+},
+{
+"id": "powers-why-indians-never-shoot-pigeons",
+"title": "Why Indians Never Shoot Pigeons",
+"by": "Mabel Powers, from stories told to her by Seneca, Onondaga, Tuscarora, Mohawk and Cayuga storytellers",
+"nation": "Haudenosaunee",
+"book": "Stories the Iroquois Tell Their Children",
+"year": 1917,
+"older": false,
+"pages": [
+[
+"An Indian hunter went into the forest in search of game.",
+"The forest was so large that it would have taken three days to journey through it. All day he followed the track of the deer, but his arrows brought him no food.",
+"At night, he came to a dark, swift-running stream. He was tired and hungry.",
+"\"Here,\" said he, \"I will lie down and rest until sunrise.\"",
+"He began to search for a bed of pine needles, for the Indian loves the pine tree. It is his friend by day and by night. By day it is his forest guide. At night it gives him a soft, sweet-smelling bed on which to sleep, and it shields him from the storm.",
+"The hunter ran along the stream. It was very dark. He felt no soft pine needles under his moccasined feet, only the knotted roots of trees.",
+"Suddenly the great roots of an oak tree reached out and caught him. He could not free his foot from the oak's grasp.",
+"The sun rose and set. The great tree still held the hunter fast. He was weak from pain and hunger.",
+"It was now two days since he had tasted food. Four notches had been cut in his stick, for the Indian measures time in this way. Each sunrise and sunset, when he is on the trail, is marked by a notch on a small stick which he carries.",
+"Three times did the sun again rise and set, yet the tree did not let go its hold. There were now ten notches on the stick, and the hunter was so weak that he could scarcely cut the last one."
+],
+[
+"As the sun rose on the fifth day, a bird flew into the tree. He saw the hunter lying on the ground, and came close and spoke to him.",
+"The hunter understood, for in those days men and birds could talk together.",
+"The bird asked the man what he could do for him, and the hunter whispered, \"You are strong. You can fly a long trail. Go and tell the chief of my people.\"",
+"The bird flew swiftly away with the message. He did not wait until the sun was high. He did not stop to eat one berry or one worm. He did not fly high, nor fly low to talk with other birds. He went straight to the people the hunter had told him of.",
+"The West Wind tried to blow him back. A black cloud came up to frighten him, but he went through it. On, and on, and on, he went. Straight to the wigwam of the chief, he carried his message.",
+"The chief had called together the young men who were fleet of foot, and was about to send them forth to find the lost hunter. They were asking the chief what trails they had best take. Before the chief could reply, a beautiful dove-colored bird had flown close to his ear and had spoken to him in soft, low tones.",
+"The chief told the young men what the bird had said, and they set off on the trail the bird had named. Before sunset, they had found the lost hunter.",
+"Carefully they freed him from the grasp of the great oak and bore him to his people. That night there was a feast and a dance in his honor.",
+"Ever since, the Indians have loved the birds that carry the messages, and they never shoot a pigeon."
+]
+],
+"shelf": "children",
+"group": "Why the animals are the way they are",
+"people": "Haudenosaunee"
+},
+{
+"id": "powers-why-the-hare-has-a-split-lip-and-short-tail",
+"title": "Why the Hare Has a Split Lip and Short Tail",
+"by": "Mabel Powers, from stories told to her by Seneca, Onondaga, Tuscarora, Mohawk and Cayuga storytellers",
+"nation": "Haudenosaunee",
+"book": "Stories the Iroquois Tell Their Children",
+"year": 1917,
+"older": false,
+"pages": [
+[
+"Once a rabbit began to run back and forth through the woods, calling for snow, snow, snow! It was one of those large gray rabbits, with long ears, that people call hares.",
+"As this hare ran back and forth through the woods, he sang at the top of his voice, \"Ah gon ne yah - yeh! Ah gon ne yah-yeh! Ah gon ne yah - yeh! dah gen, dah ton, Ah gon ne yah - yeh! Ah gon ne yah - yeh!\" This meant, \"Snow, snow, snow! How I would run if I had snow! Snow, snow, snow! How I would run if I had snow!\"",
+"Now, strange as it may seem, as this hare ran back and forth singing for snow, snow, snow, some flakes of snow began to fall. The hare was so delighted that he jumped up and down for joy.",
+"\"Ah gon ne yah - yeh! Ah gon ne yah - yeh! Ah gon ne yah - yeh!\" he sang, in short, quick notes of joy. And the higher he jumped, and the louder he sang, the faster and thicker the snow came.",
+"The hare was so delighted that he again began to run. All day long he ran, back and forth through the woods, calling for \"Snow, snow, snow! How I would run if I had snow!\" And the snow fell faster and faster. Thicker and thicker it came. The path in which the rabbit ran grew higher and higher, as the snow fell deeper and deeper.",
+"But at last the hare was so tired that he could run no longer. He no longer sang for \"Snow, snow, snow! How I would run if I had snow,\" for he now had more snow than he wanted. The snow was up to the tiptops of the trees, and it was very hard to run."
+],
+[
+"The hare was very tired. He thought he must take a rest. Night was coming on. He looked about him. Near the path were the top branches of a willow tree, sticking out above the snow. He sprang into a crotch of those branches. There he could sit and rest for a time. Soon he fell asleep. He slept all night and part of the next day.",
+"That night it began to rain, and it rained very, very hard. The snow began to melt, and it melted very, very fast, and when that hare awoke, not a flake of snow was to be seen!",
+"But there was the hare away up in the tiptop of that willow tree! What to do he did not know. He was very hungry. He wondered how long he could stay there and not starve. He saw some tender buds on the branches. He ate those, and then he gnawed bark for a time.",
+"However, sooner or later, the hare knew he must jump or starve. He looked down at the earth. It looked very good to him. He could see some fresh green moss and some beautiful grass. One jump, and they were his! But what a jump!",
+"At last the hare whipped his courage up to the jumping point. He shut his eyes, and gave one great jump to earth. But when he jumped, he caught his tail on the branch of the willow tree and left part of it up there. And when he jumped, he struck the front of his face on a sharp stone, and the stone split his upper lip in two.",
+"Ever since then, hares have had split lips and short tails, and ever since then, willow trees have had tails, or catkins, on them, in the spring."
+]
+],
+"shelf": "children",
+"group": "Why the animals are the way they are",
+"people": "Haudenosaunee"
+},
+{
+"id": "powers-how-the-robin-burned-his-breast",
+"title": "How the Robin Burned His Breast",
+"by": "Mabel Powers, from stories told to her by Seneca, Onondaga, Tuscarora, Mohawk and Cayuga storytellers",
+"nation": "Haudenosaunee",
+"book": "Stories the Iroquois Tell Their Children",
+"year": 1917,
+"older": false,
+"pages": [
+[
+"Some Indian hunters once made their way north, to hunt for moose. It was at the time of Falling Leaves.",
+"They journeyed for several days, until they came to a lake. Close by the lake they built a log cabin. Moss was placed between the logs to keep out the wind, and a thick roof was made from hemlock boughs. In the center of the roof, a small opening was left for the smoke from the lodge fire to pass out.",
+"Here the hunters lived during the Moon of Falling Leaves. Every day they went on the moose trail, but they found no moose. Their arrows brought them little game of any kind. They became discouraged and sick, and one by one the hunters lay down and died.",
+"At last there was but one hunter left. He, too, was sick, and he grew weaker day by day. His food was nearly gone. It was growing cold, and there was little wood in the cabin to burn.",
+"But the man did not give up. Again and again he cried aloud, \"Some one will come and help me! Some one will come and help me!\"",
+"One day, as he lay there too weak to rise, the fire flickered and went out. It seemed that he must die. But even then he did not give up. Again and again, with his weak voice he cried, \"Some one will come and help me! Some one will come and help me!\"",
+"And some one did come and help him. His cry was heard, for a bird came flying in through the smoke hole in the roof of the lodge."
+],
+[
+"The bird had such a cheery, brave voice that the man felt better the moment he flew in. The bird said to the man, \"I was near; I heard you calling. I have come to help you.\"",
+"Then the bird saw that the fire was out, and that the man was cold. He fluttered among the ashes until he found a bit of live coal. With a glad chirp, he flew out through the roof. Soon he was back, with his bill full of dried twigs. He placed them on the fire and began to fan them into flame with his wings. Soon the twigs were blazing. Then he flew out for more twigs, - and more, and more, and more.",
+"The brave little bird kept on carrying twigs until the fire burned hot, and the lodge was warm once more.",
+"When the bird had flown into the lodge, he had had a clean, white breast. After the fire was built, his breast was covered with red and brown spots. He tried to pick them off with his bill, but they would not come off. Instead, they seemed to spread, and his whole breast became red-brown. Then the bird knew that he must have burned his breast to a red-brown, when he was fanning the fire into flame.",
+"But the little bird did not care if he had soiled his white breast, and burned it red-brown. Had he not brought cheer and life to a dying man?",
+"He chirped a few glad notes, then said to the man, \"I will go now, but I shall be near your lodge. When you need me, call, and I will come again.\""
+],
+[
+"Later in the day, the man again called for help. The fire was getting low, and he was not yet strong enough to go out and gather twigs. Again the bird came to his aid. In and out he flew, many times, after small branches and twigs, until they were piled high on the fire, and once more it crackled and burned.",
+"There was a little wood in the lodge. The man placed it on the fire, and the warmth healed the man, so that soon he was well and strong again.",
+"Every day the man talked with the bird, for he was always near, and his cheery voice and brave words gave the man courage.",
+"Once more he went on the moose trail, and this time his arrows brought him moose. In a short time the hunter had all the meat, skins, and moose hair he wanted. The moose hair he was taking to his wife, to work into pretty forms on moccasins.",
+"The first snow was falling, as the hunter started south on the home trail. The bird hopped along by his side for a little way, then said, \"I must leave you now. Winter is coming, and I must be on my way to the Southland, or the snow will catch me. In the spring you will see me again.\"",
+"When spring came, the bird with the red-brown breast came with his mate, and built a nest close to the hunter's home lodge. In the nest, that summer, there grew up five little birds, and they, too, had red and brown breasts.",
+"And ever since, Robin Redbreast has continued to come and build his nest close to the lodges of men, for Robin Redbreast is a friend to man."
+]
+],
+"shelf": "children",
+"group": "Why the animals are the way they are",
+"people": "Haudenosaunee"
+},
+{
+"id": "powers-how-the-indians-learned-to-heal",
+"title": "How the Indians Learned To Heal",
+"by": "Mabel Powers, from stories told to her by Seneca, Onondaga, Tuscarora, Mohawk and Cayuga storytellers",
+"nation": "Haudenosaunee",
+"book": "Stories the Iroquois Tell Their Children",
+"year": 1917,
+"older": false,
+"pages": [
+[
+"A long, long time ago, some Indians were running along a trail that led to an Indian settlement. As they ran, a rabbit jumped from the bushes and sat before them.",
+"The Indians stopped, for the rabbit still sat up before them and did not move from the trail. They shot their arrows at him, but the arrows came back unstained with blood.",
+"A second time they drew their arrows. Now no rabbit was to be seen. Instead, an old man stood on the trail. He seemed to be weak and sick.",
+"The old man asked them for food and a place to rest. They would not listen but went on to the settlement.",
+"Slowly the old man followed them, down the trail to the wigwam village. In front of each wigwam, he saw a skin placed on a pole. This he knew was the sign of the clan to which the dwellers in that wigwam belonged.",
+"First he stopped at a wigwam where a wolf skin hung. He asked to enter, but they would not let him. They said, \"We want no sick men here.\"",
+"On he went toward another wigwam. Here a turtle's shell was hanging. But this family would not let him in.",
+"He tried a wigwam where he saw a beaver skin. He was told to move on.",
+"The Indians who lived in a wigwam where a deer skin was seen, were just as unkind. Nor was he permitted to enter wigwams where hung hawk, snipe, and heron skins.",
+"At last he came to a wigwam where a bear skin hung.",
+"\"I will ask once more for a place to rest,\" he thought.",
+"And here a kind old woman lived. She brought food for him to eat, and spread soft skins for him to lie upon."
+],
+[
+"The old man thanked her. He said that he was very sick. He told the woman what plants to gather in the wood, to make him well again.",
+"This she did, and soon he was healed.",
+"A few days later the old man was again taken sick. Again he told the woman what roots and leaves to gather. She did as she was told, and soon he was well.",
+"Many times the old man fell sick. Each time he had a different sickness. Each time he told the woman what plants and herbs to find to cure him. Each time she remembered what she had been told.",
+"Soon this woman of the Bear clan knew more about healing than all the other people.",
+"One day, the old man told her that the Great Spirit had sent him to earth, to teach the Indian people the secrets of healing.",
+"\"I came, sick and hungry, to many a wigwam door. No blanket was drawn aside for me to pass in. You alone lifted the blanket from your wigwam door and bade me enter.",
+"\"You are of the Bear clan, therefore all other clans shall come to the Bear clan for help in sickness.",
+"\"You shall teach all the clans what plants, and roots, and leaves to gather, that the sick may be healed.",
+"\"And the Bear shall be the greatest and strongest of the clans.\"",
+"The Indian woman lifted her face to the Great Spirit to thank him for this great gift and knowledge of healing. When she turned again to the man, he had disappeared.",
+"No one was there, but a rabbit was running swiftly down the trail."
+]
+],
+"shelf": "children",
+"group": "Boys, girls and the Little People",
+"people": "Haudenosaunee"
+},
+{
+"id": "powers-how-good-and-evil-came-to-be",
+"title": "How Good and Evil Came To Be",
+"by": "Mabel Powers, from stories told to her by Seneca, Onondaga, Tuscarora, Mohawk and Cayuga storytellers",
+"nation": "Haudenosaunee",
+"book": "Stories the Iroquois Tell Their Children",
+"year": 1917,
+"older": false,
+"pages": [
+[
+"Every boy has wondered how there came to be two of him.",
+"Every girl has puzzled over how she happened to be twins. Sometimes she is the good girl, - sometimes a naughty one.",
+"The Indians say this is how it happened.",
+"The world was very young. There was no earth, only a cloud-like sea.",
+"The sea was filled with water animals, and water birds flew over it. All was dark. Light had not yet come.",
+"Then the cloud-sea began to call for light. The Great Spirit heard, and said, \"It shall be so. I will make a new place for man to live in.\"",
+"The Great Spirit called the beautiful Sky Mother to Him. Her face was like the sun, she was so light of heart.",
+"The Great Spirit told the Sky Mother to look down. She, too, heard the cloud-sea calling, and she said, \"I will go.\"",
+"As she began to descend, the animals saw her coming. \"See the light,\" they cried. \"Where will it rest?\"",
+"One of the water animals said, \"I will go to the bottom of the sea and get something for it to rest on.\"",
+"He went down, but he never came back.",
+"Other animals followed him. But they, too, did not come back.",
+"Then the muskrat said, \"I will go. I will be the earth bringer.\"",
+"He returned, with some mud in his mouth and claws.",
+"\"It will grow fast,\" he cried, in a weak voice. \"Who will carry it?\"",
+"The turtle offered his back. As the muskrat placed the mud on the turtle's shell he died. But the beaver came and slapped the mud down with his tail."
+],
+[
+"The mud on the turtle's back grew very fast. Soon it was a small island. The turtle became the earth bearer. He has continued to hold up the earth ever since.",
+"Now, when the sea rises in great waves, or the earth shakes, the Indians say, \"The turtle is stretching. He is wiggling his back!\"",
+"Now, since there was a place for the light to rest on, the birds flew up to meet it. They found that the light was the beautiful Sky Mother.",
+"Then the birds spread wide their great wings, and bore the Sky Mother through the air to the cloud-sea. They placed her on the island on the turtle's back. There the Sky Mother had rested some time, when she felt something stirring beneath her heart. She heard voices. One was soft and kind and full of love, the other was harsh and quarrelsome.",
+"Soon the Sky Mother looked into the faces of the first-born of earth, for she had borne the twin brothers, the spirits of Good and Evil. As she looked into the face of the Good Mind, she said, \"You shall be called the Light One.\"",
+"Then she looked into the face of his brother, and said, \"You shall be named the Dark One.\"",
+"The island became a beautiful land.",
+"The twin brother Light One grew up happy, loving, peaceful, and kind. He wanted to make the new land the most beautiful place in which to live. The twin brother Dark One grew up sullen, quarrelsome, hateful, and unkind. He tried to make the land the worst place in which to live."
+],
+[
+"From his mother's beautiful face the Light One made the sun. He set it in the eastern sky, that it might shine forever. Then the Dark One put darkness in the west to drive the sun from the sky.",
+"The Light One gave his mother's body to the earth, the Great Mother from which springs all life. He made great mountains, and covered them with forests from which beautiful rivers ran. The Dark One threw down the mountains, gnarled the forests, and bent the rivers which his brother had made.",
+"Every beautiful thing which the good brother Light One made, the bad brother Dark One tried to destroy and ruin.",
+"And because the first-born of earth were the twin spirits, the Good Mind and the Evil Mind, there has been a good and bad spirit born into every boy and girl who has come into the world since.",
+"So the Indians say!"
+]
+],
+"shelf": "children",
+"group": "Boys, girls and the Little People",
+"people": "Haudenosaunee"
+},
+{
+"id": "powers-how-a-boy-was-cured-of-boasting",
+"title": "How a Boy Was Cured of Boasting",
+"by": "Mabel Powers, from stories told to her by Seneca, Onondaga, Tuscarora, Mohawk and Cayuga storytellers",
+"nation": "Haudenosaunee",
+"book": "Stories the Iroquois Tell Their Children",
+"year": 1917,
+"older": false,
+"pages": [
+[
+"There was once an Indian boy, who thought he knew more and could do more than anyone else. He was so proud of himself that he walked around like a great chief, who wears a war shirt with many scalp locks on it.",
+"The other Indian boys and girls called him Spread Feather, because he strutted about like a big turkey or a peacock.",
+"One day, Spread Feather was playing ball with the other boys. Not once had he failed to drive or catch the ball with his crosse stick. Twice he had thrown the ball with such force that some one had been hurt.",
+"Spread Feather grew more and more pleased with himself, as he played. He began to use tricks and to talk very large.",
+"\"No one can play ball as I,\" he said. \"I can catch the swiftest ball that can be thrown. I can throw the ball to the sky. I can run faster than the deer.\"",
+"Spread Feather boasted so loudly that a rabbit heard him. The rabbit came out of the bushes and sat up on his hind legs. He watched Spread Feather play, and listened to his boasting.",
+"Soon a strange boy was standing where the rabbit had sat.",
+"The stranger said to Spread Feather, \"I would like to play ball with you.\"",
+"\"Come on, then!\" taunted the boastful boy. \"Spread Feather will show the strange ball player how to catch a ball.\"",
+"They began to play.",
+"The stranger could run like a deer. His balls were so swift and so curved that Spread Feather could not see them. He could not catch one. They seemed to come from the sky."
+],
+[
+"At last one ball hit Spread Feather on the mouth. He fell to the ground. His face was red with anger, and his lips were red with blood.",
+"He sprang to his feet and shouted to the stranger, \"Though I do not like the taste of your ball, yet I can throw you.\"",
+"\"Very well, then,\" said the stranger. \"We will have a game of 'Catch as catch can.'\" This is the Indian name for a game of wrestling.",
+"Spread Feather set his feet very hard on the ground.",
+"\"My legs are as strong as the legs of a bear,\" he boasted.",
+"They began to wrestle. Soon Spread Feather's arms fell at his sides. He panted for air. He had no breath and no strength.",
+"The stranger picked Spread Feather up and tossed him over his head like a ball. The boy fell without a word.",
+"When Spread Feather opened his eyes, a rabbit sprang into the bushes.",
+"All night, Spread Feather lay and thought, and thought. He was too weak and too sore to go back to his wigwam. Nor was he eager to meet the other boys.",
+"At sunrise a rabbit hopped near. The rabbit slyly suggested that he might like to play another game of ball.",
+"The boy sat up and said to the rabbit, \"Spread Feather is no more. He no longer struts like a turkey. He has nothing to say. He will win a new name. It will not be Spread Feather.\""
+]
+],
+"shelf": "children",
+"group": "Boys, girls and the Little People",
+"people": "Haudenosaunee"
+},
+{
+"id": "powers-what-the-ash-and-the-maple-learned",
+"title": "What the Ash and the Maple Learned",
+"by": "Mabel Powers, from stories told to her by Seneca, Onondaga, Tuscarora, Mohawk and Cayuga storytellers",
+"nation": "Haudenosaunee",
+"book": "Stories the Iroquois Tell Their Children",
+"year": 1917,
+"older": false,
+"pages": [
+[
+"Long ago, birds, trees, animals, and men knew each the language of the other, and all could talk together.",
+"In those days, the trees of the forest grew very large and strong. At last they came to know their strength too well. They became selfish, and proud, and quarrelsome. Each tree boasted that he was the greatest and strongest. Each one struggled to gain for himself the most earth, the best air, the brightest sun. No tree had a thought for the other.",
+"One day the trunk of a great Maple tried to crowd out an Ash. The Ash, of course, thought he had as much right to stand there as the Maple, and he said he would not stir a limb.",
+"\"Get out of my way,\" cried the Maple. \"I am greater than you, and of more use to man; for I furnish the sweet water for him to drink.\"",
+"\"Indeed, I will not!\" said the Ash. \"I am greater than you, and of more use to man than you; for I furnish the tough wood from which he makes his bow.\"",
+"At this the trees fell to wrestling. Back and forth, in and out they swayed, each trying to throw the other. They forgot that they were brothers in the wood.",
+"Then the South Wind came along. He heard the loud voices and stopped to find out what the quarrel was about.",
+"\"I am greater than you, for I furnish the sweet water for man to drink,\" came the angry voice of the Maple, as he threw his huge trunk against the Ash."
+],
+[
+"\"No, you are not,\" retorted the Ash, and he sent the Maple back with a great push of his strong elbow. \"I am greater than you, for I furnish the tough wood from which he makes his bow.\"",
+"For a time, the South Wind watched them writhe and twist and try to throw each other to the ground. Then he said, softly, \"You, O Maple, do not cause the sweet water to flow for man; nor do you, O Ash, make your wood to grow pliant and tough for his bow.\"",
+"\"Who does, then?\" they asked defiantly.",
+"\"Listen,\" said the South Wind, \"and you shall hear.\"",
+"Then the Maple and Ash forgot their quarrel. They bent their heads so low and close to listen, that an arm of the Maple slipped through an arm of the Ash.",
+"And as they stood thus listening, each with an arm locked in an arm of the other, the South Wind gently swayed them to and fro. Then a voice was heard, singing, \"San noh-eh! San noh-eh! San noh-eh!\" which means, \"The Mother of all things.\"",
+"Thus it was that the Ash and the Maple learned that it was Mother Earth who gave them their life, and power, and strength, and that they were brothers, because they had one Mother.",
+"The Ash and the Maple whispered the secret to the birds. The birds came and listened to the voice, and went and told the animals. The animals came and listened, and went and told men. And thus all the earth children learned that there is one Great Mother of every living thing, and that all are brothers.",
+"And now, whenever two trees lock arms lovingly, and the South Wind sways them gently to and fro, that same voice may be heard, singing, \"San noh-eh! San noh-eh! San noh-eh!\""
+]
+],
+"shelf": "children",
+"group": "Boys, girls and the Little People",
+"people": "Haudenosaunee"
+},
+{
+"id": "powers-how-the-woman-overcame-the-bear",
+"title": "How the Woman Overcame the Bear",
+"by": "Mabel Powers, from stories told to her by Seneca, Onondaga, Tuscarora, Mohawk and Cayuga storytellers",
+"nation": "Haudenosaunee",
+"book": "Stories the Iroquois Tell Their Children",
+"year": 1917,
+"older": false,
+"pages": [
+[
+"An Indian woman built a wigwam in the deep wood. She was a brave woman. She had no fear.",
+"One night, she heard something coming along the trail. Thump, thump, thump, it came, to the very door of her wigwam.",
+"There was a rap.",
+"\"Come in,\" said the woman, but no one entered.",
+"Again there came a rap.",
+"Again the woman called, \"Come in.\" Again the latch was not lifted.",
+"A third time the rap came. A third time the woman called, \"Come in,\" but no one entered.",
+"Then the strange thump, thump, thump, was heard going down the trail.",
+"The next night, the same thing occurred. Soon after dark, the woman heard the thump, thump, thump, coming along the trail. Up to the very door of the wigwam it came.",
+"Three times, a rap, rap, rap, was heard as before. Three times the woman answered, \"Come in,\" but no one entered.",
+"Then the same strange thump, thump, thump, was heard going down the trail again.",
+"The third night, the woman thought she would make sure who was calling. She stood for a long time, with her hand on the latch.",
+"At last she heard the visitor coming. Thump, thump, thump, it came along the trail. There were three raps.",
+"\"Come in,\" called the woman, but the latch did not move in her hand. She waited. Again came the raps.",
+"This time she threw wide open the door, and there stood a great black bear. He showed his sharp teeth and growled, \"Are you at home?\"",
+"The woman looked him straight in the eye and replied, \"I am at home.\"",
+"At once the bear turned on his heel and went down the trail, as fast as he could go.",
+"Never again did the woman hear that strange thump, thump, thump; and never again did the bear call to see if she were at home."
+]
+],
+"shelf": "children",
+"group": "Boys, girls and the Little People",
+"people": "Haudenosaunee"
+},
+{
+"id": "powers-why-the-ice-roof-fell",
+"title": "Why the Ice Roof Fell",
+"by": "Mabel Powers, from stories told to her by Seneca, Onondaga, Tuscarora, Mohawk and Cayuga storytellers",
+"nation": "Haudenosaunee",
+"book": "Stories the Iroquois Tell Their Children",
+"year": 1917,
+"older": false,
+"pages": [
+[
+"A great many winters ago, there lived at the foot of a certain lake a tribe of wicked Indians. These Indians were so fierce, and warlike, and wasteful, they went about destroying everything.",
+"They laid low a tract of beautiful forest trees, for no good purpose. They tore up shrubs and plants that gave them food and medicine. They shot their arrows into every bird or animal they saw, just for sport.",
+"The great trees - their silent brothers of the wood - trembled and sighed when they heard these Indians coming. The squirrels darted into hollow trees, and birds flew in alarm at their footsteps. The deer and rabbit ran from the trail.",
+"At last the Great Spirit became very angry with this tribe. Always he had taught the Indians never to kill an animal, unless for food and protection; never to fell a tree, unless for fuel or shelter; never to dig up shrubs or plants, unless for some good use.",
+"\"All life,\" the Great Spirit had said, \"is sacred and beautiful. It must not be wasted.\"",
+"And never before had he known the Indians to waste the beautiful living things about them. The Great Spirit was very sad.",
+"The ice formed very thick on the lake that winter.",
+"One night, there came a great storm of wind and rain. The ice broke loose from the shores, and the wind blew it down the lake. At the foot of the lake, a mass of ice was piled high over the shore, where lived these wasteful Indians."
+],
+[
+"Like a giant roof, the ice spread over the little Indian village lying there asleep, but the Indians did not know. They slept on, unaware of their danger, for a deep, heavy sleep had come upon them.",
+"Just as the sun rose, the ice roof gave way and fell upon the sleeping Indians, crushing them in their wigwams.",
+"The waste they had brought upon their brothers of the wood had brought punishment upon them. The Great Spirit had destroyed these wicked Indians, that the good Indians might keep his world beautiful.",
+"Ever after, as long as the Indians occupied the country, before the White man came, no trees were felled, and no animals or birds were killed, unless for some wise and useful purpose."
+]
+],
+"shelf": "children",
+"group": "Boys, girls and the Little People",
+"people": "Haudenosaunee"
+},
+{
+"id": "powers-how-two-indian-boys-settled-a-quarrel",
+"title": "How Two Indian Boys Settled a Quarrel",
+"by": "Mabel Powers, from stories told to her by Seneca, Onondaga, Tuscarora, Mohawk and Cayuga storytellers",
+"nation": "Haudenosaunee",
+"book": "Stories the Iroquois Tell Their Children",
+"year": 1917,
+"older": false,
+"pages": [
+[
+"Flying Squirrel and Lightning Bow were two little Indian boys. They lived by Singing River, and they played from sunrise to sunset. They were as happy as the day was long.",
+"In the summer, they fished and swam in Singing River, and they shot their arrows into chipmunk and woodpecker holes. Sometimes they played \"Dodging Arrows,\" a game their mother had taught them when they were very young.",
+"In the winter, they jumped into fleecy snowdrifts and rolled until their little bronze bodies took on a red-raspberry tint. Then they would send their snow-snakes skimming over the hard crust of snow.",
+"Snow-snakes were small rods of wood, polished smooth with resin, oil, or wax. They could be thrown long distances. Long Moose - Lightning Bow and Flying Squirrel's father - could throw a snow-snake a mile and a half, over the crust of the snow. But the snow-snakes he used were eight feet long and tipped with lead.",
+"It was the Moon of Berries. Six times had Flying Squirrel and Lightning Bow seen the Berry Moon hang her horn in the night sky. And not once in all their lives had they quarreled.",
+"One morning, Flying Squirrel and Lightning Bow planned a foot race. Seven times they were to run. Three times, Flying Squirrel had made the goal first. Three times, Lightning Bow had outrun him. The seventh race was claimed by each. No one saw them run, so no one could decide the game. And they fell to quarreling.",
+"Louder and louder their voices were raised. More and more angry they grew."
+],
+[
+"White Fawn, their mother, was baking corn bread on the coals of the wigwam fire. The angry voices reached her ears. She stepped to the door.",
+"\"For shame!\" she called. \"Go and set up your sticks.\"",
+"Then she showed Lightning Bow and Flying Squirrel how to set up three sticks so they would stand for many days.",
+"\"Now go into the wood, set up your sticks, and leave your quarrel there,\" she said. \"When the Berry Moon has passed, you shall return and see if the sticks are still standing.",
+"\"If they lean toward the rising sun, Lightning Bow was right. If they lean toward the setting sun, Flying Squirrel won. If they have fallen down, neither was right and neither won.\"",
+"Lightning Bow and Flying Squirrel went into the wood and set up their sticks. Then they began to throw balls with willow wands, and soon they were happy again.",
+"The sun had risen and set many times. The Berry Moon had passed. It was the Thunder Moon, when White Fawn said to Lightning Bow and Flying Squirrel, \"Today you may go into the wood and see if your sticks are still standing.\"",
+"Hand in hand, the two little Indian boys ran into the wood. They found only a heap of rotting sticks.",
+"Flying Squirrel and Lightning Bow stood and looked at the sticks. They thought and thought.",
+"\"What did we set up the sticks for?\" each asked of the other.",
+"And for the life of them they could not remember what they had quarreled about, and why they had set up the sticks!"
+]
+],
+"shelf": "children",
+"group": "Boys, girls and the Little People",
+"people": "Haudenosaunee"
+},
+{
+"id": "powers-how-mice-overcame-the-warriors",
+"title": "How Mice Overcame the Warriors",
+"by": "Mabel Powers, from stories told to her by Seneca, Onondaga, Tuscarora, Mohawk and Cayuga storytellers",
+"nation": "Haudenosaunee",
+"book": "Stories the Iroquois Tell Their Children",
+"year": 1917,
+"older": false,
+"pages": [
+[
+"Once a tribe of the Iroquois became very warlike and cruel. They liked to follow the warpath rather than the hunting trails.",
+"These warriors thought only of the war dance. They forgot to give thanks for the sweet waters of the maple, and for the planting season. Neither did they remember to praise the Great Spirit, in song and dance, for the juicy strawberries, and the waving green corn, as once they had done.",
+"To fight was the one desire of their lives, the one thought that filled their minds. They boasted that none were so fierce and bloodthirsty as they.",
+"\"Our arrows fall like leaves of the pine,\" they said, \"and always are they red with blood. Our war shirts have many scalp locks on them.\"",
+"One day, a dispute arose with a neighboring tribe of their nation. The Peace Wigwam was not far away, but these warriors would not take their quarrel to it, as was the custom. The fighting Indians would have none of the Peace Wigwam.",
+"\"Let the women and papooses sit in the sun at the door of the Peace Wigwam,\" they said scornfully. \"Chiefs are for the warpath.\"",
+"A fierce cry was raised, and the war dance was begun. The chiefs painted their bodies, donned their war shirts, sharpened their tomahawks, tipped their arrows, and tightened their bowstrings.",
+"But by the time they had made ready, the sun had set, and the blanket of darkness had fallen upon them. A council was quickly called. It was decided that they would not start to war until moonrise. So the warriors lay down to sleep."
+],
+[
+"As they slept, another council was called. This was not a council of men, but of mice.",
+"From long and short trails they came, hundreds and hundreds of mice, for all had heard the warriors boast of their strength.",
+"\"Now,\" said the mice, \"we will show these boasters how weak are men, and how strong are little mice.\"",
+"When all the mice were gathered about the council tree, the leader spoke thus: \"My brothers, listen! The Great Spirit did not give men strength, that they should fight and kill one another. The Great Spirit did not make men powerful, that they should strike down and kill the weaker animals. Let us show these fierce warriors that it is the weak who are strong, and the strong who are weak. Let every mouse destroy at least one weapon before the moon shall rise.\"",
+"At this, all the mice set to work. Snap, snap, snap, went the bowstrings on all sides. Then the sharp little teeth began on the feathers that winged the poisoned arrows. Soon the feathers lay in bits about the ground.",
+"Next, the deerskin cords that bound the sling shots were cut in two, and before the moon had risen, every weapon had been made useless; every Indian had been disarmed, - and the mice had scampered away.",
+"The warriors awoke. Again the war cry was raised. They sprang to their feet and seized their weapons, but found them useless. Their bows had no strings; their arrows, no wings; their slings, no cords.",
+"The warriors who boasted that they were the strongest and fiercest on the earth, had been made powerless by mice."
+]
+],
+"shelf": "children",
+"group": "Boys, girls and the Little People",
+"people": "Haudenosaunee"
+},
+{
+"id": "powers-greedy-fawn-and-the-porridge",
+"title": "Greedy Fawn and the Porridge",
+"by": "Mabel Powers, from stories told to her by Seneca, Onondaga, Tuscarora, Mohawk and Cayuga storytellers",
+"nation": "Haudenosaunee",
+"book": "Stories the Iroquois Tell Their Children",
+"year": 1917,
+"older": false,
+"pages": [
+[
+"In the days when there was no one living in this country but the Indians, there were no houses; there were only Indian wigwams. There were no roads and no streets, but Indian trails.",
+"At that time there grew a wonderful chestnut, which the Indians used in their cooking. A very small bit of this chestnut grated into a kettle would make a potful of porridge.",
+"In a certain wigwam lived Deerheart and Sky Elk, and their little son Greedy Fawn. The mother was called Deerheart because she was so loving, and gentle, and kind. The father was named Sky Elk because he was so strong and fleet of foot. Greedy Fawn, too, came rightly by his name. You will soon know why.",
+"One day, Deerheart and Sky Elk went on a long trail. As they left the wigwam, they said to Greedy Fawn, \"Do not touch the chestnut, do not build a fire, while we are away.\"",
+"Greedy Fawn promised. He watched his father and mother disappear down the western trail. Then he went back to the wigwam.",
+"\"Now,\" thought he, \"I will have all the porridge I want.\"",
+"So he ran and gathered some sticks. He built a fire with the sticks. Then he hung the kettle over the fire, and put some water in it. Then he found the chestnut. He grated a little of the chestnut into the kettle, and began to stir. Then he grated some more, and some more, and some more.",
+"Faster and faster Greedy Fawn stirred the boiling porridge, for it began to swell and fill the kettle.",
+"Larger and larger, it grew, and it grew, and it grew."
+],
+[
+"Greedy Fawn was so frightened he did not know what to do.",
+"\"Oh, will it never stop swelling?\" he thought. Harder and harder he stirred to keep the porridge from boiling over. Beads of perspiration ran down his little bronze face, yet still he stirred. He dared not stop.",
+"Then he remembered that sometimes his mother would rap the kettle with the porridge stick, if it became too full.",
+"Rap, rap, rap, went the porridge stick on the edge of the kettle. Instantly the kettle began to swell. Larger, and larger, and larger it grew. Greedy Fawn was so frightened he did not know what to do.",
+"Now Greedy Fawn could not reach across the kettle, to stir the porridge with his stick, so he began to run around it. And around, and around, and around the kettle he ran, stirring, and stirring, and stirring.",
+"At last the kettle was so large that it nearly filled the wigwam. There was just space enough left for Greedy Fawn to run around it. And around, and around, and around the kettle he ran, stirring, and stirring, and stirring.",
+"Oh, how his little arms ached! And, oh, how tired his small legs were! But still he ran. He dared not stop.",
+"Here was porridge enough to last a small boy a lifetime, and he could not stop to taste one mouthful!"
+],
+[
+"At last Greedy Fawn could run no longer. He stumbled and fell by the side of the kettle. He was too weak to rise. The stick fell from his hand, and the porridge boiled on. Higher, and higher, and higher it rose, until it ran over and down the sides of the kettle. Closer, and closer the boiling porridge crept to the little Indian boy, and soon Greedy Fawn and his stick were nearly buried in porridge.",
+"For once Greedy Fawn had all the porridge he wanted. And never again would he have wanted anything, had not Deerheart and Sky Elk heard his cries, and come running like deer up the trail to save him."
+]
+],
+"shelf": "children",
+"group": "Boys, girls and the Little People",
+"people": "Haudenosaunee"
+},
+{
+"id": "powers-how-old-man-winter-was-driven-back",
+"title": "How Old Man Winter Was Driven Back",
+"by": "Mabel Powers, from stories told to her by Seneca, Onondaga, Tuscarora, Mohawk and Cayuga storytellers",
+"nation": "Haudenosaunee",
+"book": "Stories the Iroquois Tell Their Children",
+"year": 1917,
+"older": false,
+"pages": [
+[
+"Far away in the North Sky lives Old Man Winter. Every year he leaves his wigwam in the sky and comes to earth.",
+"At the foot of a mountain, he builds a lodge of ice and snow, which no human being, animal, or bird can enter. There he lives for a time.",
+"North Wind is the only friend of Old Man Winter. When he passes near Old Man Winter's lodge, he gives a loud shriek, and with his blustering breath he blows open the door and enters.",
+"Near a fire which glows, but does not warm, North Wind finds a seat. There he and Old Man Winter sit and smoke, and lay their plans for the next snowstorm.",
+"When the council is ended, North Wind departs, to drive up the snow and hail from the corners of the earth.",
+"Old Man Winter also leaves his lodge. He stalks over the mountains and valleys of the Red Children. The land becomes white with his breath. The rivers are stilled, and all the voices of the wood are hushed as he passes. A deep sleep falls upon every living thing.",
+"No sound is heard in the forest but the rapping on the trees. Old Man Winter carries a great hammer, and he strikes the trees a blow as he passes. The colder it grows, the louder and more frequently he raps. The trees snap, and the Indian lodges crack with his blows."
+],
+[
+"One day, as Old Man Winter was stalking through a forest, he came upon a hunter's lodge. For days the snow had been falling. No track of deer or rabbit was to be seen, and the hunter and his little boy sat within, weak from hunger. They were also very cold, for the fire in the lodge burned low.",
+"Old Man Winter laughed and shook his hammer in glee, as he drew near. Once, twice, three times, he rapped. The little boy within heard him, and rapped three times in reply, - just as Old Man Winter had done.",
+"At this, the hunter spoke. He told the boy that he must not mock a nature spirit, lest some harm should come to him. He might be captured and made to serve that spirit.",
+"Now when Old Man Winter heard the mocking raps of the little boy within the lodge, he was very angry. He breathed fiercely upon the little lodge. It shrank and shivered at his touch like a living thing. He struck it several sharp blows with his hammer, and passed on.",
+"The fire inside the lodge burned lower and lower. The hunter and his little son drew closer and watched the last flame flicker and die out.",
+"As they sat by the ashes, numb with the cold, all of a sudden a new warmth filled the lodge. The South Wind gently opened the door, and a young chieftain, with a face like the sun, entered. He saw the dying hunter and the boy, and he warmed them back to life. When they were stronger, he helped them to rekindle the fire. Then he told them to take a few dried blackberries that they had in the lodge, and boil them in water."
+],
+[
+"He said they must eat a portion of the blackberries, and throw the rest at Old Man Winter when he returned. This would frighten him away, for he was terribly afraid of blackberries.",
+"Blackberries mean sunshine and summer heat. Old Man Winter cannot stay where they are. He never visits the earth at blackberry time.",
+"The hunter and the little boy said they would do as they had been told. Soon the young chieftain left the lodge, with the South Wind.",
+"Not many days later, Old Man Winter returned, and again came rapping at their lodge. But this time the hunter and the little boy were ready. They threw the blackberries at him, as they had been told, and he ran in fear to his ice lodge.",
+"The South Wind and the young chieftain with a face like the sun were near. They followed close upon the Old Man's track. When he was again inside the ice lodge, the South Wind rapped gently at the door.",
+"\"Begone!\" said the Old Man. \"No one but North Wind is welcome to my lodge.\"",
+"Then the South Wind breathed soft and warm upon the door of the ice lodge, and it melted at their feet. The young chieftain passed in and sat down by the strange fire that had no heat. The South Wind stayed without, and sang, soft and low.",
+"The Old Man was very angry. He raged about the lodge and ordered the young chieftain with sunshine in his face and warmth in his breath to depart."
+],
+[
+"\"I am great and powerful,\" said the Old Man. \"When I touch the sky, the snow falls. When I speak, hunters hide in their lodges; animals crawl into their holes; and birds fly in fear.",
+"\"When my hand touches the earth, it grows cold and hard, and all life dies. Begone! or I will make an ice man or a snow man of you.\"",
+"But the young chieftain moved not. He only sat and smiled at the bluster of the Old Man.",
+"Slowly he filled a pipe, and handed it to the Old Man, saying, \"Here, smoke with me. It will give you strength to go to your lodge in the North Sky. It is time for you to depart. You are old, and tired, and worn. You and North Wind have had your day. The days that are to come belong to South Wind and to me.",
+"\"I, too, am powerful, and I am young! I do not fear you. When I touch the earth, it grows soft and warm. Every living thing stirs in its sleep, - birds and bees, flowers and trees, animals and men. When I speak, the sleeping sun awakes. See! already he begins to send down his arrows. Hasten! that they may not find you, on the trail to the North Sky.\"",
+"The Old Man trembled. His legs and arms grew weak. Icicles fell from his beard. Great tears rolled down his cheeks.",
+"\"Who are you?\" he whispered, as he was melting at the young chieftain's feet.",
+"\"I am Go hay - the Spring,\" answered the young chieftain. \"All the earth is glad, when I come to drive you back to your lodge in the North Sky, for I bring sunshine, and love, and joy.\"",
+"But the Old Man did not hear. He was far on the North Sky trail, and Spring and South Wind were masters of earth."
+]
+],
+"shelf": "children",
+"group": "Boys, girls and the Little People",
+"people": "Haudenosaunee"
+},
+{
+"id": "powers-why-lightning-sometimes-strikes",
+"title": "Why Lightning Sometimes Strikes",
+"by": "Mabel Powers, from stories told to her by Seneca, Onondaga, Tuscarora, Mohawk and Cayuga storytellers",
+"nation": "Haudenosaunee",
+"book": "Stories the Iroquois Tell Their Children",
+"year": 1917,
+"older": true,
+"pages": [
+[
+"An old man of the Iroquois nation once wished to make a beautiful Indian maiden his wife. The old man had many rare furs and valued strings of wampum. These he brought and laid at the door of the wigwam where the maiden lived.",
+"The father and mother were pleased with the old man's gifts. They told him that when the Planting Moon should come, the maiden should go to his wigwam.",
+"Now the maiden did not love the old man. She did not wish him to make her his wife. \"I will never sit at his wigwam door,\" she said.",
+"It was midwinter, when the old man brought the gifts, the time of the pale, cold moon. From that time, the maiden watched, with a heavy heart, the moons wax and wane.",
+"At last the snows disappeared. No more was the North Wind heard shrieking about the lodge. The gentle South Wind had come, bringing with him the singing birds.",
+"The little brooks awoke and sang. They were happy that spring had come, and all the earth children were glad, - except the maiden. Her heart grew more heavy and sad, as the face of the sun grew brighter.",
+"Then the Planting Moon came. The maiden watched the moon hang her horn in the sky. Then she ran swiftly to the great river that flowed not far from the lodge. Lightly she sprang into her canoe. A few quick strokes, and the canoe was in midstream."
+],
+[
+"The current ran swift and strong. The little craft was carried swiftly down the river toward the great falls known as Niagara Falls. As the canoe neared the falls, the maiden was seen to rise and stretch out her arms, as though about to leap. A smile was on her face, and a song was on her lips, as the canoe shot into the mist that overhung the water.",
+"Then, from the caverns below a dark blanket floated upward, as though spread to catch the maiden. It was Heno, the Thunder Spirit, who dwelt behind the falls. He had caught her in the folds of his blanket, and had saved her from the great rocks below.",
+"Heno took the maiden to live with him, in his lodge behind the falls. There she was very happy, so happy that her smile shone through the mist, and the Indians cried, \"See! A rainbow!\"",
+"In her new home the maiden learned many wonderful things. She found she possessed strange powers, not known to her before. She could float on a cloud at will, and she seemed filled with a strange fire.",
+"One day, the young woman was given a son. Heno and she were very happy. Many moons the mother and child played together. When Heno was away on one of his journeys through the sky, they would ride the great bubbles of foam that went dashing through the rocks. Sometimes they would catch sunbeams in a net, as they sat on the edge of a cloud and fished.",
+"One day, Heno asked the young woman if she would like to visit her people."
+],
+[
+"\"If you wish,\" he said, \"you shall return for a time, taking our son with you. But remember, both of you possess powers unknown to the earth children. Be careful how you use them. Never let another child strike the boy, for that child would at once wither and die. Never strike the boy yourself, for he would fall stunned to earth.\"",
+"The woman listened to Heno's words. Soon they were wrapped in his great cloud blanket, and were floating over the river. When they came to the home of her people, Heno left the woman and the boy by the river, and went on further to the east.",
+"The people were glad to see the woman, whom they had mourned as dead. She told them of the wonderful things she had learned in her new home. She told them also how Heno was freeing their land of a monster serpent, that trailed underneath the earth, poisoning their springs and causing sickness. Always, she said, Heno carried a basket of great rocks on his back, which he hurled at the monster whenever he saw him. Soon he would kill the serpent, and they would be sick no more.",
+"During many days, the mother and the little boy stayed with the earth people. Sometimes, when the child was playing by the river, he would see a dark cloud approaching. Then he would clap his hands with joy and cry, \"There comes my father!\"",
+"The black cloud would float earthward, and Heno would stop and have a word with the mother and the boy. As he left them he always said, \"Do not let anyone strike the boy.\""
+],
+[
+"But one day, the mother did not watch the boy, and he fell to playing with some earth children. They grew angry as they played, and struck the boy. Instantly these earth children fell dead to the ground. Then the mother laid hands on the boy, to punish him, and he fell to earth.",
+"At this, there came a great rumbling and roaring through the sky, and Heno appeared. He took the lifeless child in his arms, crying, \"You have disobeyed. No longer shall you have this great power I gave you. You shall remain on earth and be simply an earth woman. I will take the boy to my abode. Henceforth, our lodge shall be in the sky. There he will return to life, and ever after he will go with me on my journeys through the sky.\"",
+"Then the sky shook and trembled. The door of the sky lodge opened, and Heno and the boy were seen no more.",
+"Now, when a rumbling and rolling through the sky is heard, the Indians say, \"'Tis the voice of Heno! He is coming from his lodge in the sky!\"",
+"But when a flash of fire is seen, and a loud crash is heard, they say, \"That is the boy! He is trying to hit the earth children with a fire stone. He remembers how they struck him, a long time ago.\""
+]
+],
+"shelf": "children",
+"group": "Boys, girls and the Little People",
+"people": "Haudenosaunee"
+},
+{
+"id": "powers-corn-plume-and-bean-maiden",
+"title": "Corn Plume and Bean Maiden",
+"by": "Mabel Powers, from stories told to her by Seneca, Onondaga, Tuscarora, Mohawk and Cayuga storytellers",
+"nation": "Haudenosaunee",
+"book": "Stories the Iroquois Tell Their Children",
+"year": 1917,
+"older": false,
+"pages": [
+[
+"The Great Spirit had smiled upon his Red Children. The land was filled with plenty, for the Great Spirit had given to them the three sustainers of life, the corn, the bean, and the squash. Flowers bloomed, birds sang, and all the earth was glad with the Red Children, for the gifts of the Great Spirit.",
+"On one side of a hill grew the tall, waving corn, with its silk tassels and plumes. On another side, beans, with their velvety pods, climbed toward the sky. Some distance down a third slope, beautiful yellow squashes turned their faces to the sun.",
+"One day, the Spirit of the corn grew restless. There came a rustling through the waving leaves, and a great sigh burst from the heart of the tall stalks. The Spirit of the corn was lonely.",
+"After that, every morning at sunrise, a handsome young chief was seen to come and stand on the brow of the hill. On his head were shining red plumes. Tall, and strong, and splendid he stood, wrapped in the folds of his waving blanket, whose fringed tassels danced to the summer breeze.",
+"\"Che che hen! Che che hen! Some one I would marry! Some one I would marry!\" the young chieftain would sing, many, many times.",
+"One day, his voice reached the Squash Maiden, on the other side of the hill. The Squash Maiden drew about her a rich green blanket, into which she had woven many flaunting gold trumpet-shaped flowers. Then she ran swiftly to the young chieftain."
+],
+[
+"\"Marry me! Marry me!\" said the Squash Maiden, as she spread her beautiful gold and green blanket at his feet.",
+"Corn Plume looked down at the Squash Maiden sitting on her blanket at his feet. She was good to look upon, and yet Corn Plume was not content. He wanted a maiden who would stand by his side, not always sit at his feet.",
+"Then Corn Plume spoke thus to the Squash Maiden.",
+"\"Corn Plume cannot marry Squash Maiden. She is very beautiful, but she will not make song in Corn Plume's heart. Squash Maiden will grow tired of his lodge. She will not stay in his wigwam. She likes to go a long trail, and wander far from the lodge.",
+"\"Corn Plume cannot make Squash Maiden his wife, for he is not content with her. But she shall be Corn Plume's sister, and sit in his lodge whenever she will. The maiden Corn Plume weds must be ever at his side. She must go where he goes, stay where he stays.\"",
+"Next morning at sunrise, the voice of Corn Plume was again heard, singing from the hilltop, \"Che che hen! Che che hen! Some one I would marry! Some one I would marry! Che che hen! Che che hen!\"",
+"This time his song reached the ears of the Bean Maiden. Her heart sang, when she heard the voice of Corn Plume, for she knew that he was calling her. So light of heart was Bean Maiden, that she ran like a deer up the hillside. On and on, up and over the brow of the hill she climbed, till she reached the young chieftain's side."
+],
+[
+"Then Corn Plume turned and beheld the most beautiful maiden he had ever seen. Her eyes were deep and dark, like mountain pools. Her breath was sweet as the waters of the maple. She threw off her blanket of green, and purple, and white, and stretched her twining arms to him.",
+"Corn Plume desired to keep Bean Maiden forever close to him. He bent his tall plumed head to her. Her arms wound round and round the young chieftain, and Corn Plume was content.",
+"So closely were the arms of Corn Plume and the Bean Maiden entwined, so truly were they wed, that the Indians never attempted to separate them. Ever after, corn and beans were planted in the same hill, and often a squash seed was added.",
+"Since the Great Spirit had placed the corn, the bean, and the squash together on a hill, the Indian said they should continue to live and grow and occupy a hill together.",
+"The door of Corn Plume's lodge was ever open to the Squash Maiden, if she chose to enter. But seldom did she stay in his wigwam. More often, she was found running off on a long trail.",
+"But Bean Maiden remained true to Corn Plume. Always she was found by his side. Never did she leave the lodge unless he went with her. Corn Plume's lodge was her lodge, and her trail was his trail.",
+"And because the Spirits of the corn and the bean are as one, the Indians not only plant and grow them together, but cook and eat them together. \"In life, they were one,\" they say, \"We will not separate them in death.\"",
+"And now, when a great rustling and sighing of the corn is heard in the White man's land, the Indians often say, \"'Tis the Spirit of Corn Plume, crying for his lost Bean Maiden!\""
+]
+],
+"shelf": "children",
+"group": "Boys, girls and the Little People",
+"people": "Haudenosaunee"
+},
+{
+"id": "powers-how-morning-star-lost-her-fish",
+"title": "How Morning Star Lost Her Fish",
+"by": "Mabel Powers, from stories told to her by Seneca, Onondaga, Tuscarora, Mohawk and Cayuga storytellers",
+"nation": "Haudenosaunee",
+"book": "Stories the Iroquois Tell Their Children",
+"year": 1917,
+"older": false,
+"pages": [
+[
+"Once the Little People, the Indian fairies, ran with the Red Children through the woods, and played with them beside the streams. Now they are not often seen, for the white man drove them out of the woods with the Indians, and away from the waters, with his big steam noises.",
+"But before steamboats and great mills were on the streams, the Little People were there. They were often seen paddling their tiny canoes, or sliding down the great rocks on the banks. They loved to slide down a bank where one rock jutted out, for then they had a big bounce. They also liked to sport and jump with the fish.",
+"There was a young Indian girl whose name was Morning Star. She was called Morning Star because her face was so bright, and she was always up early in the morning.",
+"Morning Star lived with her father in a comfortable wigwam by a river. Every day she would get up with the sun, and run down to the river where the great rocks were, to catch fish for breakfast.",
+"Morning Star caught her fish in a basket. At night, she would go and fasten her basket between the rocks, in a narrow place of the stream. Then, when the fish swam through in the night, they would get caught in it, and Morning Star would find plenty of fish waiting for her. In the morning, she would take the basket of fish back to the wigwam, and soon the smell of fish frying on hot coals would come from the lodge."
+],
+[
+"Never since Morning Star began to fish with her basket, had Chief Little Wolf, her father, had to wait for his fish breakfast before starting on the chase. But one morning, neither Chief Little Wolf nor Morning Star breakfasted on fish. This is how it happened.",
+"On this morning, the Indian girl was up as usual with the sun. She ran down the river just as the Great Spirit lifted the sun's smiling face. Morning Star had such a light heart that she was glad just to be alive, and she sang a song of praise as she ran. All true Indians at sunrise lift their arms and faces to the sun, and thank the Great Spirit that he has smiled upon them again.",
+"Happy and fleet as a deer, Morning Star ran on until she came to the great rocks. There she saw a whole tribe of tiny little folk gathered about her basket. Some of them were perched on the sides of the basket, laughing and singing. Others were lifting the fish from it and throwing them into the stream. Still others were opening and closing the splints of the basket for the fish to slip through.",
+"Morning Star knew that these tiny folk were the Jo gah oh. She knew also that these Little People were friends of the fish. They know every twist of a fish net and every turn of a hook. Often they have been known to set fish free, and to guide them into deep, quiet places, far away from the men who fish."
+],
+[
+"Morning Star called to the Little People and begged them not to let all the fish go. Then she began to climb down the rocks, as fast as she could. The little Chief called up to her, \"Fish, like Indian girls, like to be alive.\"",
+"Then he told the Little People to keep on setting the fish free.",
+"When Morning Star reached her basket, a few fish were still in it. She put out her hand to take them from the Little People, - and not a fish, nor a Jo gah oh was to be seen. The Little People had darted into the rocks, for they go through anything, and the fish had slipped through the tiny spaces between the splints of the basket.",
+"Morning Star heard the laughter of the Little People echo deep within the rocks, for they like to play pranks with the earth children. And far down the stream, she saw the fish leap with joy at being still alive. She took up her empty basket and went back to the wigwam.",
+"That morning for breakfast, Morning Star baked corn cakes on the hot coals. As she ate the hot cakes, she thought they tasted almost as good as fish.",
+"Ever after, when Morning Star saw a fish leap from the stream, she remembered what the Jo gah oh had said: \"Fish, like Indian girls, like to be alive.\""
+]
+],
+"shelf": "children",
+"group": "Boys, girls and the Little People",
+"people": "Haudenosaunee"
+},
+{
+"id": "powers-how-little-shooter-lost-his-luck",
+"title": "How Little Shooter Lost His Luck",
+"by": "Mabel Powers, from stories told to her by Seneca, Onondaga, Tuscarora, Mohawk and Cayuga storytellers",
+"nation": "Haudenosaunee",
+"book": "Stories the Iroquois Tell Their Children",
+"year": 1917,
+"older": false,
+"pages": [
+[
+"One day, an Indian boy was playing beside a stream, when one of the little elf men came along in his canoe. The boy had his bow and arrow with him; so had the little elf man.",
+"The little man stopped and offered to trade bows and arrows. The Indian boy looked first at his bow, and then at that of the little man. His bow was large. The little man's bow was very small. The boy thought his own bow was better, so he said he would not trade.",
+"The little elf man laughed and drew his bow.",
+"\"You think only big things are great,\" he said. \"Some day you will learn better. Some day you will want this little bow and these little arrows. Some day you will wish you had traded.\"",
+"Then he shot an arrow into the clouds, sprang into his canoe, and paddled off up the stream. As he disappeared, he called back to the boy, \"You will see me again, sometime!\"",
+"The Indian boy ran to his wigwam home. He told his father about the little man he had seen, and how the man wanted to trade bow and arrows.",
+"\"And you did not trade?\" exclaimed the father.",
+"\"No,\" said the boy, \"his bow was small; mine is large.\"",
+"\"Foolish boy!\" said the father. \"That little man was a Jo gah oh, one of the Little People. They do wonderful things. Their arrows are winged with power. Had you traded bows, you would have become a great hunter, and been able to get near the animals."
+],
+[
+"\"Those little arrows of the Jo gah oh fly swift and far, and always bring back game. The boy who has a Jo gah oh bow and arrow always has good luck. One arrow of theirs is worth a flight of yours. Had you traded bow and arrows, you would have been called 'He shoots the sky.' Now you shall be called 'Little Shooter.'\"",
+"Little Shooter grew to be a man. He went often on the chase, but his arrows did not bring much game.",
+"Many times, he wished he could meet the little elf man again, and trade bow and arrows, for sometimes he ran for days and found no track of deer or rabbit. But the little elf man never came.",
+"One day, when Little Shooter had grown to be quite an old man, he was walking in the woods. He stopped under a tree to rest. Several times he felt something fall on his head.",
+"At last he looked up to see what it was.",
+"There sat the little elf man, swinging on the tip of a branch, and throwing nuts and twigs at him. He looked just as he did when Little Shooter met him by the stream long before. He had not grown old or changed at all.",
+"\"How long have you been here?\" asked Little Shooter.",
+"\"I have always been here,\" said the little man. \"I have been in the world ever since the stones were soft.\"",
+"Then he laughed, and asked, \"Does Little Shooter now like big bow and arrows best, or has he learned that sometimes small things are great? Next time, he had better trade with the little man,\" and aiming another nut at Little Shooter's head, he disappeared in the tree trunk."
+]
+],
+"shelf": "children",
+"group": "Boys, girls and the Little People",
+"people": "Haudenosaunee"
+},
+{
+"id": "powers-how-an-indian-boy-won-his-name",
+"title": "How an Indian Boy Won His Name",
+"by": "Mabel Powers, from stories told to her by Seneca, Onondaga, Tuscarora, Mohawk and Cayuga storytellers",
+"nation": "Haudenosaunee",
+"book": "Stories the Iroquois Tell Their Children",
+"year": 1917,
+"older": false,
+"pages": [
+[
+"It was bluebird time, many moons ago. Little brooks laughed and danced, and all the forest was glad.",
+"An Indian boy came running through the forest. He, too, was glad, for it was spring!",
+"As he ran down the trail, he saw something hanging from a bush. The bush was but a few rabbit jumps from the trail, so he stopped to see what new flower the spring had brought. He found the new flower to be a tiny papoose cradle.",
+"The boy picked the cradle from the bush, and held it in the palm of his hand. As he looked closer, he saw that there was a tiny papoose in the little cradle. The wee papoose laughed in his face, as he spoke to it.",
+"The boy had never seen so tiny a papoose, and he thought he would take it home to his mother, it was so cunning. She had but nine of her own. He was sure she would like one more, and that there would be a place for the tiny stranger in their wigwam.",
+"He started to run on down the trail, but something seemed to hold him fast. He could not get away. Three times he tried to run, but each time he only circled round that bush. Something held him to the spot.",
+"Just then there came a sharp cry from up the trail. The boy thought some animal must be hurt or in pain. He turned to look and saw a little woman coming. She was less than a foot high, but she ran like a deer to the boy, and cried and begged him to give back her baby.",
+"Then the boy knew it was the love of that little mother that had held him fast. He could not break the love cord between that mother and her baby."
+],
+[
+"Now the boy had a heart that was soft and kind. He liked to see everything happy. When he saw the little mother crying and begging for her baby, he felt sorry for her.",
+"Many times he had heard his mother tell how every mother bird loves her young; every mother bear, her cub; every mother deer, her fawn; every Indian mother, her papoose. And he knew this little fairy mother must also love her fairy baby, so he put it on the little mother's back, and told her she should have her papoose.",
+"The little mother gave a glad cry, as she felt the baby on her back once more. Then she drew a stone from a bag which she carried, and slipped it on a string of beads that hung from the boy's neck.",
+"The stone shone on his breast like a dewdrop.",
+"\"Because you are good, and kind, and unselfish, and because you make everything happy,\" she said, \"you shall wear this good-luck stone. It will bring you whatever you want.",
+"\"We Little People give this stone to those earth children only, who are strong and yet protect the weak. Wear it always on your breast. Never take it off, and you will become a mighty chief.\"",
+"Then the little mother gave another glad cry, and with her baby on her back she disappeared into an oak.",
+"The boy ran on. His heart grew lighter and the stone brighter, as he ran. Before he reached his mother's wigwam, his arrows had brought back game for their evening meal."
+],
+[
+"From the day when the boy met the little Jo gah oh mother in the wood, and was given the stone, he had good luck. Whatever he did, all went well with him. If he went on the chase, he brought back deer. If he planted corn, it grew tall and fine. No boy could throw a ball as far, or could run as fast as he. He could shoot his arrows to the sky, and could send his snow-snakes skimming far beyond the rest.",
+"So lucky was this Indian boy, that his tribe called him \"Luck-in-all-moons.\" \"He wears the good-luck stone,\" the old people said as they sat around the fire, and they nodded their heads knowingly. But they never knew how he came by it, or why he won the stone.",
+"And when \"Luck-in-all-moons\" grew to be a man, his tribe made him a great chief. Just as the little Jo gah oh mother had said, he became a chief, though not in the chieftain line.",
+"Because he stood so strong and straight, serving the people, protecting the weak, and doing great deeds, he was called the Pine-tree Chief.",
+"\"His feet are planted deep in wisdom and strength,\" they said, \"and his head is not far from the sky. He sees far and points us the way. As the topmost branch of the pine points always to the east, so Luck-in-all-moons shall guide us to the sun rising. He shall be our Pine-tree Chief.\""
+]
+],
+"shelf": "children",
+"group": "Boys, girls and the Little People",
+"people": "Haudenosaunee"
+},
+{
+"id": "powers-how-the-fairies-worked-magic",
+"title": "How the Fairies Worked Magic",
+"by": "Mabel Powers, from stories told to her by Seneca, Onondaga, Tuscarora, Mohawk and Cayuga storytellers",
+"nation": "Haudenosaunee",
+"book": "Stories the Iroquois Tell Their Children",
+"year": 1917,
+"older": false,
+"pages": [
+[
+"Once a little Indian girl was very sad and unhappy. The Great Spirit had taken her father and mother, and she had gone to live with relatives who did not want her. Often she went to sleep hungry, for only the scraps of food that were left from a meal were given to her.",
+"One day, the relatives of the little girl brought in a fine deer from the chase, and made ready for a feast. They told the girl to get out of the lodge, for there was neither room, nor meat for her.",
+"The little girl ran and hid herself in a great field of corn. There she cried aloud.",
+"Soon a band of strange Little People gathered about her, to comfort her. On all sides, from the folds of the green cornstalks they came.",
+"They stroked her head, wiped the tears from her eyes, and said, \"Don't cry, little girl. We will take care of you. You shall come and live with us. We will make a feast for you. We know why you are sad, for we can read the thoughts of all the earth children. Come with us, and we will show you more wonderful things than you have ever seen.\"",
+"At this the little girl dried her tears, and smiled at the kind Little People.",
+"\"You are very good to me,\" she said. \"Who are you?\"",
+"\"We are the Jo gah oh,\" they replied, \"the Little People. Come, and we will show you what we can do.\"",
+"Then they slipped some winged moccasins upon her feet. They wrapped her in an invisible blanket and put a magic corn plume in her hair, and the next moment all were flying through the air."
+],
+[
+"They flew to a ledge of great rocks. At the touch of the Little People, the rocks opened, and they passed within.",
+"The girl found herself in a beautiful lodge. Kind Jo gah oh mothers were baking cakes and roasting meat. They welcomed the girl, and soon a feast was spread in her honor.",
+"Now the heart of the little girl was so light that she danced with joy.",
+"\"What wonderful people you are! Can you go anywhere, or do anything you wish?\"",
+"\"Yes,\" said the little chief, \"the Jo gah oh are small, but they are great. Come with us, and you shall see what we can do.\"",
+"Again they were flying through the air. Soon they reached the lodge where the little girl had lived. It was night, and her relatives were asleep, but she could see the deer that hung outside ready for the feast.",
+"\"Now,\" said the Jo gah oh chief, \"we will call out a pack of wolves from the wood yonder, and there will be no fat deer for this selfish feast, at sunrise.\"",
+"Now no wolves had been seen in that wood for many moons. But at the call of the fairies, a pack sprang from it, ran to the lodge, seized the deer, and tore it into shreds. Then they again disappeared in the wood.",
+"The little girl's eyes were large now with wonder, as they flew back to the fairy lodge in the rocks, but she was not afraid of these strange Little People. She was so happy with them she wished she might always live in a Jo gah oh lodge.",
+"One morning, the little chief said, \"Today we shall see more wonders.\""
+],
+[
+"This time a tiny canoe was waiting. They stepped into it and sailed down a river until they came to a great tree.",
+"\"In that tree,\" said the little chief, \"lives a great, black bear. Every day he comes out that door you see high up in the bear tree. I will make the door fast so he cannot open it. A deep sleep will fall on him. He will sleep for many moons.\"",
+"Then the chief threw three stones through the open door of the bear tree. Each time, a flame spread like a blanket over the door. A growling and scratching was heard within. Then all became still.",
+"\"Now,\" said the chief, \"the bear will sleep until I call him in the spring. He is locked up for the winter. Come, let us go on.\"",
+"The little girl drew her invisible blanket closer, as the canoe went sailing with the birds through the clouds. The birds that were swift of wing called loudly for a race.",
+"\"Come on!\" said the fairy chief.",
+"Then he spread wide the invisible sails of his canoe, and they flew past the birds like a streak of lightning. Even the eagle was left far behind. They seemed to shoot through the sky.",
+"And, oh, what fun it was to be a bird! The little girl would have sailed on forever, but the little chief said, \"You shall now return to your people. We have given them soft hearts and kind minds. They are calling for you. They will be glad to see you.\"",
+"And soon the little girl was again in the wigwam of her relatives, sitting by the warm fire.",
+"They greeted her with joy, spread a soft skin for her to sit upon, and gave her the best food. And the little girl lived with them, ever after, and was happy."
+]
+],
+"shelf": "children",
+"group": "Boys, girls and the Little People",
+"people": "Haudenosaunee"
+},
+{
+"id": "grin-two-fast-runners",
+"title": "Two Fast Runners",
+"by": "George Bird Grinnell, from stories told by Blackfeet elders",
+"nation": "Blackfeet",
+"book": "Blackfeet Indian Stories",
+"year": 1915,
+"older": false,
+"pages": [
+[
+"Once, a long time ago, the antelope and the deer happened to meet on the prairie. They spoke together, giving each other the news, each telling what he had seen and done. After they had talked for a time the antelope told the deer how fast he could run, and the deer said that he could run fast too, and before long each began to say that he could run faster than the other. So they agreed that they would have a race to decide which could run the faster, and on this race they bet their galls. When they started, the antelope ran ahead of the deer from the very start and won the race and so took the deer's gall.",
+"But the deer began to grumble and said, \"Well, it is true that out here on the prairie you have beaten me, but this is not where I live. I only come out here once in a while to feed or to cross the prairie when I am going somewhere. It would be fairer if we had a race in the timber. That is my home, and there I can run faster than you. I am sure of it.\"",
+"The antelope felt so glad and proud that he had beaten the deer in the race that he was sure that wherever they might run he could beat him, so he said, \"All right, I will run you a race in the timber. I have beaten you out here on the flat and I can beat you there.\" On this race they bet their dew-claws."
+],
+[
+"They started and ran this race through the thick timber, among the bushes, and over fallen logs, and this time the antelope ran slowly, for he was afraid of hitting himself against the trees or of falling over the logs. You see, he was not used to this kind of travelling. So the deer easily beat him and took his dew-claws.",
+"Since that time the deer has had no gall and the antelope no dew-claws."
+]
+],
+"shelf": "children",
+"group": "Blackfeet stories",
+"people": "Blackfeet"
+},
+{
+"id": "grin-the-wonderful-bird",
+"title": "The Wonderful Bird",
+"by": "George Bird Grinnell, from stories told by Blackfeet elders",
+"nation": "Blackfeet",
+"book": "Blackfeet Indian Stories",
+"year": 1915,
+"older": false,
+"pages": [
+[
+"One day, as Old Man was walking about among the trees, he saw something that seemed very queer.",
+"A little bird was sitting on the branch of a tree. Every little while it would make a strange noise, and every time it made this noise its eyes flew out of its head and fastened on a branch of the tree. Then after a little while the bird would make another sort of noise and its eyes would go back to their places in its head.",
+"Old Man called out to the bird, \"Little brother, teach me how to do that.\"",
+"\"If I show you how,\" the bird answered, \"you must not send your eyes out of your head more than four times in a day. If you do, you will be sorry.\"",
+"\"It shall be as you say, little brother. It is for you to give, and I will listen to what you say.\"",
+"When the bird had taught Old Man how to do this, he was glad. He began to do it, and did it four times right away. Then he said, \"Why did that bird tell me to do this only four times? He has no sense. I will do it again.\" So once more he made his eyes go out, but now when he called to them they would not come back.",
+"He shouted out to the bird, \"Little brother, come here, and help me to get back my eyes.\" The little bird did not answer him; it had flown away. Now Old Man felt all over the branches of the tree with his hands, but he could not find his eyes. So he went away and wandered over the prairie for a long time, crying and calling to the animals to help him.",
+"As he was blind, he could find nothing to eat, and he began to be very hungry."
+],
+[
+"A wolf teased him a great deal and had much fun. It had found a dead buffalo, and taking a piece of the meat, it would hold the meat close to Old Man's face. Then Old Man would say, \"I smell something dead, I wish I could find it; I am almost starved.\" He felt all around for it.",
+"Once when the wolf was doing this, Old Man caught him, and plucking out one of the wolf's eyes, he put it in his own head. Then he could see, and was able to find his own eyes, but never again could he do the trick the little bird had taught him."
+]
+],
+"shelf": "children",
+"group": "Blackfeet stories",
+"people": "Blackfeet"
+},
+{
+"id": "grin-the-rabbits-medicine",
+"title": "The Rabbits' Medicine",
+"by": "George Bird Grinnell, from stories told by Blackfeet elders",
+"nation": "Blackfeet",
+"book": "Blackfeet Indian Stories",
+"year": 1915,
+"older": false,
+"pages": [
+[
+"Once, when Old Man was travelling about, he heard some singing that sounded very queer. He had never before heard anything like it, and looked all about to see where it came from. After a time he saw that the cottontail rabbits were singing and making medicine. They had built a fire, and raked out some hot ashes, and they would lie down in these ashes and sing, while one of the others covered them up. They could stay there only for a short time, though, for the ashes were hot.",
+"\"Little brothers,\" said Old Man, \"here is something wonderful - that you can lie in those hot ashes and coals without burning. I ask you to teach me how to do this.\"",
+"\"We will show you how to do it, Old Man,\" said the rabbits. \"You must sing our song, and stay in the ashes only a short time.\" They taught Old Man their song, and he began to sing and lay down, and they covered him with coals and ashes, and the hot ashes did not burn him.",
+"\"That is good,\" he said. \"You have strong medicine. Now, so that I may know it all, do you lie down and let me cover you up.\"",
+"All the rabbits lay down in the ashes, and Old Man covered them up, and then he pulled the whole fire over them. One old rabbit got out, and Old Man was just about to put her back when she said, \"Pity me; my children need me.\""
+],
+[
+"\"It is good,\" replied Old Man. \"You may go, so that there will be more rabbits; but these I will roast, and have a feast.\" He put more wood on the fire, and when the rabbits were cooked he got some red willow brush and put the rabbits on it to cool. The grease from their bodies soaked into the branches, so that even to-day if red willow is held over a fire one may see the grease on the bark. Ever since that time, too, the rabbits have a burnt place on the back, where the one that got away was singed.",
+"Old Man sat down by the fire, waiting for the rabbits to get cool, when a coyote came along, limping. He went on three legs. \"Pity me, Old Man,\" he said. \"You have plenty of cooked rabbits, give me one of them.\"",
+"\"Go away,\" said Old Man, very cross; \"if you are too lazy to catch food, I will not give you any.\"",
+"\"But my leg is broken,\" said the coyote; \"I cannot run. I cannot catch anything, and I am starving. Give me half a rabbit.\"",
+"\"I don't care what happens to you,\" said Old Man; \"I worked hard to catch and cook these rabbits, and I shall not give any of them away. I'll tell you what I will do, though; I will run a race with you out to that far butte on the prairie, and if you beat me you can have a rabbit.\"",
+"\"Good,\" said the coyote, and they started.",
+"Old Man ran very fast, and the coyote limped along behind him, but pretty close, until they got near the butte. Then the coyote turned around and ran back very fast, for he was not lame at all. It took Old Man a long time to get back, and just before he reached the fire, the coyote finished eating the last rabbit and ran away."
+]
+],
+"shelf": "children",
+"group": "Blackfeet stories",
+"people": "Blackfeet"
+},
+{
+"id": "grin-the-lost-elk-meat",
+"title": "The Lost Elk Meat",
+"by": "George Bird Grinnell, from stories told by Blackfeet elders",
+"nation": "Blackfeet",
+"book": "Blackfeet Indian Stories",
+"year": 1915,
+"older": false,
+"pages": [
+[
+"Old Man had been a long time without food and was very hungry. He was trying to think how he could get something to eat, when he saw a band of elk come up on a ridge. He went over to them and spoke to them and said, \"Brothers, I am lonely because I have no one to follow me.\"",
+"\"Go ahead, Old Man,\" said the elk; \"we will follow you.\" Old Man led them about for a long time, and when it was dark he came near a high, steep cut bank. He ran around to one side, where the hill sloped, and then went back right under the steep cliff and called out, \"Come on, that is a nice jump. You will laugh.\" So all the elk jumped off and were killed, except one cow.",
+"\"They have all jumped but you,\" said Old Man. \"Come on, you will like it.\"",
+"\"Take pity on me,\" said the cow. \"I am very heavy, and I am afraid to jump.\"",
+"\"Go away, then,\" said Old Man; \"go and live. Then some day there will be plenty of elk again.\"",
+"Old Man built a fire and cooked some of the meat, and then he skinned all the elk, and cut up the meat and hung it up to dry. The tongues he hung on a pole.",
+"The next day he started off and was gone all day, and at night, as he was coming home, he was very hungry. He was thinking to himself that he would have some roasted ribs and a tongue and other good things; but when he reached the place, the meat was all gone; the wolves had eaten it.",
+"\"It was lucky I hung up those tongues,\" said Old Man, \"or I should not have had anything to eat.\" But when he took down the tongues they were all hollow. The mice had eaten out the meat, leaving only the skins."
+]
+],
+"shelf": "children",
+"group": "Blackfeet stories",
+"people": "Blackfeet"
+},
+{
+"id": "grin-the-rolling-rock",
+"title": "The Rolling Rock",
+"by": "George Bird Grinnell, from stories told by Blackfeet elders",
+"nation": "Blackfeet",
+"book": "Blackfeet Indian Stories",
+"year": 1915,
+"older": false,
+"pages": [
+[
+"Once when Old Man was travelling about and felt tired, he sat down on a rock to rest. After he was rested he started on his way, and because the sun was hot he threw his robe over the rock and said to it, \"Here, I give you my robe because you are poor and have let me rest on you. Keep it always.\"",
+"He had not gone far when it began to rain, and meeting a coyote, he said to him, \"Little brother, run back to that rock and ask him to lend me his robe. We will cover ourselves with it and keep dry.\"",
+"The coyote ran back to the rock, but presently returned without the robe.",
+"\"Where is the robe?\" asked Old Man.",
+"\"Why,\" said the coyote, \"the rock said that you had given him the robe and he was going to keep it.\"",
+"This made Old Man angry, and he went back to the rock and snatched the robe off it, saying, \"I was only going to borrow this robe until the rain was over, but now that you have acted so mean about it, I will keep it. You don't need a robe, anyhow. You have been out in the rain and snow all your life, and it will not hurt you to live so always.\"",
+"When he had said this he put the robe about his shoulders, and with the coyote he went off into a ravine and they sat down there. The rain was falling and they covered themselves with the robe, and were warm and dry.",
+"Pretty soon they heard a loud, rumbling noise, and Old Man said to the coyote, \"Little brother, go up on the hill and see what that noise is.\""
+],
+[
+"The coyote went off, but presently he came back, running as hard as he could, saying, \"Run, run, the big rock is coming.\" They both started, and ran away as fast as they could. The coyote tried to creep into a badger-hole, but it was too small for him and he stuck fast, and before he could get out the rock rolled over him and crushed his hips. Old Man was frightened, and as he ran he threw away his robe and everything that he had on, so that he might run faster. The rock was gaining on him all the time.",
+"Not far away on the prairie a band of buffalo bulls were feeding, and Old Man cried out to them, saying, \"Oh, my brothers, help me, help me; stop that rock.\" The bulls ran and tried to stop it, butting against it, but it crushed their heads. Some deer and antelope tried to help Old Man, but they too were killed. Other animals came to help him, but could not stop the rock; it was now close to Old Man, so close that it began to hit his heels. He was just going to give up when he saw circling over his head a flock of night-hawks.",
+"\"Oh, my little brothers,\" he cried, \"help me; I am almost dead.\" The bull bats flew down one after another against the rock, and every time one of them hit it he chipped off a piece, and at last one hit it fair in the middle and broke it into two pieces.",
+"Then Old Man was glad. He went to where there was a nest of night-hawks and pulled their mouths out wide and pinched off their bills, to make them pretty and queer looking. That is the reason they look so to-day."
+]
+],
+"shelf": "children",
+"group": "Blackfeet stories",
+"people": "Blackfeet"
+},
+{
+"id": "grin-bear-and-bullberries",
+"title": "Bear and Bullberries",
+"by": "George Bird Grinnell, from stories told by Blackfeet elders",
+"nation": "Blackfeet",
+"book": "Blackfeet Indian Stories",
+"year": 1915,
+"older": false,
+"pages": [
+[
+"Scattered over the prairie in northern Montana, close to the mountains, are many great rocks - boulders which thousands of years ago, when the great ice-sheet covered northern North America, were carried from the mountains out over the prairie by the ice and left there when it melted.",
+"Around most of these great boulders the buffalo used to walk from time to time, rubbing against the rough surface of the rock to scratch themselves, as a cow rubs itself against a post or as a horse rolls on the ground - for the pleasant feeling that the rubbing of the skin gives it.",
+"As the buffalo walked around these boulders their hoofs loosened the soil, and this loosened soil - the dust - was blown away by the constant winds of summer. So, around most of these boulders, much of the soil is gone, leaving a deep trench, at the bottom of which are stones and gravel, too large to be moved by the wind.",
+"This story explains how these rocks came to be like that:",
+"Once Old Man was crossing a river and the stream was deep, so that he was carried away by the current, and lost his bow and arrows and other weapons. When he got to the shore he began to look about for something to use in making a bow and arrows, for he was hungry and wanted to kill some food.",
+"He took the first wood he could find and made a bow and arrows and a handle for his knife. When he had finished these things he started on his way."
+],
+[
+"Presently, as he looked over a hill he saw down below him a bear digging roots. Old Man thought he would have some fun with the bear, and he called out aloud, \"He has no tail.\" Then he dodged back out of sight. The bear looked all about, but saw no one, and again began to dig roots. Then Old Man again peeped over the hill and saw the bear at work, and again called out, \"He has no tail.\" This time the bear looked up more quickly, but Old Man dodged down, and the bear did not see him, and pretty soon went on with his digging.",
+"Four times Old Man did this, calling the bear names, but the fourth time the bear was on the watch and saw Old Man, and started after him.",
+"Old Man ran away as hard as he could, but the bear followed fast. Presently, Old Man tried to shoot the bear with his arrows, but they were made of bad wood and would not fly well, and if they hit the bear, they just broke off. All his weapons failed him, and now the bear was close to him. Just in front was a great rock, and when Old Man came to that, he dodged behind it and ran around to the other side, and the bear followed him. They kept running around the rock for a long time and wore a deep trail about it, and because Old Man could turn more quickly, he kept just ahead of the bear. Old Man kept calling to the animals to help him, but no one came."
+],
+[
+"He was almost out of breath, and the bear was close to him, when Old Man saw lying on the ground a bull's horn. He picked it up and held it on his head and turned around and bellowed loudly, and the bear was frightened and turned around and ran away as hard as he could. Then Old Man leaned up against the rock, and breathed hard for a long time, but at last he got his wind back. He said to the rock, \"This is the way you rocks shall always be after this, with a big hole all around you.\"",
+"By this time he was pretty tired and thirsty, and he thought he would go down to the river and drink. When he got to the edge of the water he got down on his knees to drink, and there before him in the water he saw bullberries, great bunches of them. He said to himself, \"I will dive in and get those bull-berries\"; and he took off his moccasins and clothing and dived in, but he could not find the bullberries, and presently he came up. He looked into the water again, and again saw the bullberries. He said to himself, \"Those bullberries must be very deep down.\""
+],
+[
+"He went along the shore looking for a heavy stone that would take him down into the deep water where the bullberries were, and when he found one he tied the stone to his neck and again dived in. This time he sank to the bottom, for the stone carried him down. He felt about with his hands trying to reach the bullberries, but could feel nothing and began to drown. He tried to get free from the stone, but that was hard to do; yet at last he broke the string and came to the top of the water. He was almost dead, and it took him a long time to get to the shore, and when he got there he crawled up on to the bank and lay down to rest and get his breath. As he lay there on his back, he saw above him the thick growing bullberries whose reflections he had seen in the water. He said to himself, \"And I was almost drowned for these.\" Then he took a stick and with it began to beat the bullberry bushes. He said to the bushes, \"After this, the people shall beat you in this way when they want to gather berries.\"",
+"The Blackfeet women, when gathering bullberries, spread robes under the bushes and beat the branches with sticks, knocking off the berries, which fall on the robes."
+]
+],
+"shelf": "children",
+"group": "Blackfeet stories",
+"people": "Blackfeet"
+},
+{
+"id": "grin-the-theft-from-the-sun",
+"title": "The Theft From the Sun",
+"by": "George Bird Grinnell, from stories told by Blackfeet elders",
+"nation": "Blackfeet",
+"book": "Blackfeet Indian Stories",
+"year": 1915,
+"older": false,
+"pages": [
+[
+"One time when Old Man was on a journey, he came to the Sun's lodge, and went in and sat down, and the Sun asked him to stay with him for a time. Old Man was glad to do so. One day the meat was all gone, and the Sun said, \"Well, Old Man, what do you say if we go out and kill some deer?\"",
+"\"I like what you say,\" said Old Man. \"Deer meat is good.\"",
+"The Sun took down a bag, that was hanging from a lodge pole and took from it a handsome pair of leggings, embroidered with porcupine quills and pretty feathers.",
+"\"These are my hunting leggings,\" said the Sun; \"they have great power. When I want to kill deer, all I have to do is to put them on and walk around a patch of brush, and the leggings set it on fire and drive out the deer, so that I can shoot them.\"",
+"\"Well, well,\" exclaimed Old Man, \"how wonderful that is!\" He began to think, \"I wish I had such a pair of leggings as that\"; and after he had thought about it some more, he made up his mind that he would have those leggings, if he had to steal them.",
+"They went out to hunt, and when they came to a patch of brush, the Sun set it on fire with his hunting leggings. A number of deer ran out, and each shot one."
+],
+[
+"That night when they were going to bed the Sun pulled off his leggings, and laid them aside. Old Man saw where he had put them, and in the middle of the night, after every one was asleep, he took the leggings and went away. He travelled a long time, until he had gone far and was tired; then making a pillow of the leggings he lay down and slept. After a while he heard some one speaking and woke up and saw that it was day. Some one was talking to him. The Sun was saying, \"Old Man, why are my leggings under your head?\"",
+"Old Man looked about him and saw that he was in the Sun's lodge. He thought he must have wandered around and got lost and returned there. Again the Sun spoke, and asked, \"What are you doing with my leggings?\"",
+"\"Oh,\" replied Old Man, \"I could not find anything for a pillow, so I put these leggings under my head.\"",
+"When night came and all had gone to bed, again Old Man stole the leggings and ran off. This time he did not walk at all. He kept running until it was almost morning, and then lay down and slept. When morning came he found himself still in the Sun's lodge.",
+"You see what a fool he was; he did not know that the whole world is the Sun's lodge. He did not know that, no matter how far he ran, he could not get out of the Sun's sight.",
+"This time the Sun said, \"Old Man, since you like my leggings so much, I give them to you. Keep them.\" Then Old Man was glad and he went away."
+],
+[
+"One day his food was all gone, and he put on the hunting leggings and went out and set fire to a piece of brush. He was just going to kill some deer that were running out, when he saw that the fire was getting close to him. He ran away as fast as he could, but the fire gained on him and began to burn his legs. His leggings were all on fire. He came to a river and jumped in and pulled off the leggings as soon as he could. They were burnt to pieces.",
+"Perhaps the Sun did this because Old Man tried to steal his leggings."
+]
+],
+"shelf": "children",
+"group": "Blackfeet stories",
+"people": "Blackfeet"
+},
+{
+"id": "grin-bobcat-and-birch-tree",
+"title": "Bobcat and Birch Tree",
+"by": "George Bird Grinnell, from stories told by Blackfeet elders",
+"nation": "Blackfeet",
+"book": "Blackfeet Indian Stories",
+"year": 1915,
+"older": false,
+"pages": [
+[
+"Once Old Man was travelling over the prairie, when he saw far off a fire burning, and as he drew near it he saw many prairie-dogs sitting in a circle around the fire. There were so many of them that there was no place for any one to sit down. Old Man stood there behind the circle, and presently he began to cry, and then he said to the prairie-dogs, \"Let me, too, sit by that fire.\" The prairie-dogs said, \"All right, Old Man, don't cry; come and sit by the fire.\" They moved aside so as to make a place for him, and Old Man sat down and looked on at what they were doing.",
+"He saw that they were playing a game, and this was the way they did it: they put one prairie-dog in the fire and covered him up with hot ashes, and then, after he had been there a little while, he would say, \"sk, sk,\" and they pushed the ashes off him and pulled him out.",
+"Old Man said, \"Little brothers, teach me how to do that.\" The prairie-dogs told him what to do, and put him in the fire and covered him up with the ashes, and after a little time he said, \"sk, sk,\" like a prairie-dog, and they pulled him out again. Then he did it to the prairie-dogs."
+],
+[
+"At first he put them in one at a time, but there were many of them, and soon he got tired and said, \"I will put you all in at once.\" They said, \"Very well, Old Man,\" and all got in the ashes, but just as Old Man was about to cover them up one of them, a female, said, \"Do not cover me up, for I fear the heat will hurt me.\" Old Man said, \"Very well; if you do not wish to be covered up, you may sit over by the fire and watch the rest.\" Then he covered over all the others.",
+"At length the prairie-dogs said, \"sk, sk,\" but Old Man did not sweep off the ashes and pull them out of the fire. He let them stay there and die. The she one that was looking on ran to a hole, and as she went down in it, said, \"sk, sk.\" Old Man chased her, but he got to the hole too late to catch her.",
+"\"Oh, well, you can go,\" he said; \"there will be more prairie-dogs by and by.\"",
+"When the prairie-dogs were roasted, Old Man cut some red willow twigs to place them on, and then sat down and began to eat. He ate until he was full, and then felt sleepy.",
+"He said to his nose, \"I am going to sleep now; watch out, and in case any bad thing comes about, wake me up.\" Then Old Man slept.",
+"Pretty soon his nose snored, and Old Man woke up and said, \"What is it?\" The nose said, \"A raven is flying by, over there.\" Old Man said, \"That is nothing,\" and went to sleep again."
+],
+[
+"Soon his nose snored again, and Old Man said, \"What is it now?\" The nose said, \"There is a coyote over there, coming this way.\" Old Man said, \"A coyote is nothing,\" and again went to sleep.",
+"Presently his nose snored again, but Old Man did not wake up. Again it snored, and called out, \"Wake up, a bobcat is coming.\" Old Man paid no attention; he slept on.",
+"The bobcat crept up to the fire and ate all the roasted prairie-dogs, and then went off and lay down on the flat rock and went to sleep. All this time the nose kept trying to awaken Old Man, and at last he awoke, and the nose said, \"A bobcat is over there on that flat rock. He has eaten all your food.\" Then Old Man was so angry that he called out loud.",
+"The tracks of the bobcat were all greasy from the food it had been eating, and Old Man followed these tracks. He went softly over to where the bobcat was sleeping, and seized it before it could wake up to bite or scratch him. The bobcat cried out, \"Wait, let me speak a word or two,\" but Old Man would not listen.",
+"\"I will teach you to steal my food,\" he said. He pulled off the lynx's tail, pounded his head against the rock so as to make his face flat, pulled him out long so as to make him small-bellied, and then threw him into the brush. As he went sneaking away, Old Man said, \"There, that is the way you bobcats shall always be.\" It is for this reason that the lynxes to-day look like that."
+],
+[
+"Old Man went to the fire, and looked at the red willow sticks where the roasted prairie-dogs had been, and when he saw them, and thought how his food was all gone, it made him angry at his nose. He said, \"You fool, why did you not wake me?\" He took the willow sticks and thrust them in the coals, and when they had caught fire he burnt his nose. This hurt, and he ran up on a hill and held his nose to the wind, and called to the wind to blow hard and cool him. A hard wind came, so hard that it blew him off the hill and away down to Birch Creek. As he was flying along he caught at the weeds and brush to stop himself, but nothing was strong enough to hold him. At last he grasped a birch tree. He held fast, and it did not give way. Although the wind whipped him about, this way and that, and tumbled him up and down, the tree held him. He kept calling to the wind to blow more softly, and at last it listened to him and went down.",
+"Then he said, \"This is a beautiful tree. It has saved me from being blown away and knocked all to pieces. I will make it pretty, and it shall always be like that.\" So he gashed the bark across with his stone knife, as you see the marks to-day."
+]
+],
+"shelf": "children",
+"group": "Blackfeet stories",
+"people": "Blackfeet"
+},
+{
+"id": "grin-the-red-eyed-duck",
+"title": "The Red-Eyed Duck",
+"by": "George Bird Grinnell, from stories told by Blackfeet elders",
+"nation": "Blackfeet",
+"book": "Blackfeet Indian Stories",
+"year": 1915,
+"older": false,
+"pages": [
+[
+"Once, long ago, Old Man was travelling north along a river. He carried a great pack on his back. After a time he came to a place where the river spread out and the water was quiet, and here many ducks were swimming about. Old Man did not look at the ducks, and kept travelling along; but presently some of the ducks saw him and looked at him and said to each other, \"Who is that going along there with a pack on his back?\" One duck said to the others, \"That must be Old Man.\"",
+"The duck that knew him called out, saying, \"Hi, Old Man, where are you going?\"",
+"\"I am going on farther,\" replied Old Man, \"I have been sent for.\"",
+"\"What have you got in your pack?\" said the duck.",
+"\"Those are my songs,\" answered Old Man. \"Some people have asked me to come and sing for them.\"",
+"\"Stop for a while and sing for us,\" said the duck, \"and we can have a dance.\"",
+"\"No,\" said Old Man, \"I am in a hurry; I cannot stop now.\"",
+"The duck kept persuading him to stop, and when it had asked him the fourth time, Old Man stopped and said to the ducks, \"Well, I will stop for a little while and sing for you, and you can dance.\"",
+"So the ducks all came out on the bank and stood in a circle, and Old Man began to sing. He sang one song, and then said, \"Now, this next song is a medicine song, and while you dance you must keep your eyes shut. No one must look. If any one opens his eyes and looks, his eyes will turn red.\""
+],
+[
+"The ducks closed their eyes and Old Man began to sing, and they danced around; but Old Man took a stick, and every time one of them passed him, he knocked it on the head and threw it into the circle.",
+"Presently one of the littlest ducks while dancing could not feel any one on either side of him, and he opened his eyes and looked, and saw what Old Man was doing. He cried out to the rest, \"Run, run, Old Man is killing us\"; and all the other ducks flew away, but ever since that time that little duck's eyes have been red. It is the horned grebe.",
+"Old Man took the ducks and went off a little way and built a fire and hung some of the ducks up in front of it to roast, and after the fire was burning well, he swept away the ashes and buried some of the ducks in the ground and again swept back the fire over them. Then he lay down to wait for the birds to cook, and while they were cooking he fell asleep.",
+"While he slept a coyote came sneaking along and saw Old Man sleeping there, and the ducks roasting by the fire. Very quietly he crept up to the fire and took the ducks one by one and ate them. Not one was left. Pretty soon he found those that were roasting under the fire, and dug them out, and opening them, ate the meat from the inside of the skin and filled each one with ashes and buried them all again. Then he went away.",
+"Pretty soon Old Man woke up and saw that his ducks were gone, and when he saw the tracks about the fire, he knew that the coyote had taken them.",
+"\"It was lucky,\" said Old Man, \"that I put some of those to roast under the fire.\" He dug them up from under the ashes, but when he took a big bite from one, his mouth and face were full of ashes."
+]
+],
+"shelf": "children",
+"group": "Blackfeet stories",
+"people": "Blackfeet"
 }
 ];

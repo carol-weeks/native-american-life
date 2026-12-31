@@ -9,7 +9,7 @@
 // { say, sound, pan, urgent }. When R.over is true the round is finished and
 // already recorded in the save (R.result tells what happened).
 "use strict";
-var VERSION = "1.2.0";
+var VERSION = "1.3.0";
 var LEVELS = 200;
 var GAMES = [
   { id: "match", name: "Matching Game", about: "Turn over cards and find the pairs: nations, people, homes, foods, tools and place names.", music: "harvest" },
@@ -520,7 +520,7 @@ MAKERS.lacrosse = function (R) {
 var STAT_NAMES = ["levels", "rounds", "trivia", "truth", "riddles", "lands", "testRight", "matches", "words", "count", "rice", "drum", "stones", "snake", "perfectThrow", "goals", "perfect", "questsDone", "daysAll", "story", "topic", "cook", "music", "test"];
 function newSave() {
   var g = {}, st = {}; GAMES.forEach(function (x) { g[x.id] = { unlocked: 1, stars: {}, played: 0 }; }); STAT_NAMES.forEach(function (n) { st[n] = 0; });
-  return { v: 1, games: g, achievements: [], beads: 0, stats: st, daily: null, streak: 0, bestStreak: 0, lastAllDay: "", storiesRead: [], favorites: [], lastStory: "", marks: {}, topicsRead: [], cooked: [], heard: [], instruments: [], remedies: [], earRight: 0, tests: {} };
+  return { v: 1, games: g, achievements: [], beads: 0, stats: st, daily: null, streak: 0, bestStreak: 0, lastAllDay: "", storiesRead: [], favorites: [], lastStory: "", marks: {}, topicsRead: [], cooked: [], heard: [], instruments: [], songs: [], remedies: [], earRight: 0, tests: {} };
 }
 function fixSave(s) {
   var base = newSave(), k;
@@ -565,6 +565,8 @@ var ACHIEVEMENTS = (function () {
     ["topicall", "Library Reader", "Read every topic in the culture library", function (s) { return s.topicsRead.length >= TOPICS.length; }],
     ["cook1", "First Meal", "Finish a cooking lesson", function (s) { return s.cooked.length >= 1; }], ["cook5", "Good Cook", "Finish 5 different cooking lessons", function (s) { return s.cooked.length >= 5; }], ["cookall", "Feast Maker", "Finish every cooking lesson", function (s) { return s.cooked.length >= RECIPES.length; }],
     ["musicall", "Open Ears", "Hear every music lesson", function (s) { return s.heard.length >= MUSIC_LESSONS.length; }],
+    ["kids10", "Story Circle", "Read 10 stories from the children's shelf", function (s) { return s.storiesRead.filter(function (id) { return STORY[id] && STORY[id].shelf === "children"; }).length >= 10; }],
+    ["songsall", "Songs Remembered", "Open every song from long ago", function (s) { return s.songs.length >= OLD_SONGS.length; }],
     ["install", "Many Voices", "Hear every instrument", function (s) { return s.instruments.length >= INSTRUMENTS.length; }], ["ear10", "Sharp Ears", "Name 10 instruments by their sound", function (s) { return s.earRight >= 10; }],
     ["herb3", "Tea Maker", "Finish 3 herbal recipes", function (s) { return RECIPES.filter(function (r) { return r.herb && s.cooked.indexOf(r.id) >= 0; }).length >= 3; }], ["remedyall", "Plant Student", "Read about every plant remedy", function (s) { return s.remedies.length >= REMEDIES.length; }],
     ["test1", "Test Passed", "Pass a test", function (s) { return testsPassed(s) >= 1; }], ["testall", "Graduate", "Pass all ten tests", function (s) { return testsPassed(s) >= TESTS.length; }], ["perfect", "Five for Five", "Get every question right in a quiz level", st("perfect", 1)],
