@@ -22,8 +22,16 @@ There is no single "Native American culture". Facts name the nation they belong 
 
 ## Install
 
+Downloads are on the releases page.
+
+- **Windows:** NativeAmericanLife-Setup.exe
+- **Android:** NativeAmericanLife.apk
+- **Linux and Sona:** download NativeAmericanLife-Linux-Installer.sh, then run `bash NativeAmericanLife-Linux-Installer.sh`
+- **Any web browser, iPhone too:** https://sona-groop.github.io/native-american-life/
+
+## Build it yourself
+
 - **Linux and Sona:** `bash scripts/build-linux.sh`, or `nix-build`
-- **Web:** open `www/index.html`
 - **Windows:** `nix-shell -p curl unzip zip nsis librsvg imagemagick python3 gnutar bzip2 --run windows/build.sh`
 - **Android:** `cd mobile/android && nix-shell sdk.nix --run ./build.sh`
 
