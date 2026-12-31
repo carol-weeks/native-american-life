@@ -25,6 +25,14 @@ var GROUP_NOTES = {
   "Boys, girls and the Little People": "In Haudenosaunee stories, the Little People are tiny helpers with great powers. The chiefs wrote that these stories make children good and brave and kind and unselfish.",
   "Blackfeet stories": "Many of these are about Old Man, or Napi. He is wise and foolish at the same time, and his tricks go wrong. Blackfeet families tell them to laugh together."
 };
+// A page about one chief or one animal. It remembers that you read it, and links to a story when there is one.
+function readingPage(save, list, all, id, l, page, next) {
+  var i = all.map(function (x) { return x.id; }).indexOf(id), x = all[i], nx = all[(i + 1) % all.length], s = STORIES.filter(function (y) { return y.id === x.story; })[0];
+  if (save[list].indexOf(id) < 0) save[list].push(id);
+  var extra = progress(save, { topic: 1 }).messages.join(" ");
+  return { title: x.name, sound: "page", back: [list], reading: true, lines: l.concat(extra ? [{ head: extra }] : []), short: x.name + ". " + extra, say: x.name + ". " + l.join(" ") + " " + extra,
+    buttons: [{ label: next + nx.name, go: [page, nx.id] }].concat(s ? [{ label: "Read the story: " + s.title, desc: s.people + (s.older ? ". For older readers: it has fighting, death or sadness" : ""), go: ["story", s.id, 0, [page, id]] }] : []).concat([{ label: "Read it again", say: l.join(" "), short: x.name }, back([list])]) };
+}
 function onShelf(k) { return STORIES.filter(function (s) { return s.shelf === k; }); }
 function sortTitle(s) { return s.title.replace(/^(The|An?) /, ""); }
 function storiesIn(save, kind, v) {
@@ -42,7 +50,7 @@ var PAGES = {
     var fact = "Fact of the day: " + factOfDay();
     return { title: who ? "Native American Life: " + who : "Native American Life", music: "river", lines: [{ head: sum }, fact], back: null, buttons: [
       { label: "Games", go: ["games"], desc: "Twelve games with 200 levels each" }, { label: "Daily quests", go: ["quests"], desc: done + " of 3 done today" },
-      { label: "Story library", go: ["stories"], desc: STORIES.length + " stories for children and adults" }, { label: "Culture library", go: ["library"], desc: "Facts, nations, people and place names" },
+      { label: "Story library", go: ["stories"], desc: STORIES.length + " stories for children and adults" }, { label: "Culture library", go: ["library"], desc: "Facts, nations, people and place names" }, { label: "Famous chiefs", go: ["chiefs"], desc: CHIEFS.length + " to read about, such as Chief Joseph and Sitting Bull" }, { label: "Animals and their meanings", go: ["animals"], desc: ANIMALS.length + " animals, and what they mean to different nations" },
       { label: "Tests", go: ["tests"], desc: "Ten tests with grades" }, { label: "Cooking lessons", go: ["cooking"], desc: RECIPES.filter(function (r) { return !r.herb; }).length + " lessons, step by step" }, { label: "Herbs and remedies", go: ["herbs"], desc: "Herbal recipes, and the history of healing plants" }, { label: "Instruments", go: ["instruments"], desc: INSTRUMENTS.length + " to hear, and a listening game" }, { label: "Music room", go: ["music"], desc: "Lessons, tunes, and a flute to play" },
       { label: "Achievements", go: ["achievements"] }, { label: "My progress", go: ["progress"] }, { label: "Sign in and save progress", act: "account" }, { label: "Settings", act: "settings" }, { label: "Help", go: ["help"] }, { label: who ? "Sign out" : "Sign in", act: "signin" }],
       say: (greet ? greet + " " : "") + sum + " " + fact + " Choose games, the story library, the culture library, tests, cooking, herbs, instruments or music." };
@@ -148,7 +156,7 @@ var PAGES = {
   // ---- culture library
   library: function (save) {
     return { title: "Culture library", music: "mesa", back: ["home"], lines: [WELCOME + " Every fact here names the nation it comes from, when it belongs to one."], say: "Culture library. " + WELCOME + " Choose a topic.",
-      buttons: [{ label: "Nations", desc: NATIONS.length + " nations, by homeland", go: ["regions"] }, { label: "People to know", desc: PEOPLE.length + " people", go: ["people"] }, { label: "Place names and their meanings", desc: PLACES.length + " names", go: ["placenames"] }]
+      buttons: [{ label: "Nations", desc: NATIONS.length + " nations, by homeland", go: ["regions"] }, { label: "Famous chiefs", desc: CHIEFS.length + " to read about", go: ["chiefs"] }, { label: "Animals and their meanings", desc: ANIMALS.length + " animals", go: ["animals"] }, { label: "People to know", desc: PEOPLE.length + " people", go: ["people"] }, { label: "Place names and their meanings", desc: PLACES.length + " names", go: ["placenames"] }]
         .concat(TOPICS.map(function (t) { return { label: t.name + (save.topicsRead.indexOf(t.id) >= 0 ? ", read" : ""), desc: t.facts.length + " facts", go: ["topic", t.id] }; })).concat([back(["home"])]) };
   },
   topic: function (save, id) {
@@ -169,6 +177,22 @@ var PAGES = {
     var n = NATIONS.filter(function (x) { return x.id === id; })[0], ppl = PEOPLE.filter(function (p) { return shares(p.nation, n.name); });
     var lines = (n.meaning ? [n.meaning] : []).concat(["Homeland: " + n.home + ".", "Known for " + n.known + "."], ppl.map(function (p) { return p.name + " " + p.did + "."; }));
     return { title: n.name, back: ["region", n.region], reading: true, lines: lines, say: n.name + ". " + lines.join(" "), short: n.name, buttons: [{ label: "Hear it again", say: lines.join(" "), short: n.name }, back(["region", n.region])] };
+  },
+  chiefs: function (save) {
+    return { title: "Famous chiefs", music: "mesa", back: ["library"], lines: [CHIEF_NOTE, "You have read " + save.chiefs.length + " of " + CHIEFS.length + "."], say: "Famous chiefs. " + (save.chiefs.length ? "" : CHIEF_NOTE + " ") + "You have read " + save.chiefs.length + " of " + CHIEFS.length + ". Choose a name.",
+      buttons: CHIEFS.map(function (c) { return { label: c.name + (save.chiefs.indexOf(c.id) >= 0 ? ", read" : ""), desc: c.nation + ", " + c.years, go: ["chief", c.id] }; }).concat([{ label: "More life stories of leaders", desc: "By Charles Eastman, in the story library", go: ["storylist", "group", "Lives of leaders"] }, back(["library"])]) };
+  },
+  chief: function (save, id) {
+    var c = CHIEFS.filter(function (x) { return x.id === id; })[0];
+    return readingPage(save, "chiefs", CHIEFS, id, [c.nation + ", " + c.years + "."].concat(c.facts), "chief", "Next: ");
+  },
+  animals: function (save) {
+    return { title: "Animals and their meanings", music: "cedar", back: ["library"], lines: [ANIMAL_NOTE, "You have read " + save.animals.length + " of " + ANIMALS.length + "."], say: "Animals and their meanings. " + (save.animals.length ? "" : ANIMAL_NOTE + " ") + "You have read " + save.animals.length + " of " + ANIMALS.length + ". Choose an animal.",
+      buttons: ANIMALS.map(function (a) { return { label: a.name + (save.animals.indexOf(a.id) >= 0 ? ", read" : ""), desc: listWords(a.means.filter(function (m) { return m[0] !== "A kind habit"; }).map(function (m) { return m[0]; })), go: ["animal", a.id] }; }).concat([back(["library"])]) };
+  },
+  animal: function (save, id) {
+    var a = ANIMALS.filter(function (x) { return x.id === id; })[0];
+    return readingPage(save, "animals", ANIMALS, id, a.means.map(function (m) { return m[0] + ": " + m[1]; }), "animal", "Next animal: ");
   },
   people: function () {
     return { title: "People to know", back: ["library"], lines: [], say: "People to know. Choose a name.", buttons: PEOPLE.map(function (p) { return { label: p.name, desc: p.nation, say: p.name + ", " + p.nation + ". " + p.name + " " + p.did + "." }; }).concat([back(["library"])]) };
@@ -315,7 +339,7 @@ var PAGES = {
   },
   progress: function (save) {
     var l = [totalLevels(save) + " of " + LEVELS * GAMES.length + " levels finished, with " + totalStars(save) + " stars.", save.stats.questsDone + " daily quests done. Best streak: " + plural(save.bestStreak, "day") + ". " + save.beads + " beads.",
-      save.storiesRead.length + " of " + STORIES.length + " stories read. " + save.topicsRead.length + " of " + TOPICS.length + " library topics read.", testsPassed(save) + " of " + TESTS.length + " tests passed. " + save.cooked.length + " of " + RECIPES.length + " cooking lessons and herbal recipes, and " + save.heard.length + " of " + MUSIC_LESSONS.length + " music lessons done.", save.instruments.length + " of " + INSTRUMENTS.length + " instruments heard, " + save.earRight + " named in the listening game. " + save.songs.length + " of " + OLD_SONGS.length + " songs from long ago opened. " + save.remedies.length + " of " + REMEDIES.length + " plant remedies read."];
+      save.storiesRead.length + " of " + STORIES.length + " stories read. " + save.topicsRead.length + " of " + TOPICS.length + " library topics read.", testsPassed(save) + " of " + TESTS.length + " tests passed. " + save.cooked.length + " of " + RECIPES.length + " cooking lessons and herbal recipes, and " + save.heard.length + " of " + MUSIC_LESSONS.length + " music lessons done.", save.instruments.length + " of " + INSTRUMENTS.length + " instruments heard, " + save.earRight + " named in the listening game. " + save.songs.length + " of " + OLD_SONGS.length + " songs from long ago opened. " + save.remedies.length + " of " + REMEDIES.length + " plant remedies read. " + save.chiefs.length + " of " + CHIEFS.length + " famous chiefs and " + save.animals.length + " of " + ANIMALS.length + " animals read."];
     GAMES.forEach(function (g) { l.push(g.name + ": " + levelsDone(save, g.id) + " levels done, " + gameStars(save, g.id) + " stars."); });
     return { title: "My progress", back: ["home"], reading: true, lines: l, say: l.join(" "), short: "My progress", buttons: [back(["home"])] };
   },
@@ -333,6 +357,7 @@ var HELP_TEXT = [
   "Sign in and save: make a player with your name. A password is only needed if you want one. Your levels, stars, beads, quests, tests, stories and lessons save by themselves on this device. Guests can play, but nothing is saved.",
   "Daily quests: three new ones each day. Each gives 10 beads, and all three give 20 more.",
   "Story library: four shelves hold children's stories, history and true lives, myths and legends, and animal tales and other stories. You can also look by nation, by book, or from A to Z. Add the ones you love to your favorites. The library keeps your page, so you can stop and keep reading later.",
+  "Famous chiefs and animals: read the lives of " + CHIEFS.length + " leaders, and learn what " + ANIMALS.length + " animals mean. Each meaning names the nation it comes from. Many pages lead to a story in the library.",
   "Instruments: hear " + INSTRUMENTS.length + " instruments and learn who plays them. In the listening game, a sound plays and you name it with the keys 1 to 4.",
   "Herbs and remedies: herbal recipes are for good taste. Plant remedies are history, not medical advice. Sources: Uses of Plants by the Indians of the Missouri River Region, by Melvin Gilmore, 1919, and health pages from the National Institutes of Health, MedlinePlus, Mount Sinai and state extension services.",
   "The stories are by Zitkala-Sa, of the Yankton Dakota, Charles Eastman, of the Santee Dakota, partly with Elaine Goodale Eastman, and E. Pauline Johnson, a Mohawk author who wrote down what Chief Joe Capilano, of the Squamish, told her. The Cherokee stories were told by Swimmer, John Ax and other Cherokee storytellers to James Mooney. The children's stories were told by 23 Haudenosaunee storytellers, such as Edward Cornplanter and Mary Printup, to Mabel Powers, and by Blackfeet elders to George Bird Grinnell. The books are in the public domain, and their words are not changed. The texts come from Project Gutenberg.",

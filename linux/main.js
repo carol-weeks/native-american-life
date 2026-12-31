@@ -17,7 +17,7 @@ const HERE = GLib.path_get_dirname(System.programPath || System.programInvocatio
 const WWW = GLib.getenv("NATIVE_AMERICAN_LIFE_WWW") || GLib.build_filenamev([HERE, "..", "www"]);
 const SILENT = !!GLib.getenv("NATIVE_AMERICAN_LIFE_SILENT");   // tests: no speech, no sound
 function readText(path) { const [, bytes] = GLib.file_get_contents(path); return new TextDecoder().decode(bytes); }
-const FILES = ["nations.js", "library.js", "healing.js", "stories.js", "engine.js", "pages.js", "sounds.js", "draw.js"];
+const FILES = ["nations.js", "library.js", "healing.js", "leaders.js", "stories.js", "engine.js", "pages.js", "sounds.js", "draw.js"];
 const NS = (0, eval)(FILES.map(f => readText(GLib.build_filenamev([WWW, f]))).join("\n;\n") +
   "\n;({ VERSION, GAMES, GAME, DIFFICULTY, PAGES, WELCOME, newSave, fixSave, startRound, roundStart, roundPress, roundKey, roundTick, totalStars, makeRng, plural, drawRound, SK })");
 

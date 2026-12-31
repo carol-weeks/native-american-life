@@ -5,8 +5,12 @@
 
 stdenv.mkDerivation {
   pname = "native-american-life";
-  version = "1.3.0";
-  src = lib.cleanSource ./.;
+  version = "1.4.0";
+  # The Windows and Android build folders are large and not needed here.
+  src = lib.cleanSourceWith {
+    src = lib.cleanSource ./.;
+    filter = path: type: !(type == "directory" && baseNameOf path == "build");
+  };
   nativeBuildInputs = [ wrapGAppsHook3 gobject-introspection ];
   buildInputs = [ gjs gtk3 at-spi2-core gsettings-desktop-schemas gst_all_1.gstreamer gst_all_1.gst-plugins-base gst_all_1.gst-plugins-good ];
   dontBuild = true;
@@ -14,7 +18,7 @@ stdenv.mkDerivation {
     runHook preInstall
     d=$out/share/native-american-life
     mkdir -p $d/www $d/linux $out/bin
-    cp www/nations.js www/library.js www/healing.js www/stories.js www/engine.js www/pages.js www/sounds.js www/draw.js $d/www/
+    cp www/nations.js www/library.js www/healing.js www/leaders.js www/stories.js www/engine.js www/pages.js www/sounds.js www/draw.js $d/www/
     cp linux/main.js linux/makesounds.js linux/speak_helper.py linux/app_voices.py $d/linux/
     cat > $out/bin/native-american-life <<SH
     #!${stdenv.shell}
