@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # SPDX-License-Identifier: AGPL-3.0-or-later
 # Build the Windows version on Linux:
-#   nix-shell -p curl unzip zip nsis librsvg imagemagick python3 --run windows/build.sh
+#   nix-shell -p curl unzip zip nsis librsvg imagemagick python3 gnutar bzip2 --run windows/build.sh
 # Makes windows/build/NativeAmericanLife-Setup.exe and NativeAmericanLife-Windows.zip
 set -euo pipefail
 cd "$(dirname "$0")"
@@ -22,8 +22,13 @@ rm -f $D/resources/default_app.asar
 cp ../LICENSE $D/LICENSE-NATIVE-AMERICAN-LIFE.txt
 cp -r app $D/resources/app
 cp -rL ../www $D/resources/app/www
+cp ../VOICES.md $D/VOICES.txt
+../tools/get_voices.sh windows $D/resources/app
 rsvg-convert -w 256 -h 256 ../data/org.sona.NativeAmericanLife.svg -o build/icon.png
 magick build/icon.png -define icon:auto-resize=256,64,48,32,16 $D/resources/app/icon.ico
-(cd build && zip -qr9 NativeAmericanLife-Windows.zip NativeAmericanLife)
+# Nothing may be missing.
+for f in main.js voices.js icon.ico www/index.html www/app.js www/voice.js www/leaders.js voices/kristin/voice.onnx voices/joe/voice.onnx voices/espeak-ng-data/en_dict node_modules/sherpa-onnx-win-x64/sherpa-onnx.node; do [ -s "$D/resources/app/$f" ] || { echo "MISSING: $f"; exit 1; }; done
+(cd build && zip -qr6 NativeAmericanLife-Windows.zip NativeAmericanLife) &
 makensis -V2 -DSRC=build/NativeAmericanLife -DOUT=build/NativeAmericanLife-Setup.exe -DVERSION=$VERSION -NOCD installer.nsi
+wait $!
 ls -l build

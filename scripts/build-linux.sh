@@ -32,7 +32,7 @@ if [ -f "$HERE/../www/engine.js" ]; then
 else
   WORK=$(mktemp -d "${TMPDIR:-/tmp}/native-american-life-build.XXXXXX")
   trap 'rm -rf "$WORK"' EXIT
-  say "Downloading Native American Life from GitHub (about 2 MB; it makes its own sounds)."
+  say "Downloading Native American Life from GitHub (about 2 MB; it makes its own sounds, and the voices are 126 MB more)."
   curl -fsSL --retry 3 "https://github.com/$REPO/archive/refs/heads/main.tar.gz" | tar xz -C "$WORK"
   SRC=$(echo "$WORK"/*/); SRC=${SRC%/}
 fi
@@ -59,20 +59,29 @@ gjs -c 'imports.gi.versions.Gst = "1.0"; imports.gi.Gst;' 2>/dev/null || missing
 command -v python3 >/dev/null || missing+=("python3 (for speech)")
 if [ ${#missing[@]} -gt 0 ]; then
   say "These are missing: ${missing[*]}"
-  say "On Debian or Ubuntu: sudo apt install gjs gir1.2-gtk-3.0 gir1.2-gstreamer-1.0 gstreamer1.0-plugins-good python3 espeak-ng speech-dispatcher"
-  say "On Fedora: sudo dnf install gjs gtk3 gstreamer1-plugins-good python3 espeak-ng speech-dispatcher"
-  say "On Arch: sudo pacman -S gjs gtk3 gst-plugins-good python espeak-ng speech-dispatcher"
+  say "On Debian or Ubuntu: sudo apt install gjs gir1.2-gtk-3.0 gir1.2-gstreamer-1.0 gstreamer1.0-plugins-good python3 espeak-ng"
+  say "On Fedora: sudo dnf install gjs gtk3 gstreamer1-plugins-good python3 espeak-ng"
+  say "On Arch: sudo pacman -S gjs gtk3 gst-plugins-good python espeak-ng"
   die "install them, then run this script again."
 fi
-command -v espeak-ng >/dev/null || command -v spd-say >/dev/null || say "Note: no speech found. Install espeak-ng or speech-dispatcher to hear the game talk."
+command -v espeak-ng >/dev/null || python3 -c "import piper" 2>/dev/null || say "Note: no speech found. Install Piper or espeak-ng to hear the app talk."
 
 D=$DATA/native-american-life-program
 say "Installing into $D."
 rm -rf "$D.new"
 mkdir -p "$D.new/www" "$D.new/linux" "$BIN" "$DATA/applications" "$DATA/icons/hicolor/scalable/apps"
-cp "$SRC"/www/{nations,library,stories,engine,pages,sounds,draw}.js "$D.new/www/"
-cp "$SRC"/linux/main.js "$SRC"/linux/makesounds.js "$SRC"/linux/speak_helper.py "$SRC"/linux/app_voices.py "$D.new/linux/"
-cp "$SRC/LICENSE" "$D.new/"
+cp "$SRC"/www/{nations,library,healing,leaders,stories,engine,pages,sounds,voice,draw}.js "$D.new/www/"
+cp "$SRC"/linux/main.js "$SRC"/linux/makesounds.js "$SRC"/linux/voice_helper.py "$D.new/linux/"
+cp "$SRC/LICENSE" "$SRC/VOICES.md" "$D.new/"
+if python3 -c 'import piper' 2>/dev/null; then
+  say "Getting the two Piper voices (126 MB)."
+  mkdir -p "$D.new/voices"; V=https://huggingface.co/rhasspy/piper-voices/resolve/main/en/en_US
+  for n in kristin joe; do for e in onnx onnx.json; do curl -fsSL --retry 3 -o "$D.new/voices/$n.$e" "$V/$n/medium/en_US-$n-medium.$e"; done; done
+  chmod +x "$D.new/linux/voice_helper.py"
+  printf 'helper=%s\nkristin=%s\njoe=%s\n' "$D/linux/voice_helper.py" "$D/voices/kristin.onnx" "$D/voices/joe.onnx" > "$D.new/linux/natural_voices.cfg"
+else
+  say "Note: Piper is not installed, so eSpeak talks. For the natural voices, install Piper (pip install piper-tts) and run this script again."
+fi
 rm -rf "$D"; mv "$D.new" "$D"
 cat > "$BIN/$APP" <<SH
 #!/bin/sh

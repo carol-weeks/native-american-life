@@ -6,12 +6,14 @@
 const NAME = "Native American Life";
 const $ = id => document.getElementById(id);
 const native = window.AppNative || null;
+const PIPER = !!(native && native.make);      // Windows and Android make Piper voices; a web page uses the device's voice
+if (PIPER) NALVoice.setup(native);
 const KEY = "nativeamericanlife";
 function load() { try { const v = JSON.parse(localStorage.getItem(KEY)); if (v && v.users) return v; } catch (e) { /* none yet */ } return { last: null, users: {} }; }
 const P = load();
 function persist() { if (!user) return; try { localStorage.setItem(KEY, JSON.stringify(P)); } catch (e) { say("Could not save. The storage for this app may be full.", true); } }
-const DEFAULTS = { speech: true, rate: 1, sounds: true, effectsVolume: 90, music: true, musicVolume: 30, difficulty: "Normal", sayLanes: true, pictures: true, big: false, contrast: false };
-function fillSettings(s) { s = s || {}; for (const k in DEFAULTS) if (!(k in s)) s[k] = DEFAULTS[k]; for (const k of Object.keys(s)) if (!(k in DEFAULTS)) delete s[k]; if (!DIFFICULTY[s.difficulty]) s.difficulty = "Normal"; return s; }
+const DEFAULTS = { speech: true, voice: "kristin", rate: 1, sounds: true, effectsVolume: 90, music: true, musicVolume: 30, difficulty: "Normal", sayLanes: true, pictures: true, big: false, contrast: false };
+function fillSettings(s) { s = s || {}; for (const k in DEFAULTS) if (!(k in s)) s[k] = DEFAULTS[k]; for (const k of Object.keys(s)) if (!(k in DEFAULTS)) delete s[k]; if (!DIFFICULTY[s.difficulty]) s.difficulty = "Normal"; if (!NALVoice.VOICES[s.voice]) s.voice = "kristin"; return s; }
 let user = null, signedIn = false, S = fillSettings({}), guestSave = newSave();
 const prof = () => user ? P.users[user] : null;
 function save() { const p = prof(); if (!p) return guestSave; p.save = fixSave(p.save); return p.save; }
@@ -22,18 +24,17 @@ async function hashPin(pin, salt) {
 }
 const newSalt = () => Math.random().toString(36).slice(2) + Date.now().toString(36);
 
-// ---- Speech: the device's voice speaks every instruction (unless turned off).
+// ---- Speech: Piper, or the device's voice on a web page, speaks every instruction (unless turned off).
 let lastText = "", alt = false;
 function say(text, urgent, short) {
   if (!text) return;
   lastText = text; alt = !alt;
   $("status").textContent = (short || text) + (alt ? "" : " ");
   if (!S.speech) return;
-  if (native && native.speakAs) native.speakAs(text, S.rate, 1, "", !!urgent);
-  else if (native && native.speak) native.speak(text, S.rate, !!urgent);
+  if (PIPER) NALVoice.say(text, !!urgent, S.rate, S.voice);
   else if (window.speechSynthesis) { if (urgent) speechSynthesis.cancel(); const u = new SpeechSynthesisUtterance(text); u.rate = S.rate; u.lang = "en-US"; speechSynthesis.speak(u); }
 }
-function hush() { if (native && native.stop) native.stop(); else if (window.speechSynthesis) speechSynthesis.cancel(); }
+function hush() { if (PIPER) NALVoice.stop(); else if (window.speechSynthesis) speechSynthesis.cancel(); }
 
 // ---- Sound: effects made when first needed; tunes made in the background (a Web Worker).
 let ac = null; const buffers = {}; let musicSrc = null, musicGain = null, song = null; const pending = {};
@@ -275,8 +276,9 @@ function settingsPage() {
   const range = (label, key, lo, hi, step, after) => { const id = "s_" + key, r = el("input", { type: "range", id: id, min: String(lo), max: String(hi), step: String(step) }); r.value = S[key]; r.addEventListener("change", () => { S[key] = parseFloat(r.value); keep(); if (after) after(); }); return el("label", { for: id }, [document.createTextNode(label + " "), r]); };
   const speeds = Object.keys(DIFFICULTY);
   const [dl, ds] = select("s_difficulty", "Speed of the listening games", speeds.map(n => n + (n === "Easy" ? ", slower" : n === "Hard" ? ", faster" : "")), speeds.indexOf(S.difficulty), v => { S.difficulty = speeds[v]; keep(); say("Speed: " + S.difficulty + ".", true); });
+  const who = Object.keys(NALVoice.VOICES), voices = PIPER ? select("s_voice", "Voice, who talks", who.map(k => NALVoice.VOICES[k]), who.indexOf(S.voice), v => { S.voice = who[v]; keep(); say("Hello, my name is " + NALVoice.VOICES[S.voice].split(",")[0] + ". I will read to you.", true); }) : [];
   page("settings", "Settings", [dl, ds, check("Say left, middle and right in the listening games", "sayLanes"),
-    check("The app's own voice", "speech", () => { if (!S.speech) hush(); }), range("Voice speed", "rate", 0.5, 2, 0.1),
+    check("The app's own voice", "speech", () => { if (!S.speech) hush(); }), ...voices, range("Voice speed", "rate", 0.5, 2, 0.1),
     check("Sound effects", "sounds"), range("Effects volume", "effectsVolume", 0, 100, 5), check("Music", "music", refreshMusic), range("Music volume", "musicVolume", 0, 100, 5, () => { if (musicGain) musicGain.gain.value = S.musicVolume / 100; }),
     check("Show pictures", "pictures"), check("Large text", "big"), check("High contrast", "contrast"),
     p_(user ? "Settings are saved for " + user + "." : "You are a guest: settings are not saved."), btn("Back", () => homePage())], ds, () => homePage());
@@ -309,7 +311,7 @@ function wakeUp() { audio(); if (firstTouch) { firstTouch = false; if (!native &
 document.addEventListener("pointerdown", wakeUp, { once: true });
 // Android: the Back button, and leaving the app.
 window.appBack = () => { if (backFn) { hush(); backFn(); return true; } return false; };
-window.appPause = () => { persist(); stopMusic(); song = null; if (R && !R.over && R.game !== "test") leaveRound(); };
+window.appPause = () => { persist(); hush(); stopMusic(); song = null; if (R && !R.over && R.game !== "test") leaveRound(); };
 
 applyLooks();
 signInPage(true);

@@ -354,6 +354,7 @@ var HELP_TEXT = [
   "In a game: the keys 1 to 9 choose an answer. R says it again. H gives a hint, in games that have one. In Spelling Trail, type the letters, use F5 to repeat and F6 for a hint.",
   "In Wild Rice Canoe and Lacrosse Shot, use the Left and Right arrows. In Snow Snake, press Space to throw. Headphones help you hear left and right.",
   "Everywhere: F1 is help, F2 turns the app's own voice on or off, F3 sound effects, F4 music. If you use a screen reader, you may like to turn the app's voice off with F2.",
+  "The voices: Kristin and Joe are natural Piper voices, made on your own device without the internet. Choose who talks, and how fast, in Settings. On the web page, the voice of your device talks instead.",
   "Sign in and save: make a player with your name. A password is only needed if you want one. Your levels, stars, beads, quests, tests, stories and lessons save by themselves on this device. Guests can play, but nothing is saved.",
   "Daily quests: three new ones each day. Each gives 10 beads, and all three give 20 more.",
   "Story library: four shelves hold children's stories, history and true lives, myths and legends, and animal tales and other stories. You can also look by nation, by book, or from A to Z. Add the ones you love to your favorites. The library keeps your page, so you can stop and keep reading later.",

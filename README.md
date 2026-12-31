@@ -12,6 +12,7 @@ A talking, fully accessible app about the many Native nations of North America, 
 - **Instruments**: 18 to hear and learn about, from the powwow drum to the Apache fiddle, and a listening game where you name the instrument.
 - **Herbs and remedies**: 11 herbal recipes, step by step, and 19 plant remedies: how people used the plant long ago, what doctors say today, and a safety note. History, not medical advice.
 - **Music room**: 7 songs from long ago (Omaha, Pawnee and Vancouver Island love songs, a flute call and a game song, with their stories), 9 lessons, 8 new tunes, and a flute and drums to play.
+- **Natural voices**: two Piper voices, Kristin and Joe, read everything on Linux, Windows and Android, without the internet. Choose one in Settings. The web page uses the voice of the device.
 - **Daily quests**, streaks, beads and 78 achievements.
 - **Sign in and save progress**, with several players and optional passwords. Everything stays on your own device.
 
@@ -23,7 +24,7 @@ There is no single "Native American culture". Facts name the nation they belong 
 
 - **Linux and Sona:** `bash scripts/build-linux.sh`, or `nix-build`
 - **Web:** open `www/index.html`
-- **Windows:** `nix-shell -p curl unzip zip nsis librsvg imagemagick python3 --run windows/build.sh`
+- **Windows:** `nix-shell -p curl unzip zip nsis librsvg imagemagick python3 gnutar bzip2 --run windows/build.sh`
 - **Android:** `cd mobile/android && nix-shell sdk.nix --run ./build.sh`
 
 ## Keys
@@ -37,6 +38,8 @@ Tab and arrows move, Enter chooses, Escape goes back. In games: 1 to 9 answer, R
 ## Sources
 
 Stories: *Myths of the Cherokee* (1900), *Old Indian Legends* (1901), *Indian Boyhood* (1902), *Wigwam Evenings* (1909), *Blackfeet Indian Stories* (1915), *Stories the Iroquois Tell Their Children* (1917), *Legends of Vancouver* (1911), *Indian Heroes and Great Chieftains* (1918) and *American Indian Stories* (1921), public domain, from Project Gutenberg. `tools/build_stories.py` makes `www/stories.js` from them without changing the words. Songs: *Indian Story and Song from North America* by Alice C. Fletcher (1900), public domain; `tools/build_songs.py` takes the melodies from Project Gutenberg's MusicXML files. Plant remedies: *Uses of Plants by the Indians of the Missouri River Region* by Melvin R. Gilmore (1919, Smithsonian), and health pages from the National Institutes of Health, MedlinePlus, Mount Sinai and state extension services. Famous chiefs: National Park Service, National Archives, HistoryLink, the National Women's History Museum and other history pages. Animal meanings: the Haudenosaunee Confederacy, the Oneida Nation, the Nottawaseppi Huron Band of the Potawatomi, Sealaska Heritage, the Natural History Museum of Utah, *Zuni Fetiches* by Frank Cushing (1883), and the stories in the app. Sounds are 24-bit, 48,000 Hz stereo, made by `www/sounds.js`.
+
+The voices: Kristin (public domain) and Joe (CC0), from rhasspy/piper-voices. `VOICES.md` lists the other free parts.
 
 ## License
 
