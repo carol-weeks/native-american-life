@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
-// Many Nations With Sona: twelve games with 200 levels each, tests, saving,
+// Native American Life: twelve games with 200 levels each, tests, saving,
 // daily quests and achievements. The Linux, phone, Windows and web apps all
 // use this same file. Copyright (C) 2026 Carol and Josh (jhdrummer3).
 //
@@ -9,7 +9,7 @@
 // { say, sound, pan, urgent }. When R.over is true the round is finished and
 // already recorded in the save (R.result tells what happened).
 "use strict";
-var VERSION = "1.1.0";
+var VERSION = "1.1.1";
 var LEVELS = 200;
 var GAMES = [
   { id: "match", name: "Matching Game", about: "Turn over cards and find the pairs: nations, people, homes, foods, tools and place names.", music: "harvest" },

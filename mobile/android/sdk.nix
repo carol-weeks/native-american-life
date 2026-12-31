@@ -1,4 +1,4 @@
-# The Android tools needed to build Many Nations With Sona for Android.
+# The Android tools needed to build Native American Life for Android.
 let
   pkgs = import <nixpkgs> {
     config = { allowUnfree = true; android_sdk.accept_license = true; };

@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
-// Many Nations With Sona for Windows: shows the app in ../../mobile/www in a window that
+// Native American Life for Windows: shows the app in ../../mobile/www in a window that
 // NVDA, JAWS and Narrator can read. It never uses the internet.
 "use strict";
 const { app, BrowserWindow, Menu, ipcMain, session } = require("electron");
@@ -16,7 +16,7 @@ app.whenReady().then(() => {
     { role: "editMenu" },
     { label: "&View", submenu: [{ role: "zoomIn" }, { role: "zoomOut" }, { role: "resetZoom" }, { role: "togglefullscreen" }] }
   ]));
-  win = new BrowserWindow({ width: 1000, height: 760, title: "Many Nations With Sona", icon: path.join(__dirname, "icon.ico"),
+  win = new BrowserWindow({ width: 1000, height: 760, title: "Native American Life", icon: path.join(__dirname, "icon.ico"),
     webPreferences: { preload: path.join(__dirname, "preload.js"), sandbox: true, contextIsolation: true, nodeIntegration: false } });
   win.webContents.setWindowOpenHandler(() => ({ action: "deny" }));
   win.webContents.on("will-navigate", e => e.preventDefault());

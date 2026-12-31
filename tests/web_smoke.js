@@ -18,11 +18,11 @@ app.whenReady().then(async () => {
       window.go = t => { const l = [...document.querySelectorAll("#main button")], b = l.find(b => b.textContent === t) || l.find(b => b.textContent.startsWith(t)); ok(b, "no button " + t); b.click(); };
       window.key = k => document.dispatchEvent(new KeyboardEvent("keydown", { key: k, bubbles: true }));
       window.inp = () => [...document.querySelectorAll("#main input")];
-      window.saved = () => JSON.parse(localStorage.getItem("manynations")).users;`);
+      window.saved = () => JSON.parse(localStorage.getItem("nativeamericanlife")).users;`);
     out = await js(`
       go("New player"); go("Make my player"); ok(said.at(-1).includes("type a name"), "empty name refused");
-      inp()[0].value = " Rose  Lee "; inp()[1].value = inp()[2].value = "pw1"; go("Make my player"); await tick(250); ok(saved()["Rose Lee"], "player saved"); ok(document.title.startsWith("Many Nations: Rose Lee"), "home");
-      go("Sign out"); go("Play as Rose Lee"); inp()[0].value = "no"; go("Sign in"); await tick(150); ok(document.title.startsWith("Password"), "wrong password refused"); inp()[0].value = "pw1"; go("Sign in"); await tick(150); ok(document.title.startsWith("Many Nations: Rose"), "signed in");
+      inp()[0].value = " Rose  Lee "; inp()[1].value = inp()[2].value = "pw1"; go("Make my player"); await tick(250); ok(saved()["Rose Lee"], "player saved"); ok(document.title.startsWith("Native American Life: Rose Lee"), "home");
+      go("Sign out"); go("Play as Rose Lee"); inp()[0].value = "no"; go("Sign in"); await tick(150); ok(document.title.startsWith("Password"), "wrong password refused"); inp()[0].value = "pw1"; go("Sign in"); await tick(150); ok(document.title.startsWith("Native American Life: Rose"), "signed in");
       go("Games"); go("Culture Quiz"); go("Play level 1"); while (R && !R.over) { const q = R.qs[R.qi]; key(String(q.choices.indexOf(q.a) + 1)); }
       await tick(1800); ok(document.title.startsWith("Level 1 complete"), "result"); ok(saved()["Rose Lee"].save.games.trivia.stars[1] === 3, "stars saved");
       go("Next level"); ok(R.level === 2, "next level"); key("Escape"); ok(document.title.startsWith("Culture Quiz"), "escape");

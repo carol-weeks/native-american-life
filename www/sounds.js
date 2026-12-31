@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
-// Many Nations With Sona: every sound effect and tune is made here, by a small
+// Native American Life: every sound effect and tune is made here, by a small
 // synthesizer, at 48,000 samples a second in stereo. The Linux app saves them
 // as 24-bit WAV files; the phone and Windows app plays them with Web Audio.
 // Copyright (C) 2026 Carol and Josh (jhdrummer3). All tunes are original.
@@ -134,7 +134,7 @@ var SOUNDS = {
   pebble: b => { noise(b, 0, 0.05, 0.2, 0, true, 60); tone(b, 0, 0.1, 400, 250, "tri", 0.12, 0, "pluck"); },
   gem: b => { for (let i = 0; i < 4; i++) tone(b, i * 0.07, 0.5, mtof(91 + i * 4), mtof(91 + i * 4), "sine", 0.2, i % 2 ? 0.4 : -0.4, "pluck"); },
   trophy: b => { arp(b, 0, [72, 76, 79, 84, 88, 91], 0.08, "saw", 0.12, 0); tone(b, 0.48, 0.8, mtof(96), mtof(96), "sine", 0.2, 0, "pluck"); noise(b, 0.48, 0.8, 0.06, 0, true, 4); },
-  // ---- Many Nations sounds. A drum skin: a deep note that falls a little, with a soft stick.
+  // ---- Native American Life sounds. A drum skin: a deep note that falls a little, with a soft stick.
   drum0: b => { skin(b, 0, 72, 0.9, 0.9); },
   drum1: b => { skin(b, 0, 118, 0.45, 0.7); noise(b, 0, 0.05, 0.12, 0, true, 50); },
   drum2: b => { tone(b, 0, 0.5, 190, 290, "sine", 0.5, 0, "pluck"); tone(b, 0, 0.3, 380, 520, "sine", 0.12, 0, "pluck"); noise(b, 0, 0.03, 0.15, 0, false, 60); },

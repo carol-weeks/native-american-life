@@ -1,12 +1,12 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
-// Many Nations With Sona for phones (Android), Windows and web browsers (iPhone too).
+// Native American Life for phones (Android), Windows and web browsers (iPhone too).
 // Copyright (C) 2026 Carol and Josh (jhdrummer3).
 // The games, pages, sounds and pictures are the same files the Linux app uses.
 "use strict";
-const NAME = "Many Nations With Sona";
+const NAME = "Native American Life";
 const $ = id => document.getElementById(id);
 const native = window.AppNative || null;
-const KEY = "manynations";
+const KEY = "nativeamericanlife";
 function load() { try { const v = JSON.parse(localStorage.getItem(KEY)); if (v && v.users) return v; } catch (e) { /* none yet */ } return { last: null, users: {} }; }
 const P = load();
 function persist() { if (!user) return; try { localStorage.setItem(KEY, JSON.stringify(P)); } catch (e) { say("Could not save. The storage for this app may be full.", true); } }
@@ -107,7 +107,7 @@ function page(id, title, kids, focus, back) {
   const m = $("main"); m.innerHTML = "";
   const h = el("h1", { text: title, tabindex: "-1" }); m.appendChild(h);
   for (const k of kids) if (k) m.appendChild(k);
-  document.title = title + " - " + NAME; (focus || h).focus(); window.scrollTo(0, 0);
+  document.title = title.startsWith(NAME) ? title : title + " - " + NAME; (focus || h).focus(); window.scrollTo(0, 0);
 }
 function select(id, label, options, value, onChange) {
   const s = el("select", { id: id });

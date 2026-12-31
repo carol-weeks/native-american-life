@@ -1,14 +1,14 @@
 #!/usr/bin/env bash
-# Build Many Nations With Sona for Android: cd mobile/android && nix-shell sdk.nix --run ./build.sh
-# Makes build/ManyNations.apk with the app from ../www, signed with release.keystore.
+# Build Native American Life for Android: cd mobile/android && nix-shell sdk.nix --run ./build.sh
+# Makes build/NativeAmericanLife.apk with the app from ../www, signed with release.keystore.
 # Keep release.keystore and its password file safe (they are not in git):
 # phones only accept updates signed with the same key.
 set -euo pipefail
 cd "$(dirname "$0")"
 BT=$ANDROID_HOME/build-tools/35.0.0
 JAR=$ANDROID_HOME/platforms/android-35/android.jar
-VERSION_CODE=${VERSION_CODE:-2}
-VERSION_NAME=${VERSION_NAME:-1.1.0}
+VERSION_CODE=${VERSION_CODE:-3}
+VERSION_NAME=${VERSION_NAME:-1.1.1}
 :
 rm -rf build && mkdir -p build/gen build/classes build/dex build/assets
 cp -rL ../../www build/assets/www
@@ -28,9 +28,9 @@ if [ ! -f release.keystore ]; then
   chmod 600 release.keystore.password
   keytool -genkeypair -keystore release.keystore -storepass "$PASS" -keypass "$PASS" \
     -alias manynations -keyalg RSA -keysize 3072 -validity 10000 \
-    -dname "CN=Many Nations With Sona" >/dev/null 2>&1
+    -dname "CN=Native American Life" >/dev/null 2>&1
 fi
 "$BT/apksigner" sign --ks release.keystore --ks-key-alias manynations \
-  --ks-pass file:release.keystore.password --out build/ManyNations.apk build/aligned.apk
-"$BT/apksigner" verify build/ManyNations.apk
-echo "Built build/ManyNations.apk"
+  --ks-pass file:release.keystore.password --out build/NativeAmericanLife.apk build/aligned.apk
+"$BT/apksigner" verify build/NativeAmericanLife.apk
+echo "Built build/NativeAmericanLife.apk"

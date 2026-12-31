@@ -1,4 +1,4 @@
-# Many Nations With Sona
+# Native American Life
 
 A talking, fully accessible app about the many Native nations of North America, for blind and sighted people of all ages.
 

@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
-// Many Nations With Sona for Linux: GTK 3, run with GJS. Copyright (C) 2026 Carol and Josh (jhdrummer3).
+// Native American Life for Linux: GTK 3, run with GJS. Copyright (C) 2026 Carol and Josh (jhdrummer3).
 // Twelve games with 200 levels each, stories, facts, tests, cooking and music. The games,
 // pages, sounds and pictures are shared with the phone, Windows and web app (in ../www).
 imports.gi.versions.Gtk = "3.0";
@@ -11,18 +11,18 @@ const System = imports.system;
 let Gst = null;
 try { imports.gi.versions.Gst = "1.0"; Gst = imports.gi.Gst; Gst.init(null); } catch (e) { Gst = null; }
 
-const APP_ID = "org.sona.ManyNations";
-const NAME = "Many Nations With Sona";
+const APP_ID = "org.sona.NativeAmericanLife";
+const NAME = "Native American Life";
 const HERE = GLib.path_get_dirname(System.programPath || System.programInvocationName);
-const WWW = GLib.getenv("MANY_NATIONS_WWW") || GLib.build_filenamev([HERE, "..", "www"]);
-const SILENT = !!GLib.getenv("MANY_NATIONS_SILENT");   // tests: no speech, no sound
+const WWW = GLib.getenv("NATIVE_AMERICAN_LIFE_WWW") || GLib.build_filenamev([HERE, "..", "www"]);
+const SILENT = !!GLib.getenv("NATIVE_AMERICAN_LIFE_SILENT");   // tests: no speech, no sound
 function readText(path) { const [, bytes] = GLib.file_get_contents(path); return new TextDecoder().decode(bytes); }
 const FILES = ["nations.js", "library.js", "stories.js", "engine.js", "pages.js", "sounds.js", "draw.js"];
 const NS = (0, eval)(FILES.map(f => readText(GLib.build_filenamev([WWW, f]))).join("\n;\n") +
   "\n;({ VERSION, GAMES, GAME, DIFFICULTY, PAGES, WELCOME, newSave, fixSave, startRound, roundStart, roundPress, roundKey, roundTick, totalStars, makeRng, plural, drawRound, SK })");
 
 // ---- Settings and players ---------------------------------------------------------------
-const CONFIG_DIR = GLib.build_filenamev([GLib.get_user_config_dir(), "many-nations-with-sona"]);
+const CONFIG_DIR = GLib.build_filenamev([GLib.get_user_config_dir(), "native-american-life"]);
 const PROFILES = GLib.build_filenamev([CONFIG_DIR, "profiles.json"]);
 const DEFAULTS = { speech: true, speakMenus: null, rate: 165, sounds: true, effectsVolume: 90, music: true, musicVolume: 30,
   difficulty: "Normal", sayLanes: true, pictures: true, large: false, contrast: false };
@@ -52,7 +52,7 @@ class Speaker {
 class Audio {
   constructor(settings) {
     this.settings = settings; this.players = []; this.count = 0; this.musicBin = null; this.song = null; this.wait = 0;
-    this.dir = GLib.build_filenamev([GLib.get_user_cache_dir(), "many-nations-with-sona", "sounds-" + NS.VERSION]);
+    this.dir = GLib.build_filenamev([GLib.get_user_cache_dir(), "native-american-life", "sounds-" + NS.VERSION]);
     this.ok = Gst !== null && Gst.ElementFactory.find("playbin") !== null;
     if (this.ok) { if (SILENT) this.ok = false; try { this.maker = Gio.Subprocess.new(["gjs", GLib.build_filenamev([HERE, "makesounds.js"]), this.dir, WWW], Gio.SubprocessFlags.NONE); } catch (e) { this.maker = null; } }
   }
@@ -163,7 +163,7 @@ class Win {
     const scroll = new Gtk.ScrolledWindow({ hscrollbar_policy: Gtk.PolicyType.NEVER }); scroll.add(box);
     this.stack.add_named(scroll, id); scroll.show_all(); this.stack.set_visible_child_name(id);
     for (const n of this.stack.get_children()) if (n !== scroll) this.stack.remove(n);
-    this.pageId = id; this.backFn = null; this.digits = null; this.win.set_title(title + " - " + NAME);
+    this.pageId = id; this.backFn = null; this.digits = null; this.win.set_title(title.startsWith(NAME) ? title : title + " - " + NAME);
     if (focus) { this.quiet = true; focus.grab_focus(); this.quiet = false; }
   }
   onFocus(widget) {
@@ -401,7 +401,7 @@ class Win {
 
 // A check for tests: open every page on a hidden screen, play every game, then quit.
 function selfTest(w) {
-  const fail = m => { printerr("SELFTEST FAIL " + m); System.exit(3); }, part = GLib.getenv("MANY_NATIONS_SELFTEST");
+  const fail = m => { printerr("SELFTEST FAIL " + m); System.exit(3); }, part = GLib.getenv("NATIVE_AMERICAN_LIFE_SELFTEST");
   const settle = () => { while (Gtk.events_pending()) Gtk.main_iteration(); }; let n = 0;
   try {
     w.useProfile(null);
@@ -435,6 +435,6 @@ let main = null;
 app.connect("activate", () => {
   if (main) { main.win.present(); return; }
   main = new Win(app);
-  if (GLib.getenv("MANY_NATIONS_SELFTEST")) GLib.timeout_add(GLib.PRIORITY_DEFAULT, 500, () => { selfTest(main); return false; });
+  if (GLib.getenv("NATIVE_AMERICAN_LIFE_SELFTEST")) GLib.timeout_add(GLib.PRIORITY_DEFAULT, 500, () => { selfTest(main); return false; });
 });
 app.run([System.programInvocationName].concat(ARGV));

@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
-// Many Nations With Sona: every page that is the same in all the apps.
+// Native American Life: every page that is the same in all the apps.
 // PAGES.name(save, ...) returns { title, lines, buttons, say, back, music }.
 // A line is text, or { head: text }. A button is { label, desc } and one of:
 //   go: [page, ...]   play: [game, level]   act: a job for the app (sign in, settings)
@@ -31,7 +31,7 @@ var PAGES = {
     var q = dailyQuests(save).quests, done = q.filter(function (g) { return g.done; }).length;
     var sum = totalStars(save) + " stars, " + save.beads + " beads, " + save.achievements.length + " of " + ACHIEVEMENTS.length + " achievements. Daily quests: " + done + " of 3 done" + (save.streak ? ", streak " + plural(save.streak, "day") : "") + ".";
     var fact = "Fact of the day: " + factOfDay();
-    return { title: who ? "Many Nations: " + who : "Many Nations", music: "river", lines: [{ head: sum }, fact], back: null, buttons: [
+    return { title: who ? "Native American Life: " + who : "Native American Life", music: "river", lines: [{ head: sum }, fact], back: null, buttons: [
       { label: "Games", go: ["games"], desc: "Twelve games with 200 levels each" }, { label: "Daily quests", go: ["quests"], desc: done + " of 3 done today" },
       { label: "Story library", go: ["stories"], desc: STORIES.length + " stories: history, myths, and other stories" }, { label: "Culture library", go: ["library"], desc: "Facts, nations, people and place names" },
       { label: "Tests", go: ["tests"], desc: "Ten tests with grades" }, { label: "Cooking lessons", go: ["cooking"], desc: RECIPES.length + " lessons, step by step" }, { label: "Music room", go: ["music"], desc: "Lessons, tunes, and a flute to play" },
@@ -243,7 +243,7 @@ var PAGES = {
   }
 };
 var HELP_TEXT = [
-  "Many Nations With Sona, version " + VERSION + ". Learn about the many Native nations of North America, with games, stories, facts, tests, cooking and music.",
+  "Native American Life, version " + VERSION + ". Learn about the many Native nations of North America, with games, stories, facts, tests, cooking and music.",
   "Moving around: Tab, Shift Tab and the arrow keys move between buttons. Enter or Space chooses. Escape goes back.",
   "In a game: the keys 1 to 9 choose an answer. R says it again. H gives a hint, in games that have one. In Spelling Trail, type the letters, use F5 to repeat and F6 for a hint.",
   "In Wild Rice Canoe and Lacrosse Shot, use the Left and Right arrows. In Snow Snake, press Space to throw. Headphones help you hear left and right.",

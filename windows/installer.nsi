@@ -1,16 +1,16 @@
 ; SPDX-License-Identifier: AGPL-3.0-or-later
 Unicode true
 !include "MUI2.nsh"
-Name "Many Nations With Sona"
+Name "Native American Life"
 OutFile "${OUT}"
-InstallDir "$LOCALAPPDATA\Programs\Many Nations With Sona"
+InstallDir "$LOCALAPPDATA\Programs\Native American Life"
 RequestExecutionLevel user
 SetCompressor /SOLID lzma
-!define UKEY "Software\Microsoft\Windows\CurrentVersion\Uninstall\ManyNations"
+!define UKEY "Software\Microsoft\Windows\CurrentVersion\Uninstall\NativeAmericanLife"
 !define MUI_ICON "${SRC}/resources/app/icon.ico"
-!insertmacro MUI_PAGE_LICENSE "${SRC}/LICENSE-MANY-NATIONS.txt"
+!insertmacro MUI_PAGE_LICENSE "${SRC}/LICENSE-NATIVE-AMERICAN-LIFE.txt"
 !insertmacro MUI_PAGE_INSTFILES
-!define MUI_FINISHPAGE_RUN "$INSTDIR\ManyNations.exe"
+!define MUI_FINISHPAGE_RUN "$INSTDIR\NativeAmericanLife.exe"
 !insertmacro MUI_PAGE_FINISH
 !insertmacro MUI_UNPAGE_CONFIRM
 !insertmacro MUI_UNPAGE_INSTFILES
@@ -19,15 +19,15 @@ Section
   SetOutPath "$INSTDIR"
   File /r "${SRC}/*"
   WriteUninstaller "$INSTDIR\Uninstall.exe"
-  CreateShortcut "$SMPROGRAMS\Many Nations With Sona.lnk" "$INSTDIR\ManyNations.exe" "" "$INSTDIR\resources\app\icon.ico"
-  CreateShortcut "$DESKTOP\Many Nations With Sona.lnk" "$INSTDIR\ManyNations.exe" "" "$INSTDIR\resources\app\icon.ico"
-  WriteRegStr HKCU "${UKEY}" "DisplayName" "Many Nations With Sona"
+  CreateShortcut "$SMPROGRAMS\Native American Life.lnk" "$INSTDIR\NativeAmericanLife.exe" "" "$INSTDIR\resources\app\icon.ico"
+  CreateShortcut "$DESKTOP\Native American Life.lnk" "$INSTDIR\NativeAmericanLife.exe" "" "$INSTDIR\resources\app\icon.ico"
+  WriteRegStr HKCU "${UKEY}" "DisplayName" "Native American Life"
   WriteRegStr HKCU "${UKEY}" "DisplayVersion" "${VERSION}"
   WriteRegStr HKCU "${UKEY}" "UninstallString" '"$INSTDIR\Uninstall.exe"'
 SectionEnd
 Section "Uninstall"
-  Delete "$SMPROGRAMS\Many Nations With Sona.lnk"
-  Delete "$DESKTOP\Many Nations With Sona.lnk"
-  RMDir /r "$LOCALAPPDATA\Programs\Many Nations With Sona"
+  Delete "$SMPROGRAMS\Native American Life.lnk"
+  Delete "$DESKTOP\Native American Life.lnk"
+  RMDir /r "$LOCALAPPDATA\Programs\Native American Life"
   DeleteRegKey HKCU "${UKEY}"
 SectionEnd
