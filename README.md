@@ -13,7 +13,7 @@ A talking, fully accessible app about the many Native nations of North America, 
 - **Herbs and remedies**: 11 herbal recipes, step by step, and 19 plant remedies: how people used the plant long ago, what doctors say today, and a safety note. History, not medical advice.
 - **Music room**: 7 songs from long ago (Omaha, Pawnee and Vancouver Island love songs, a flute call and a game song, with their stories), 9 lessons, 8 new tunes, and a flute and drums to play.
 - **Natural voices**: two Piper voices, Kristin and Joe, read everything on Linux, Windows and Android, without the internet. Choose one in Settings. The web page uses the voice of the device.
-- **Daily quests**, streaks, beads and 78 achievements.
+- **Daily quests**, three easy ones, streaks, beads and 78 achievements.
 - **Sign in and save progress**, with several players and optional passwords. Everything stays on your own device.
 
 ## Respect
